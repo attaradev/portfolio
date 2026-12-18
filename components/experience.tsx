@@ -200,7 +200,7 @@ function Engagement() {
   return (
     <section
       aria-labelledby="next-chapter"
-      className="mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-2"
+      className="reveal mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-2"
     >
       <div>
         <Eyebrow className="mb-3">Working together</Eyebrow>
@@ -241,7 +241,7 @@ export default function Experience() {
   }
 
   return (
-    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-16 sm:pt-24`}>
       <PageHeader index="04" label="Experience" title="A career in systems that have to work." lead={experienceIntro} />
       <CareerHighlights />
       <FilterBar

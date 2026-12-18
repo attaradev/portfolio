@@ -10,7 +10,7 @@ export const frame = 'w-full max-w-5xl px-6 sm:px-10 lg:px-14 xl:px-20'
 type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 
 const buttonBase =
-  'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 ease-out-quart disabled:pointer-events-none disabled:opacity-60'
+  'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out-quart active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60'
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'h-10 px-4 bg-foreground text-background hover:bg-foreground/85',
@@ -124,7 +124,7 @@ export function Section({ id, index, title, description, aside, children, classN
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn('border-t border-border pt-10 pb-16 sm:pb-20', className)}
+      className={cn('reveal border-t border-border pt-10 pb-16 sm:pb-20', className)}
     >
       <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>

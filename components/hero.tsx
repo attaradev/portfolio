@@ -201,7 +201,7 @@ function Writing() {
 
 function Closing() {
   return (
-    <section aria-labelledby="closing-heading" className="border-t border-border py-16 sm:py-24">
+    <section aria-labelledby="closing-heading" className="reveal border-t border-border py-16 sm:py-24">
       <h2 id="closing-heading" className="max-w-[20ch] text-title font-semibold tracking-tight text-balance">
         {closingCta.heading}
       </h2>
@@ -221,7 +221,7 @@ function Closing() {
 
 export default function Hero() {
   return (
-    <div className={`${frame} page-enter`}>
+    <div className={frame}>
       <Intro />
       <ProofStats />
       <Focus />

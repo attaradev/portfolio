@@ -53,7 +53,7 @@ export default function Resume() {
   ]
 
   return (
-    <div className={`${frame} page-enter pt-16 sm:pt-24 print:max-w-none print:p-0`}>
+    <div className={`${frame} pt-16 sm:pt-24 print:max-w-none print:p-0`}>
       <div className="print:hidden">
         <PageHeader index="07" label="Resume" title="Resume" lead={resumeIntro.description}>
           {resumeIntro.downloads.map((download) => (

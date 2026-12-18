@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, ViewTransition } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
@@ -70,7 +70,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
       <div className="flex min-h-screen flex-col md:ml-64 lg:ml-72 print:ml-0 print:min-h-0">
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
+          {/* The wrapper persists across routes, so page-enter plays on the first load only;
+              client navigations animate through the view transition instead (globals.css). */}
+          <ViewTransition default="none" update="page">
+            <div className="page-enter">{children}</div>
+          </ViewTransition>
         </main>
         <div className="print:hidden">
           <SiteFooter />

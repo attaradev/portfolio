@@ -88,7 +88,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
         const body = Object.entries(allData)
           .map(([key, value]) => `${key}: ${value}`)
           .join('\n\n')
-        const mailtoLink = `mailto:hello@attara.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        const mailtoLink = `mailto:mike@attara.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
         window.location.assign(mailtoLink)
 
         setTimeout(() => {
@@ -99,7 +99,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
       }
     } catch (error) {
       setFormStatus('error')
-      setErrorMessage('Something went wrong. Please try again or email me directly at hello@attara.dev')
+      setErrorMessage('Something went wrong. Please try again or email me directly at mike@attara.dev')
       console.error('Form submission error:', error)
     }
   }

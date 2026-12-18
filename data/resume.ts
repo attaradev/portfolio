@@ -8,7 +8,7 @@ export const resumeHeader = {
   name: 'Mike Attara',
   title: 'Cloud & Platform Engineer',
   contact: {
-    email: 'hello@attara.dev',
+    email: 'mike@attara.dev',
     website: 'attara.dev',
     github: 'github.com/attaradev',
     linkedin: 'linkedin.com/in/attaradev',

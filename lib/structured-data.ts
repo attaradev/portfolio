@@ -1,5 +1,7 @@
 import { Person, WebSite, WithContext } from 'schema-dts'
 
+import { earnedCertifications } from '@/data/about'
+
 const siteUrl = 'https://www.attara.dev'
 
 const KNOWS_ABOUT = [
@@ -25,15 +27,7 @@ const KNOWS_ABOUT = [
   'Technical Leadership',
 ]
 
-const CREDENTIALS = [
-  'AWS Certified Solutions Architect – Associate',
-  'AWS Certified Developer – Associate',
-  'AWS Certified Cloud Practitioner',
-  'Kubernetes and Cloud Native Associate (KCNA)',
-  'GitHub Copilot Certified',
-  'Google Cybersecurity Professional Certificate',
-  'Google IT Support Professional Certificate',
-]
+const CREDENTIALS = earnedCertifications.map((cert) => cert.title)
 
 function getPersonStructuredData(): WithContext<Person> {
   return {

@@ -38,7 +38,11 @@ export interface CommunityHighlight {
 
 export interface Certification {
   title: string
-  description: string
+  issuer: string
+  /** Year issued; omitted when not on record. */
+  year?: string
+  /** Exam-based certification, or a professional certificate programme. */
+  kind: 'certification' | 'certificate'
   status: 'completed' | 'in-progress'
   /** Public page where the credential can be verified. */
   verifyUrl?: string

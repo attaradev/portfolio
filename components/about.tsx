@@ -7,8 +7,10 @@ import {
   communityHighlights,
   certifications,
   credlyProfileUrl,
+  earnedCertifications,
   aboutBio,
 } from '@/data/about'
+import type { Certification } from '@/types/content'
 import { ArrowNudge, Eyebrow, PageHeader, RowList, Section, Tag, frame } from '@/components/ui/primitives'
 
 function Story() {
@@ -103,8 +105,38 @@ function Community() {
   )
 }
 
+const issuedBy = (cert: Certification) => (cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer)
+
+function CertificationName({ cert }: { cert: Certification }) {
+  if (!cert.verifyUrl) return <span className="font-medium text-foreground">{cert.title}</span>
+  return (
+    <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="link font-medium">
+      {cert.title}
+      <span className="sr-only"> (verify credential, opens in a new tab)</span>
+    </a>
+  )
+}
+
+function EarnedGroup({ label, certs }: { label: string; certs: Certification[] }) {
+  return (
+    <div>
+      <Eyebrow className="mb-3">{label}</Eyebrow>
+      <ul className="border-t border-border">
+        {certs.map((cert) => (
+          <li
+            key={cert.title}
+            className="flex flex-col gap-1 border-b border-border py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+          >
+            <CertificationName cert={cert} />
+            <span className="text-sm text-muted-foreground sm:shrink-0 sm:text-right">{issuedBy(cert)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Certifications() {
-  const completed = certifications.filter((c) => c.status === 'completed')
   const inProgress = certifications.filter((c) => c.status === 'in-progress')
 
   return (
@@ -112,7 +144,7 @@ function Certifications() {
       id="certifications"
       index="04 — Credentials"
       title="Certifications"
-      description="Linked entries open their verified badge."
+      description="Newest first. Linked entries open their verified badge."
       aside={
         <a
           href={credlyProfileUrl}
@@ -127,23 +159,12 @@ function Certifications() {
       }
     >
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <Eyebrow className="mb-3">Earned</Eyebrow>
-          <ul className="border-t border-border">
-            {completed.map((cert) => (
-              <li key={cert.title} className="flex items-baseline justify-between gap-6 border-b border-border py-3.5">
-                {cert.verifyUrl ? (
-                  <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="link font-medium">
-                    {cert.title}
-                    <span className="sr-only"> (verify credential, opens in a new tab)</span>
-                  </a>
-                ) : (
-                  <span className="font-medium text-foreground">{cert.title}</span>
-                )}
-                <span className="text-right text-sm text-muted-foreground">{cert.description}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="space-y-10">
+          <EarnedGroup label="Certifications" certs={earnedCertifications.filter((c) => c.kind === 'certification')} />
+          <EarnedGroup
+            label="Professional certificates"
+            certs={earnedCertifications.filter((c) => c.kind === 'certificate')}
+          />
         </div>
         <div>
           <Eyebrow className="mb-3">In progress</Eyebrow>
@@ -151,7 +172,7 @@ function Certifications() {
             {inProgress.map((cert) => (
               <li key={cert.title} className="border-b border-dashed border-border-strong py-3.5">
                 <span className="block font-medium text-foreground">{cert.title}</span>
-                <span className="mt-0.5 block text-sm text-muted-foreground">{cert.description}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">{cert.issuer}</span>
               </li>
             ))}
           </ul>

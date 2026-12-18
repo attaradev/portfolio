@@ -33,9 +33,9 @@ export const focusAreas = [
 export const experiences: Experience[] = [
   {
     title: 'Platform Engineer',
-    company: 'Purple Wave Auction',
+    company: 'Purple Wave Auction (via DevOps Africa)',
     period: 'Nov 2025 - Present',
-    employmentType: 'Full-time',
+    employmentType: 'Contract',
     description:
       'I own platform reliability and developer experience for the auction platform: the infrastructure, deployment pipelines and observability the product teams depend on.',
     highlights: [

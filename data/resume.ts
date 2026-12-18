@@ -34,7 +34,7 @@ export const coreCompetencies = {
 export const resumeExperiences = [
   {
     title: 'Platform Engineer',
-    company: 'Purple Wave Auction',
+    company: 'Purple Wave Auction (contract via DevOps Africa)',
     location: 'Remote',
     period: 'Nov 2025 – Present',
     bullets: [

@@ -1,17 +1,10 @@
 import Link from 'next/link'
 
-import {
-  heroContent,
-  heroCtas,
-  proofStats,
-  whatIDo,
-  featuredProject,
-  writingHighlights,
-  writingProfileUrl,
-  closingCta,
-} from '@/data/hero'
+import { heroContent, heroCtas, proofStats, whatIDo, featuredProject, closingCta } from '@/data/hero'
 import { caseStudies } from '@/data/case-studies'
 import { quickFacts } from '@/data/navigation'
+import { posts } from '@/data/writing'
+import PostList from '@/components/post-list'
 import { ArrowNudge, ButtonLink, DashList, Eyebrow, Section, frame } from '@/components/ui/primitives'
 
 function Intro() {
@@ -183,8 +176,6 @@ function OpenSource() {
   )
 }
 
-const postDate = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-
 function Writing() {
   return (
     <Section
@@ -193,44 +184,16 @@ function Writing() {
       title="Recent writing"
       description="Field notes on cloud security, delivery pipelines, and architecture."
       aside={
-        <a
-          href={writingProfileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/blog"
           className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
-          All posts on Medium
+          All {posts.length} posts
           <ArrowNudge />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+        </Link>
       }
     >
-      <ol className="border-t border-border">
-        {[...writingHighlights]
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .map((post) => (
-            <li key={post.url} className="border-b border-border">
-              <a
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid gap-x-8 gap-y-1.5 py-6 sm:grid-cols-[6rem_1fr_auto]"
-              >
-                <time dateTime={post.date} className="font-mono text-[0.75rem] text-faint tabular sm:pt-1">
-                  {postDate.format(new Date(post.date))}
-                </time>
-                <span>
-                  <span className="block font-medium text-foreground transition-colors group-hover:text-accent-text">
-                    {post.title}
-                  </span>
-                  <span className="mt-1.5 block leading-relaxed text-muted-foreground">{post.description}</span>
-                </span>
-                <ArrowNudge className="hidden text-faint group-hover:text-foreground sm:mt-1 sm:block" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-      </ol>
+      <PostList posts={posts.slice(0, 4)} />
     </Section>
   )
 }

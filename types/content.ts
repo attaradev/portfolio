@@ -127,13 +127,14 @@ export interface FeaturedProject {
   links: { label: string; href: string }[]
 }
 
-export interface WritingHighlight {
+export interface Post {
   title: string
-  description: string
   /** Canonical URL of the published post. */
   url: string
   /** Publication date, ISO yyyy-mm-dd. */
   date: string
+  /** Topics from the post's own tags. */
+  topics: string[]
 }
 
 export interface CaseStudy {

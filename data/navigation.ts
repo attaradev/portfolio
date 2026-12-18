@@ -3,6 +3,7 @@ import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/brand-icons'
 import type { NavItem, SocialLink } from '@/types/content'
 import { caseStudies } from '@/data/case-studies'
 import { projects } from '@/data/projects'
+import { postsByYear } from '@/data/writing'
 import { slugify } from '@/lib/utils'
 
 const HOME_SECTIONS = [
@@ -46,6 +47,12 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/case-studies',
     description: 'Problems solved in depth',
     sections: caseStudies.map((study) => ({ id: study.id, label: study.navLabel })),
+  },
+  {
+    label: 'Blog',
+    href: '/blog',
+    description: 'Writing on security, delivery, architecture',
+    sections: postsByYear.map(({ year }) => ({ id: `posts-${year}`, label: year })),
   },
   { label: 'Resume', href: '/resume', description: 'Credentials and history', sections: RESUME_SECTIONS },
   { label: 'Contact', href: '/contact', description: 'Start the conversation' },

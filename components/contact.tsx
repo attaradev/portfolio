@@ -11,7 +11,7 @@ export default function Contact() {
 
   return (
     <div className={`${frame} page-enter pt-16 sm:pt-24`}>
-      <PageHeader index="07" label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
+      <PageHeader index="08" label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
         <a href="mailto:mike@attara.dev" className="link font-mono text-[0.9375rem]">
           mike@attara.dev
         </a>

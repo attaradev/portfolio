@@ -54,7 +54,7 @@ export default function Resume() {
 
   return (
     <div className={`${frame} page-enter pt-16 sm:pt-24`}>
-      <PageHeader index="06" label="Resume" title="Resume" lead={resumeIntro.description}>
+      <PageHeader index="07" label="Resume" title="Resume" lead={resumeIntro.description}>
         {resumeIntro.downloads.map((download) => (
           <ResumeDownloadButton key={download.label} label={download.label} />
         ))}

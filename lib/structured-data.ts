@@ -50,7 +50,7 @@ function getPersonStructuredData(): WithContext<Person> {
     },
     description:
       'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security). Creator of Ditto, JetStream Bridge, and NatsPubsub.',
-    email: 'hello@attara.dev',
+    email: 'mike@attara.dev',
     knowsAbout: KNOWS_ABOUT,
     alumniOf: {
       '@type': 'EducationalOrganization',

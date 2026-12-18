@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { frame } from '@/components/ui/primitives'
 
 const links = [
-  { label: 'hello@attara.dev', href: 'mailto:hello@attara.dev' },
+  { label: 'mike@attara.dev', href: 'mailto:mike@attara.dev' },
   { label: 'Resume', href: '/resume' },
   { label: 'GitHub', href: 'https://github.com/attaradev' },
   { label: 'Blog', href: 'https://attara.medium.com' },

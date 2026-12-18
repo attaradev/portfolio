@@ -55,7 +55,7 @@ export const socialLinks: SocialLink[] = [
   { icon: GithubIcon, href: 'https://github.com/attaradev', label: 'GitHub' },
   { icon: LinkedinIcon, href: 'https://linkedin.com/in/attaradev', label: 'LinkedIn' },
   { icon: XIcon, href: 'https://twitter.com/attaradev', label: 'X (Twitter)' },
-  { icon: Mail, href: 'mailto:hello@attara.dev', label: 'Email' },
+  { icon: Mail, href: 'mailto:mike@attara.dev', label: 'Email' },
 ]
 
 export const focusAreas = ['Platform Engineering', 'Cloud Security', 'Distributed Systems']

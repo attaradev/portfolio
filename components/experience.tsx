@@ -214,7 +214,7 @@ function Engagement() {
             Start a project conversation
             <ArrowNudge />
           </ButtonLink>
-          <ButtonLink href="mailto:hello@attara.dev?subject=Project%20Partnership%20Inquiry" variant="secondary">
+          <ButtonLink href="mailto:mike@attara.dev?subject=Project%20Partnership%20Inquiry" variant="secondary">
             Share a brief
           </ButtonLink>
         </div>

@@ -33,10 +33,10 @@ export const expertiseAreas: ExpertiseArea[] = [
   },
   {
     icon: Code,
-    title: 'Backend and distributed systems',
+    title: 'Software engineering',
     description:
-      'Services, APIs and messaging that keep working when traffic spikes or a dependency fails: idempotency, retries, outboxes and dead-letter queues.',
-    topics: ['Event-driven', 'NATS JetStream', 'PostgreSQL', 'API design'],
+      'Backend services, APIs and web apps that keep working when traffic spikes or a dependency fails: idempotency, retries, outboxes and dead-letter queues.',
+    topics: ['Go', 'Node.js', 'NestJS', 'React', 'Next.js', 'PostgreSQL'],
   },
   {
     icon: Users,
@@ -193,7 +193,7 @@ export const aboutBio = {
   paragraph1:
     "I moved into software in 2019 and spent the next few years on backend work: Vodafone's AI assistant, then the payments core at Wewire, a cross-border B2B fintech. Wallets, KYC, reconciliation, transaction services carrying $2M+ a month. That's where I learned to care about idempotency, audit trails and what happens when a webhook arrives twice.",
   paragraph2:
-    "Now I work on the layer underneath. At Purple Wave Auction I build the shared platform: one sign-in for every service, deployment pipelines on AWS and Kubernetes, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too.",
+    "These days I write software for the layer underneath. At Purple Wave Auction I build the shared platform: one sign-in for every service, deployment pipelines on AWS and Kubernetes, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too. I'm also building my cybersecurity skills beyond the cloud, through the Google and ALX cybersecurity programmes this year.",
   paragraph3:
     'Outside work I run workshops with DjangoGirls, RailsGirls and GDG Accra. The industry gave me a lot; this is how I give some back.',
   blogLink: {

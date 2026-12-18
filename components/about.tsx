@@ -161,7 +161,7 @@ function Certifications() {
       id="certifications"
       index="04 — Credentials"
       title="Learning and certifications"
-      description="Always learning, mostly cloud, Kubernetes and security."
+      description="Always learning: cloud and Kubernetes, and right now cybersecurity."
       aside={
         <a
           href={credlyProfileUrl}
@@ -202,7 +202,7 @@ function Certifications() {
 export default function About() {
   return (
     <div className={`${frame} pt-10`}>
-      <PageHeader index="02" label="About" title="Teacher turned platform engineer." />
+      <PageHeader index="02" label="About" title="Teacher turned software engineer." />
       <Story />
       <Principles />
       <Expertise />

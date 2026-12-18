@@ -22,6 +22,7 @@ export const careerHighlights: CareerHighlight[] = [
 ]
 
 export const focusAreas = [
+  'Software Engineering',
   'Platform Engineering',
   'Cloud Security',
   'Event-Driven Systems',
@@ -91,12 +92,12 @@ export const experiences: Experience[] = [
     company: 'Vodafone',
     period: 'Aug 2021 - Feb 2023',
     employmentType: 'Contract',
-    description: "Maintained the microservices behind TOBi, Vodafone's customer-facing AI assistant.",
+    description: "Built and maintained the microservices behind TOBi, Vodafone's customer-facing AI assistant.",
     highlights: [
-      'Set up SLO-based monitoring and alerting for the assistant services.',
-      'Designed REST APIs connecting the assistant to CRM, analytics and NLP services.',
+      'Re-architected the TOBi chatbot engine to serve customers across SMS, WhatsApp and the web.',
+      'Optimised core Node.js services and restructured heavy PostgreSQL queries so the system held up at peak traffic.',
     ],
-    skills: ['Node.js', 'TypeScript', 'Microservices', 'AWS', 'REST APIs'],
+    skills: ['Node.js', 'TypeScript', 'PostgreSQL', 'Microservices', 'AWS'],
   },
   {
     title: 'Software Developer',
@@ -141,4 +142,4 @@ export const experiences: Experience[] = [
 ]
 
 export const experienceIntro =
-  'Seven years in software, mostly backend and payments, now platform engineering. Three years teaching before that.'
+  'Seven years in software, mostly backend and payments, now software and platform engineering. Three years teaching before that.'

@@ -6,8 +6,11 @@ import { profile } from '@/data/profile'
 const siteUrl = 'https://www.attara.dev'
 
 const KNOWS_ABOUT = [
+  'Software Engineering',
+  'Backend Development',
   'Platform Engineering',
   'Cloud Security',
+  'Cybersecurity',
   'DevSecOps',
   'Infrastructure as Code',
   'Terraform',
@@ -20,6 +23,10 @@ const KNOWS_ABOUT = [
   'Go',
   'Ruby on Rails',
   'TypeScript',
+  'Node.js',
+  'NestJS',
+  'React',
+  'Next.js',
   'PostgreSQL',
   'NATS JetStream',
   'Observability',

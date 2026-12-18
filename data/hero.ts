@@ -3,7 +3,7 @@ import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 export const heroContent = {
   headline: 'I build the platform product teams ship on.',
   subheadline:
-    'Infrastructure, delivery pipelines and security guardrails on AWS and Kubernetes. I spent years building payment and backend systems before moving to platform engineering, so I build with the people who run production in mind.',
+    'I write backend services and developer tools, and build the infrastructure, delivery pipelines and security guardrails they run on, on AWS and Kubernetes. Years on payment systems taught me to build for the people who run production.',
 }
 
 export const heroCtas = {
@@ -31,7 +31,7 @@ export const proofStats: ProofStat[] = [
   {
     value: '7 yrs',
     label: 'In software',
-    context: 'Backend and payments, then platform engineering. Three years teaching before that',
+    context: 'Backend and payments, now software and platform engineering. Three years teaching before that',
   },
   {
     value: 'AWS CB',
@@ -57,9 +57,9 @@ export const whatIDo: WhatIDo[] = [
       'Transactional outbox, idempotent consumers and dead-letter queues on NATS JetStream. I maintain two open-source libraries for this.',
   },
   {
-    title: 'Payment backends',
+    title: 'Backend and web apps',
     description:
-      'Wallets, KYC flows and reconciliation. I built these at Wewire, where a lost or duplicated transaction is a finance problem, not a bug report.',
+      'Services and web apps in Go, Node.js, NestJS, Rails, React and Next.js, including payments: wallets, KYC and reconciliation at Wewire, where a lost or duplicated transaction is a finance problem, not a bug report.',
   },
 ]
 

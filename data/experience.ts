@@ -134,7 +134,7 @@ export const experiences: Experience[] = [
     company: 'Ghana Education Service',
     period: 'Sep 2016 - May 2019',
     description:
-      'Taught science and ICT. This is where I learned to explain hard ideas simply, which I still lean on in design reviews and documentation.',
+      'Taught science, mathematics and ICT (Information and Communication Technology). This is where I learned to explain hard ideas simply, which I still lean on in design reviews and documentation.',
     highlights: ['Introduced hands-on ICT lessons so students used what they were learning.'],
     skills: ['Teaching', 'Facilitation', 'Public Speaking'],
   },

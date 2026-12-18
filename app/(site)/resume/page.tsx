@@ -4,7 +4,7 @@ import Resume from '@/components/resume'
 export const metadata = createMetadata({
   title: 'Resume — Mike Attara | Platform Engineer',
   description:
-    'Platform engineer: AWS, Kubernetes, Terraform, CI/CD and cloud security, after seven years in backend and fintech. Downloadable PDF.',
+    'Platform engineer with seven years in software: AWS, Kubernetes, CI/CD and cloud security. Read it here or download the PDF.',
   path: '/resume',
   type: 'profile',
 })

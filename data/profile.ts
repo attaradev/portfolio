@@ -7,6 +7,6 @@ export const profile = {
   role: 'Platform Engineer',
   /** One line for search results and link previews. */
   summary:
-    'Platform engineer working on AWS and Kubernetes: infrastructure, delivery pipelines and security guardrails, with seven years of backend and fintech work behind them. AWS Community Builder (Security).',
+    'Platform engineer on AWS and Kubernetes: shared sign-in, delivery pipelines and security defaults. Seven years in software, most of it backend and payments. AWS Community Builder (Security).',
   location: 'Accra, Ghana · GMT · Remote',
 }

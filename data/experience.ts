@@ -12,7 +12,7 @@ export const careerHighlights: CareerHighlight[] = [
     icon: BriefcaseBusiness,
     title: 'Platform and security',
     description:
-      'Deployment pipelines, observability and least-privilege access, built as defaults rather than review steps.',
+      'Shared sign-in, signed builds and GitOps delivery, built in as defaults rather than added as review steps.',
   },
   {
     icon: Users,
@@ -25,7 +25,7 @@ export const focusAreas = [
   'Platform Engineering',
   'Cloud Security',
   'Event-Driven Systems',
-  'Observability',
+  'Identity and Access',
   'DevOps Automation',
   'Technical Leadership',
 ]
@@ -37,13 +37,14 @@ export const experiences: Experience[] = [
     period: 'Nov 2025 - Present',
     employmentType: 'Contract',
     description:
-      'I own platform reliability and developer experience for the auction platform: the infrastructure, deployment pipelines and observability the product teams depend on.',
+      'I build the shared platform the product teams ship on: sign-in for every service, delivery pipelines and access on AWS and Kubernetes.',
     highlights: [
-      'Building infrastructure automation and deployment pipelines that take friction out of releases.',
-      'Running the observability stack: metrics, logging and alerting for production systems.',
-      'Moving environments to least-privilege access and PII-safe data workflows.',
+      'Moved services onto one OAuth2/OIDC sign-in, checked at the API gateway and rolled out route by route.',
+      'Built signing-key rotation that runs in every environment without restarts.',
+      'Replaced network calls inside database transactions with an outbox and retried relays.',
+      'Built shared CI with keyless image signing, and GitOps promotion from QA to production.',
     ],
-    skills: ['Kubernetes', 'Terraform', 'AWS', 'CI/CD', 'Observability', 'Go', 'TypeScript'],
+    skills: ['Kubernetes', 'AWS', 'Argo CD', 'GitHub Actions', 'OAuth2/OIDC', 'Go', 'TypeScript'],
     current: true,
   },
   {

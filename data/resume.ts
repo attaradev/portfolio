@@ -52,7 +52,7 @@ export const resumeExperiences = [
     location: 'Remote',
     period: 'Sep 2024 – Nov 2025',
     bullets: [
-      'Built NATS JetStream sync between two Rails apps, now running on my open-source gem jetstream_bridge',
+      'Built NATS JetStream sync between two Rails apps, now running on JetStream Bridge, my open-source gem',
       'Designed an event-driven media ingestion pipeline and the sync layer for offline mobile apps',
       'Added service health monitoring with custom probes and alerting',
     ],
@@ -98,13 +98,13 @@ export const resumeExperiences = [
 ]
 
 export const openSource = {
-  title: 'jetstream_bridge · ditto',
+  title: 'JetStream Bridge · Ditto',
   role: 'Creator & Maintainer',
-  description: 'Platform and messaging tools on RubyGems, Homebrew, PyPI and npm.',
+  description: 'Platform and messaging tools published to RubyGems, Homebrew, PyPI and npm.',
   highlights: [
-    'jetstream_bridge (Ruby): reliable NATS messaging for Rails; 22,000+ downloads',
-    'ditto (Go): disposable, scrubbed test databases; seven releases',
-    'floci: upstream change for real CNIs in emulated EKS (merged)',
+    'JetStream Bridge (Ruby): reliable NATS messaging for Rails, running in production',
+    'Ditto (Go): disposable test databases with personal data scrubbed out',
+    'floci: upstream change that lets the emulated EKS cluster run a real CNI (merged)',
   ],
   url: 'github.com/attaradev',
 }

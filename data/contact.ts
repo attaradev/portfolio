@@ -31,7 +31,7 @@ export const contactIntents = [
     id: 'other',
     icon: HelpCircle,
     label: 'Other',
-    description: 'Question, open source collaboration, or just want to connect.',
+    description: 'A question, an open-source idea, or just to say hello.',
   },
 ] as const
 
@@ -57,8 +57,8 @@ export const intentFields: Record<ContactIntent, { label: string; placeholder: s
     },
   ],
   speaking: [
-    { label: 'Organization / Event Name', placeholder: 'DevConf 2024' },
-    { label: 'Event Date', placeholder: 'March 15, 2024' },
+    { label: 'Organization / Event Name', placeholder: 'DevConf 2027' },
+    { label: 'Event Date', placeholder: 'March 15, 2027' },
     {
       label: 'What topic are you interested in?',
       placeholder: 'e.g., "Event-driven architecture patterns", "Building observability from scratch"',
@@ -106,7 +106,7 @@ export const contactExpectations: ContactHighlight[] = [
     icon: Handshake,
     title: 'Next steps',
     description:
-      "Full-time: I'll review and respond with availability. Consulting: clarifying questions first, then scope discussion.",
+      "Full-time roles: I'll reply with my availability. Consulting: I'll ask a few questions first, then we agree the scope.",
   },
 ]
 
@@ -114,28 +114,28 @@ export const socialLinks: SocialLink[] = [
   {
     icon: BookOpen,
     label: 'Blog',
-    helper: 'Deep dives & field notes',
-    cta: 'Read articles',
+    helper: 'Posts on security and architecture',
+    cta: 'Read the blog',
     href: 'https://blog.attara.dev',
   },
   {
     icon: GithubIcon,
     label: 'GitHub',
-    helper: 'Open-source & code samples',
-    cta: 'Explore repos',
+    helper: 'Open source and code',
+    cta: 'See repositories',
     href: 'https://github.com/attaradev',
   },
   {
     icon: LinkedinIcon,
     label: 'LinkedIn',
-    helper: 'Professional updates & network',
+    helper: 'Work history and updates',
     cta: 'Connect',
     href: 'https://linkedin.com/in/attaradev',
   },
   {
     icon: XIcon,
     label: 'X (Twitter)',
-    helper: 'Thoughts on engineering',
+    helper: 'Short notes on engineering',
     cta: 'Follow',
     href: 'https://twitter.com/attaradev',
   },

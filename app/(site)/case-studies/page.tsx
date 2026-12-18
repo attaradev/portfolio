@@ -2,9 +2,9 @@ import { createMetadata } from '@/lib/metadata'
 import CaseStudies from '@/components/case-studies'
 
 export const metadata = createMetadata({
-  title: 'Case Studies — Payment Reconciliation, Event-Driven Migration, Observability',
+  title: 'Case Studies — Platform, Payments and Open Source',
   description:
-    'Three engineering problems in depth: rebuilding payment reconciliation on an event log, moving payment flows out of a monolith, and building observability from nothing.',
+    'Engineering problems in depth: central sign-in, permission changes that survive failure, payment reconciliation, reliable NATS messaging, disposable test databases, a monolith migration and observability.',
   path: '/case-studies',
   type: 'website',
 })

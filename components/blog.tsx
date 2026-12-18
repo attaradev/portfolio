@@ -1,5 +1,6 @@
-import PostList from '@/components/post-list'
-import { ButtonLink, PageHeader, Section, frame } from '@/components/ui/primitives'
+import PostList from '@/components/posts'
+import { ButtonLink } from '@/components/ui/button'
+import { frame, PageHeader, Section } from '@/components/ui/layout'
 import { posts, postsByYear, writingProfileUrl } from '@/data/writing'
 
 export default function Blog() {

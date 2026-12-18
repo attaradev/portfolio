@@ -11,7 +11,10 @@ import {
   aboutBio,
 } from '@/data/about'
 import type { Certification } from '@/types/content'
-import { ArrowNudge, Eyebrow, PageHeader, RowList, Section, Tag, frame } from '@/components/ui/primitives'
+import { ArrowNudge } from '@/components/ui/button'
+import { frame, PageHeader, Section } from '@/components/ui/layout'
+import { RowList } from '@/components/ui/list'
+import { Eyebrow, Tag } from '@/components/ui/typography'
 
 function Story() {
   return (
@@ -103,7 +106,7 @@ function Community() {
       <figure className="mb-10">
         <div className="relative aspect-3/2 overflow-hidden rounded-lg border border-border bg-muted">
           <Image
-            src="/images/pycon-ghana-workshop.jpg"
+            src="/images/pycon.jpg"
             alt="Mike Attara working on a laptop at a PyCon Ghana workshop"
             fill
             sizes="(min-width: 1024px) 48rem, 100vw"

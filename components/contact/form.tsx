@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Send, CheckCircle, AlertCircle, ArrowLeft, Loader2 } from 'lucide-react'
 
-import { buttonClasses } from '@/components/ui/primitives'
+import { buttonClasses } from '@/components/ui/button'
 import { contactIntents, intentFields, consultingOptions, speakingFormats, type ContactIntent } from '@/data/contact'
 
 const baseSchema = z.object({

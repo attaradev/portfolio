@@ -1,4 +1,5 @@
-import { ArrowNudge, Tag } from '@/components/ui/primitives'
+import { ArrowNudge } from '@/components/ui/button'
+import { Tag } from '@/components/ui/typography'
 import type { Post } from '@/types/content'
 
 const postDate = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })

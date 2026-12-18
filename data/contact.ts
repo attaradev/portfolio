@@ -1,5 +1,5 @@
 import { BookOpen, CalendarDays, Clock, Handshake, Briefcase, MessageSquare, Mic, HelpCircle } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/brand-icons'
+import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/icons'
 import type { ContactHighlight, SocialLink } from '@/types/content'
 
 export const contactIntro = {

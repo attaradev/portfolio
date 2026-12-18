@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
-/** Lucide icon or a brand mark with the same props (see components/ui/brand-icons). */
+/** Lucide icon or a brand mark with the same props (see components/ui/icons). */
 type IconComponent =
   | LucideIcon
   | ComponentType<{

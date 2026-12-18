@@ -2,7 +2,7 @@
 
 Source: the Geist variable woff2 files that ship inside `next` (latin subset). Geist and Geist Mono
 are © The Geist Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org).
-Run with the throwaway font environment from brand/README.md: <venv>/bin/python brand/pdf_fonts.py
+Run with the throwaway font environment from brand/README.md: <venv>/bin/python brand/fonts.py
 """
 
 from pathlib import Path
@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parent.parent
 SRC = next(ROOT.glob('node_modules/.pnpm/next@16*/node_modules/next/dist/next-devtools/server/font'))
 OUT = ROOT / 'public' / 'fonts'
-CUTS = [('geist-latin.woff2', 'geist', (400, 500, 600)), ('geist-mono-latin.woff2', 'geist-mono', (400,))]
+CUTS = [('geist-latin.woff2', 'geist', (400, 500, 600)), ('geist-mono-latin.woff2', 'mono', (400,))]
 
 
 def build():

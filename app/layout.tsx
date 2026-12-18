@@ -1,8 +1,8 @@
 import type React from 'react'
 import { Geist, Geist_Mono } from 'next/font/google'
-import { ThemeProvider } from '@/components/theme-provider'
+import { ThemeProvider } from '@/components/theme/provider'
 import { baseMetadata } from '@/lib/metadata'
-import { getHomepageStructuredData, generateStructuredDataScript } from '@/lib/structured-data'
+import { getHomepageStructuredData, generateStructuredDataScript } from '@/lib/schema'
 import './globals.css'
 
 const geist = Geist({

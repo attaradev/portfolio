@@ -79,7 +79,7 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
     <article
       id={study.id}
       aria-labelledby={`${study.id}-title`}
-      className="border-t-2 border-foreground pt-8 pb-16 sm:pb-24"
+      className="reveal border-t-2 border-foreground pt-8 pb-16 sm:pb-24"
     >
       <header className="pb-10">
         <Eyebrow className="mb-5 flex items-center gap-3">
@@ -187,7 +187,7 @@ export default function CaseStudies() {
         <CaseStudyArticle key={study.id} study={study} index={index} />
       ))}
 
-      <section aria-labelledby="case-cta" className="border-t border-border py-16 sm:py-20">
+      <section aria-labelledby="case-cta" className="reveal border-t border-border py-16 sm:py-20">
         <h2 id="case-cta" className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
           Working on a similar problem?
         </h2>

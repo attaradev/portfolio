@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react'
+import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
 type ThemePreference = Theme | 'system'
@@ -42,9 +43,17 @@ function subscribeToSystemTheme(onChange: () => void) {
 const systemPrefersDark = () => window.matchMedia(DARK_QUERY).matches
 const serverPrefersDark = () => false
 
+/** Hold off CSS colour transitions for a couple of frames so every element switches together. */
+function suspendTransitions(root: HTMLElement) {
+  root.dataset.themeSwitching = ''
+  requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.themeSwitching))
+}
+
 /** Reflect the theme on <html> (class + data attribute) and persist explicit choices. */
 function applyTheme(preference: ThemePreference, resolved: Theme) {
   const root = document.documentElement
+  const isDark = root.classList.contains('dark')
+  if (isDark !== (resolved === 'dark')) suspendTransitions(root)
   root.classList.toggle('dark', resolved === 'dark')
   if (preference === 'system') {
     if (resolved === 'dark') root.dataset.theme = 'dark'
@@ -63,7 +72,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => applyTheme(theme, resolvedTheme), [theme, resolvedTheme])
 
-  const toggleTheme = useCallback(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'), [resolvedTheme])
+  // Crossfade the switch with a view transition where supported; otherwise switch instantly.
+  const toggleTheme = useCallback(() => {
+    const next: Theme = resolvedTheme === 'dark' ? 'light' : 'dark'
+    const commit = () => {
+      applyTheme(next, next)
+      flushSync(() => setTheme(next))
+    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || reduceMotion) commit()
+    else document.startViewTransition(commit)
+  }, [resolvedTheme])
 
   const value = useMemo(() => ({ theme, resolvedTheme, setTheme, toggleTheme }), [theme, resolvedTheme, toggleTheme])
 

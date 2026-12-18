@@ -72,7 +72,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
 
 export default function Projects() {
   return (
-    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-16 sm:pt-24`}>
       <PageHeader
         index="03"
         label="Projects"

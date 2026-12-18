@@ -100,6 +100,10 @@
   --text-title--line-height: 1.1;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Motion: quiet and purposeful. Fast for hover, base for state, slow for arrivals. */
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
 }
 
 @layer base {
@@ -195,6 +199,39 @@
     }
   }
 
+  /* Sections rise in as they scroll into view. Pure CSS (scroll-driven animation), so
+     nothing waits on JavaScript: content already on screen at load is past the range and
+     paints fully visible, and browsers without support simply show everything. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0 entry 9rem;
+      }
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Theme switches change every colour at once: no per-element colour transitions
+     lagging behind (the crossfade comes from the view transition instead). */
+  [data-theme-switching],
+  [data-theme-switching] *,
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition: none !important;
+  }
+
   .tabular {
     font-variant-numeric: tabular-nums;
   }
@@ -222,7 +259,8 @@
       background: #fff !important;
     }
 
-    .page-enter {
+    .page-enter,
+    .reveal {
       animation: none !important;
     }
   }
@@ -239,5 +277,37 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/* View transitions. Route changes: the sidebar stays put while the page content swaps;
+   the old page fades out quickly in place and the new one rises in. The theme toggle
+   crossfades the whole page (the default root animation). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+}
+
+::view-transition-group(.page) {
+  animation: none;
+}
+
+::view-transition-old(.page) {
+  animation: vt-fade-out 120ms var(--ease-out-quart) both;
+}
+
+::view-transition-new(.page) {
+  animation: page-enter 360ms var(--ease-out-quart) 60ms both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
   }
 }

@@ -28,3 +28,6 @@ yarn-error.log*
 next-env.d.ts
 # Private career notes (CV review, gaps); never publish
 notes/
+
+# Python
+__pycache__/

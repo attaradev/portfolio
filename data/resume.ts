@@ -104,7 +104,7 @@ export const openSource = {
 }
 
 export const technicalWriting = {
-  description: 'I write at blog.attara.dev, mostly about:',
+  description: 'I write at attara.medium.com, mostly about:',
   topics: ['Cloud security on AWS', 'Event-driven architecture and ADRs', 'Testing and data strategy'],
 }
 

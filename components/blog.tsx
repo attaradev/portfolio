@@ -13,7 +13,7 @@ export default function Blog() {
         lead="Cloud security, delivery pipelines, testing and architecture."
       >
         <ButtonLink href={writingProfileUrl} variant="secondary">
-          Visit blog.attara.dev
+          Read on Medium
         </ButtonLink>
       </PageHeader>
 

@@ -86,7 +86,7 @@ export const communityHighlights: CommunityHighlight[] = [
   },
   {
     title: 'Writer',
-    description: 'Posts on cloud security, testing and architecture at blog.attara.dev.',
+    description: 'Posts on cloud security, testing and architecture on Medium.',
   },
 ]
 
@@ -197,8 +197,8 @@ export const aboutBio = {
   paragraph3:
     'Outside work I run workshops with DjangoGirls, RailsGirls and GDG Accra. The industry gave me a lot; this is how I give some back.',
   blogLink: {
-    text: 'blog.attara.dev',
-    url: 'https://blog.attara.dev',
+    text: 'attara.medium.com',
+    url: 'https://attara.medium.com',
     context: 'I write at',
     continuation: ': cloud security, testing, and architecture decisions.',
   },

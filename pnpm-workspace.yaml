@@ -6,3 +6,15 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# Note: eslint-config-next@16 runs on ESLint 10, but eslint-plugin-import, -jsx-a11y and -react
+# have not widened their declared peer range yet, so `pnpm peers check` reports it. Lint is verified to run.
+minimumReleaseAgeExclude:
+  - jscpd-darwin-arm64@5.4.4
+  - jscpd-darwin-x64@5.4.4
+  - jscpd-linux-arm64-gnu@5.4.4
+  - jscpd-linux-arm64-musl@5.4.4
+  - jscpd-linux-x64-gnu@5.4.4
+  - jscpd-linux-x64-musl@5.4.4
+  - jscpd-windows-arm64-msvc@5.4.4
+  - jscpd-windows-x64-msvc@5.4.4
+  - jscpd@5.4.4

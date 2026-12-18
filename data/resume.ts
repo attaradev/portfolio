@@ -1,3 +1,5 @@
+import { earnedCertifications } from '@/data/about'
+
 export const resumeIntro = {
   headline: 'Resume',
   description: 'Review credentials below or download the PDF. For deeper context, see Case Studies and Experience.',
@@ -124,16 +126,7 @@ export const technicalWriting = {
   ],
 }
 
-export const certifications = [
-  { name: 'AWS Certified Solutions Architect – Associate', status: 'completed' as const },
-  { name: 'AWS Certified Developer – Associate', status: 'completed' as const },
-  { name: 'AWS Certified Cloud Practitioner', status: 'completed' as const },
-  { name: 'Kubernetes and Cloud Native Associate (KCNA)', status: 'completed' as const },
-  { name: 'GitHub Copilot Certified', status: 'completed' as const },
-  { name: 'Google Cybersecurity Professional Certificate', status: 'completed' as const },
-  { name: 'Cybersecurity – ALX', status: 'completed' as const },
-  { name: 'Google IT Support Professional Certificate', status: 'completed' as const },
-]
+export const certifications = earnedCertifications.map((cert) => ({ name: cert.title }))
 
 export const education = {
   degree: 'Bachelor of Education in Information Technology',

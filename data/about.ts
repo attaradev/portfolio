@@ -87,64 +87,87 @@ export const communityHighlights: CommunityHighlight[] = [
 /** Credly profile (read 2026-12-18). Certifications with a Credly badge link to it; keep the two in step. */
 export const credlyProfileUrl = 'https://www.credly.com/users/attaradev'
 
+/**
+ * Single source for About, the resume (web and PDF) and structured data.
+ * Order: exam-based certifications, then professional certificates, then in progress;
+ * newest first within each group, undated entries last in their group.
+ */
 export const certifications: Certification[] = [
   {
-    title: 'AWS Solutions Architect Associate',
-    description: 'Architecture design on AWS · 2025',
-    status: 'completed',
-    verifyUrl: 'https://www.credly.com/badges/f37e8047-8d45-4b5e-91ad-925580ee279c',
-  },
-  {
-    title: 'AWS Developer Associate',
-    description: 'Application development on AWS · 2025',
-    status: 'completed',
-    verifyUrl: 'https://www.credly.com/badges/fc05ab6e-a7e2-4c57-b3c4-dd7874486768',
-  },
-  {
-    title: 'AWS Cloud Practitioner',
-    description: 'Cloud fundamentals · 2025',
-    status: 'completed',
-    verifyUrl: 'https://www.credly.com/badges/a09a7f86-daaa-468e-b7f6-c6a1d4df4087',
-  },
-  {
     title: 'Kubernetes and Cloud Native Associate (KCNA)',
-    description: 'The Linux Foundation · 2026',
+    issuer: 'The Linux Foundation',
+    year: '2026',
+    kind: 'certification',
     status: 'completed',
     verifyUrl: 'https://www.credly.com/badges/f15e88a2-6a86-4739-a1cb-55f4af30aa52',
   },
   {
+    title: 'AWS Certified Solutions Architect – Associate',
+    issuer: 'Amazon Web Services',
+    year: '2025',
+    kind: 'certification',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/f37e8047-8d45-4b5e-91ad-925580ee279c',
+  },
+  {
+    title: 'AWS Certified Developer – Associate',
+    issuer: 'Amazon Web Services',
+    year: '2025',
+    kind: 'certification',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/fc05ab6e-a7e2-4c57-b3c4-dd7874486768',
+  },
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    year: '2025',
+    kind: 'certification',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/a09a7f86-daaa-468e-b7f6-c6a1d4df4087',
+  },
+  {
+    title: 'GitHub Copilot Certification',
+    issuer: 'GitHub',
+    kind: 'certification',
+    status: 'completed',
+  },
+  {
     title: 'Google Cybersecurity Professional Certificate',
-    description: 'Google, via Coursera · 2026',
+    issuer: 'Google, via Coursera',
+    year: '2026',
+    kind: 'certificate',
     status: 'completed',
     verifyUrl: 'https://www.credly.com/badges/0242ab91-9300-4af0-9f1a-676651ceecd3',
   },
   {
-    title: 'GitHub Copilot',
-    description: 'AI-assisted development practices',
-    status: 'completed',
-  },
-  {
-    title: 'Cybersecurity',
-    description: 'ALX Africa',
+    title: 'ALX Cybersecurity',
+    issuer: 'ALX Africa',
+    kind: 'certificate',
     status: 'completed',
   },
   {
     title: 'Google IT Support Professional Certificate',
-    description: 'Google, via Coursera · 2021',
+    issuer: 'Google, via Coursera',
+    year: '2021',
+    kind: 'certificate',
     status: 'completed',
     verifyUrl: 'https://www.credly.com/badges/e7b62ce4-f570-4475-9456-24ec80933671',
   },
   {
-    title: 'AWS DevOps Engineer Professional',
-    description: 'Automation and reliability at scale',
+    title: 'AWS Certified DevOps Engineer – Professional',
+    issuer: 'Amazon Web Services',
+    kind: 'certification',
     status: 'in-progress',
   },
   {
-    title: 'AWS Solutions Architect Professional',
-    description: 'Complex architecture and migration',
+    title: 'AWS Certified Solutions Architect – Professional',
+    issuer: 'Amazon Web Services',
+    kind: 'certification',
     status: 'in-progress',
   },
 ]
+
+export const earnedCertifications = certifications.filter((cert) => cert.status === 'completed')
 
 export const aboutBio = {
   intro:

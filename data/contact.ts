@@ -4,7 +4,8 @@ import type { ContactHighlight, SocialLink } from '@/types/content'
 
 export const contactIntro = {
   headline: "Let's talk.",
-  description: 'Platform work, an architecture problem, speaking, or an open-source idea. I reply within 48 hours.',
+  description:
+    'Platform or software engineering work, an architecture problem, speaking, or an open-source idea. I reply within 48 hours.',
 }
 
 export const contactIntents = [
@@ -12,7 +13,7 @@ export const contactIntents = [
     id: 'hiring',
     icon: Briefcase,
     label: 'Full-Time Role',
-    description: 'Remote platform, infrastructure or reliability role.',
+    description: 'Remote platform engineering or software engineering role.',
   },
   {
     id: 'consulting',

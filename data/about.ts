@@ -132,10 +132,12 @@ export const certifications: Certification[] = [
     verifyUrl: 'https://www.credly.com/badges/a09a7f86-daaa-468e-b7f6-c6a1d4df4087',
   },
   {
-    title: 'GitHub Copilot Certification',
-    issuer: 'GitHub',
+    title: 'GitHub Copilot',
+    issuer: 'GitHub, via Microsoft',
+    year: '2025',
     kind: 'certification',
     status: 'completed',
+    verifyUrl: 'https://learn.microsoft.com/en-us/users/attaradev/credentials/c7e56161ed1081ad',
   },
   {
     title: 'Google Cybersecurity Professional Certificate',

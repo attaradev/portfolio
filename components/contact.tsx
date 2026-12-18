@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 
-import ContactForm from '@/components/contact-form'
+import ContactForm from '@/components/contact/form'
 import { contactIntro, contactIntents, contactExpectations, socialLinks, type ContactIntent } from '@/data/contact'
-import { ArrowNudge, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
+import { ArrowNudge } from '@/components/ui/button'
+import { frame, PageHeader } from '@/components/ui/layout'
+import { Eyebrow } from '@/components/ui/typography'
 
 export default function Contact() {
   const [selectedIntent, setSelectedIntent] = useState<ContactIntent | null>(null)

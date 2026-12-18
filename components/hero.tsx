@@ -5,9 +5,12 @@ import { caseStudies } from '@/data/case-studies'
 import { quickFacts } from '@/data/navigation'
 import { posts } from '@/data/writing'
 import { profile } from '@/data/profile'
-import PostList from '@/components/post-list'
-import { ArrowNudge, ButtonLink, DashList, Eyebrow, Section, frame } from '@/components/ui/primitives'
-import ResumeDownloadButton from '@/components/resume-download-button'
+import PostList from '@/components/posts'
+import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { frame, Section } from '@/components/ui/layout'
+import { DashList } from '@/components/ui/list'
+import { Eyebrow } from '@/components/ui/typography'
+import ResumeDownloadButton from '@/components/resume/download'
 
 function Intro() {
   return (

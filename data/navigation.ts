@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/brand-icons'
+import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/icons'
 import type { NavItem, SocialLink } from '@/types/content'
 import { caseStudies } from '@/data/case-studies'
 import { projects } from '@/data/projects'

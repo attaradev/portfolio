@@ -5,8 +5,11 @@ import { X } from 'lucide-react'
 
 import { careerHighlights, focusAreas, experiences, experienceIntro } from '@/data/experience'
 import type { Experience as Role } from '@/types/content'
-import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
-import ResumeDownloadButton from '@/components/resume-download-button'
+import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { frame, PageHeader } from '@/components/ui/layout'
+import { DashList } from '@/components/ui/list'
+import { Eyebrow } from '@/components/ui/typography'
+import ResumeDownloadButton from '@/components/resume/download'
 import { cn } from '@/lib/utils'
 
 const engagementList = [
@@ -31,6 +34,8 @@ function SkillChip({ skill, active, onToggle, title }: SkillChipProps) {
       type="button"
       onClick={() => onToggle(skill)}
       aria-pressed={active}
+      data-slot="skill-chip"
+      data-state={active ? 'on' : 'off'}
       title={title}
       className={cn(
         'rounded-xs border px-1.5 py-0.5 font-mono text-[0.6875rem] leading-4 transition-colors',
@@ -115,6 +120,7 @@ function FilterBar({ selectedSkill, matching, showFilters, onToggleFilters, onTo
             onClick={onToggleFilters}
             aria-expanded={showFilters}
             aria-controls="skill-filter-panel"
+            data-state={showFilters ? 'open' : 'closed'}
             className="inline-flex h-8 items-center rounded-md border border-border-strong px-2.5 text-[0.8125rem] text-foreground transition-colors hover:bg-muted"
           >
             {showFilters ? 'Hide skills' : 'Filter by skill'}

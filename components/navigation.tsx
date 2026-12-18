@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 import { FileText, Loader2 } from 'lucide-react'
 
-import { useResumeDownload } from '@/components/resume-download-button'
-import { ThemeToggle } from '@/components/theme-toggle'
+import ResumeDownloadButton from '@/components/resume/download'
+import { ThemeToggle } from '@/components/theme/toggle'
 import { NAV_ITEMS, socialLinks, focusAreas } from '@/data/navigation'
 import { profile } from '@/data/profile'
-import { useFocusTrap } from '@/lib/use-focus-trap'
-import { useScrollSpy } from '@/lib/use-scroll-spy'
+import { useFocusTrap } from '@/lib/focus'
+import { useScrollSpy } from '@/lib/scroll'
 import { cn } from '@/lib/utils'
 import type { NavItem } from '@/types/content'
 
@@ -41,6 +41,8 @@ function NavRow({ item, index, isActive, variant, onNavigate }: NavRowProps) {
       href={item.href}
       onClick={onNavigate}
       aria-current={isActive ? 'page' : undefined}
+      data-slot="nav-link"
+      data-state={isActive ? 'active' : 'inactive'}
       className={cn(
         'group relative flex items-baseline gap-3 rounded-sm py-1.5 pr-2 pl-3 transition-colors duration-150',
         variant === 'mobile' ? 'py-3 text-lg' : 'text-[0.9375rem]',
@@ -82,6 +84,7 @@ function SectionList({ item, activeSection }: { item: NavItem; activeSection: st
             <a
               href={`#${section.id}`}
               aria-current={current ? 'location' : undefined}
+              data-state={current ? 'active' : 'inactive'}
               className={cn(
                 '-ml-px block border-l py-1 pl-3 text-[0.8125rem] leading-snug transition-colors duration-150',
                 current
@@ -157,27 +160,29 @@ function Identity({ onNavigate }: { onNavigate: () => void }) {
 
 /** Sidebar shortcut that builds and downloads the resume PDF. */
 function ResumeButton() {
-  const { download, isGenerating } = useResumeDownload()
-  const Icon = isGenerating ? Loader2 : FileText
   return (
-    <button
-      type="button"
-      onClick={download}
-      disabled={isGenerating}
-      aria-busy={isGenerating}
-      className="group mb-6 flex w-full items-center justify-between rounded-md border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-muted/50 disabled:cursor-wait"
+    <ResumeDownloadButton
+      variant="unstyled"
+      className="group mb-6 flex w-full items-center justify-between rounded-md border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-muted/50"
     >
-      <span className="flex items-center gap-2">
-        <Icon
-          size={15}
-          strokeWidth={1.75}
-          className={cn('text-muted-foreground', isGenerating && 'animate-spin')}
-          aria-hidden="true"
-        />
-        {isGenerating ? 'Generating…' : 'Download resume'}
-      </span>
-      <span className="font-mono text-[0.6875rem] text-faint group-hover:text-muted-foreground">PDF</span>
-    </button>
+      {({ isGenerating }) => {
+        const Icon = isGenerating ? Loader2 : FileText
+        return (
+          <>
+            <span className="flex items-center gap-2">
+              <Icon
+                size={15}
+                strokeWidth={1.75}
+                className={cn('text-muted-foreground', isGenerating && 'animate-spin')}
+                aria-hidden="true"
+              />
+              {isGenerating ? 'Generating…' : 'Download resume'}
+            </span>
+            <span className="font-mono text-[0.6875rem] text-faint group-hover:text-muted-foreground">PDF</span>
+          </>
+        )
+      }}
+    </ResumeDownloadButton>
   )
 }
 
@@ -215,6 +220,8 @@ function MobileMenu({ onNavigate: close }: { onNavigate: () => void }) {
     <div
       ref={mobileNavRef}
       id="mobile-navigation"
+      data-slot="mobile-menu"
+      data-state="open"
       className="fixed inset-0 top-14 z-40 overflow-y-auto bg-background md:hidden"
     >
       <div className="page-enter flex min-h-full flex-col px-6 pt-8 pb-10">

@@ -3,7 +3,10 @@ import type { ReactNode } from 'react'
 
 import { caseStudiesIntro, caseStudies } from '@/data/case-studies'
 import type { CaseStudy } from '@/types/content'
-import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
+import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { frame, PageHeader } from '@/components/ui/layout'
+import { DashList } from '@/components/ui/list'
+import { Eyebrow } from '@/components/ui/typography'
 
 interface Metric {
   label: string

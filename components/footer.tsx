@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { frame } from '@/components/ui/primitives'
+import { frame } from '@/components/ui/layout'
 
 const links = [
   { label: 'mike@attara.dev', href: 'mailto:mike@attara.dev' },

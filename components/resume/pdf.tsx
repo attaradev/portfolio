@@ -12,8 +12,8 @@ import {
   community,
 } from '@/data/resume'
 
-// Mirrors the web resume (components/resume.tsx) in its light theme: Geist and Geist Mono, a narrow
-// label column, teal dashes. Fonts are static cuts in public/fonts (see brand/pdf_fonts.py).
+// Matches the site in its light theme: Geist and Geist Mono, a narrow
+// label column, teal dashes. Fonts are static cuts in public/fonts (see brand/fonts.py).
 // In the browser they load from the site; when rendered in Node they load from disk.
 const FONT_BASE = globalThis.location ? '/fonts' : `${process.cwd()}/public/fonts`
 
@@ -25,7 +25,7 @@ Font.register({
     { src: `${FONT_BASE}/geist-600.ttf`, fontWeight: 600 },
   ],
 })
-Font.register({ family: 'Geist Mono', src: `${FONT_BASE}/geist-mono-400.ttf` })
+Font.register({ family: 'Geist Mono', src: `${FONT_BASE}/mono-400.ttf` })
 // Keep words whole instead of hyphenating them.
 Font.registerHyphenationCallback((word) => [word])
 

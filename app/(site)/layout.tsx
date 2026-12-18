@@ -7,8 +7,8 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 import Navigation from '@/components/navigation'
-import SiteFooter from '@/components/site-footer'
-import { ThemeToggle } from '@/components/theme-toggle'
+import SiteFooter from '@/components/footer'
+import { ThemeToggle } from '@/components/theme/toggle'
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -56,6 +56,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             onClick={() => setMobileMenuOpen((open) => !open)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted"
             aria-expanded={mobileMenuOpen}
+            data-state={mobileMenuOpen ? 'open' : 'closed'}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >

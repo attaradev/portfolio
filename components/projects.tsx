@@ -1,6 +1,9 @@
 import { projects, projectsIntro, externalContributions } from '@/data/projects'
 import type { Project } from '@/types/content'
-import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, Section, Tag, frame } from '@/components/ui/primitives'
+import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { frame, PageHeader, Section } from '@/components/ui/layout'
+import { DashList } from '@/components/ui/list'
+import { Eyebrow, Tag } from '@/components/ui/typography'
 import { slugify } from '@/lib/utils'
 
 function ProjectEntry({ project, index }: { project: Project; index: number }) {

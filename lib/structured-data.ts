@@ -56,6 +56,11 @@ function getPersonStructuredData(): WithContext<Person> {
       '@type': 'EducationalOrganization',
       name: 'University of Cape Coast',
     },
+    memberOf: {
+      '@type': 'Organization',
+      name: 'AWS Community Builders',
+      url: 'https://aws.amazon.com/developer/community/community-builders/',
+    },
     hasCredential: CREDENTIALS.map((name) => ({
       '@type': 'EducationalOccupationalCredential',
       name,

@@ -130,8 +130,6 @@ export const certifications = [
   { name: 'AWS Certified Cloud Practitioner', status: 'completed' as const },
   { name: 'GitHub Copilot Certified', status: 'completed' as const },
   { name: 'Cybersecurity – ALX', status: 'completed' as const },
-  // TODO(mike): add your Community Builder cohort year
-  { name: 'AWS Community Builder – Security (current)', status: 'completed' as const },
 ]
 
 export const education = {
@@ -141,6 +139,8 @@ export const education = {
 }
 
 export const community = [
+  // TODO(mike): add your Community Builder cohort year
+  'AWS Community Builder: Security category (current)',
   'Facilitator: DjangoGirls, RailsGirls, university outreach programs',
   'Speaker: GDG Accra, FOSUniverse on architecture, DevOps, and engineering enablement',
   'Mentor: Supporting underrepresented groups entering technology careers',

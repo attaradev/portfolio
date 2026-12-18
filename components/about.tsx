@@ -6,9 +6,10 @@ import {
   workingPrinciples,
   communityHighlights,
   certifications,
+  credlyProfileUrl,
   aboutBio,
 } from '@/data/about'
-import { Eyebrow, PageHeader, RowList, Section, Tag, frame } from '@/components/ui/primitives'
+import { ArrowNudge, Eyebrow, PageHeader, RowList, Section, Tag, frame } from '@/components/ui/primitives'
 
 function Story() {
   return (
@@ -107,7 +108,24 @@ function Certifications() {
   const inProgress = certifications.filter((c) => c.status === 'in-progress')
 
   return (
-    <Section id="certifications" index="04 — Credentials" title="Certifications">
+    <Section
+      id="certifications"
+      index="04 — Credentials"
+      title="Certifications"
+      description="Linked entries open their verified badge."
+      aside={
+        <a
+          href={credlyProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+        >
+          All badges on Credly
+          <ArrowNudge />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      }
+    >
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <Eyebrow className="mb-3">Earned</Eyebrow>
@@ -117,7 +135,7 @@ function Certifications() {
                 {cert.verifyUrl ? (
                   <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="link font-medium">
                     {cert.title}
-                    <span className="sr-only"> (verify on Coursera, opens in a new tab)</span>
+                    <span className="sr-only"> (verify credential, opens in a new tab)</span>
                   </a>
                 ) : (
                   <span className="font-medium text-foreground">{cert.title}</span>

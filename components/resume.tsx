@@ -34,7 +34,7 @@ function ResumeSection({ id, title, children }: { id?: string; title: string; ch
     <section
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
-      className="grid gap-x-10 gap-y-4 border-t border-border py-8 lg:grid-cols-[10rem_1fr]"
+      className="grid gap-x-10 gap-y-4 border-t border-border py-8 lg:grid-cols-[10rem_1fr] print:grid-cols-[8rem_1fr] print:gap-x-6 print:py-4"
     >
       <h2 id={id ? `${id}-heading` : undefined} className="eyebrow pt-1">
         {title}
@@ -53,22 +53,27 @@ export default function Resume() {
   ]
 
   return (
-    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
-      <PageHeader index="07" label="Resume" title="Resume" lead={resumeIntro.description}>
-        {resumeIntro.downloads.map((download) => (
-          <ResumeDownloadButton key={download.label} label={download.label} />
-        ))}
-      </PageHeader>
+    <div className={`${frame} page-enter pt-16 sm:pt-24 print:max-w-none print:p-0`}>
+      <div className="print:hidden">
+        <PageHeader index="07" label="Resume" title="Resume" lead={resumeIntro.description}>
+          {resumeIntro.downloads.map((download) => (
+            <ResumeDownloadButton key={download.label} label={download.label} />
+          ))}
+        </PageHeader>
+      </div>
 
-      <div id="resume-content" className="mb-20 rounded-md border border-border bg-card/40 px-6 sm:px-10">
+      <div
+        id="resume-content"
+        className="mb-20 rounded-md border border-border bg-card/40 px-6 sm:px-10 print:m-0 print:rounded-none print:border-0 print:bg-transparent print:p-0"
+      >
         {/* Document header */}
-        <header className="flex flex-col gap-6 py-8 sm:py-10 lg:flex-row lg:items-end lg:justify-between">
+        <header className="flex flex-col gap-6 py-8 sm:py-10 lg:flex-row lg:items-end lg:justify-between print:flex-row print:items-end print:justify-between print:pt-0 print:pb-4">
           <div>
             <p className="text-3xl font-semibold tracking-tight text-foreground">{resumeHeader.name}</p>
             <p className="mt-1 text-lg text-accent-text">{resumeHeader.title}</p>
             <p className="mt-2 text-sm text-muted-foreground">{resumeHeader.location}</p>
           </div>
-          <ul className="space-y-1 font-mono text-[0.8125rem] lg:text-right">
+          <ul className="space-y-1 font-mono text-[0.8125rem] lg:text-right print:text-right">
             {contacts.map((c) => (
               <li key={c.href}>
                 <a href={c.href} className="text-muted-foreground transition-colors hover:text-foreground">
@@ -95,9 +100,9 @@ export default function Resume() {
         </ResumeSection>
 
         <ResumeSection id="resume-experience" title="Experience">
-          <ol className="space-y-8">
+          <ol className="space-y-8 print:space-y-4">
             {resumeExperiences.map((exp) => (
-              <li key={`${exp.company}-${exp.period}`}>
+              <li key={`${exp.company}-${exp.period}`} className="break-inside-avoid">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <h3 className="font-semibold text-foreground">{exp.title}</h3>
                   <span className="font-mono text-[0.75rem] text-muted-foreground tabular">{exp.period}</span>
@@ -137,10 +142,11 @@ export default function Resume() {
         </ResumeSection>
 
         <ResumeSection id="credentials" title="Certifications">
-          <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2 print:grid-cols-1 print:gap-y-1">
             {certifications.map((cert) => (
               <li key={cert.name} className="text-[0.9375rem] text-foreground">
                 {cert.name}
+                <span className="text-muted-foreground"> · {cert.detail}</span>
               </li>
             ))}
           </ul>

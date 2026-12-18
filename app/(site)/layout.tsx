@@ -42,9 +42,9 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   }, [mobileMenuOpen])
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground print:min-h-0 print:bg-white">
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/90 px-6 backdrop-blur-md md:hidden">
+      <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/90 px-6 backdrop-blur-md md:hidden print:hidden">
         <Link href="/" className="font-semibold tracking-[-0.015em] text-foreground">
           Mike Attara
         </Link>
@@ -64,13 +64,17 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      <div className="print:hidden">
+        <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      </div>
 
-      <div className="flex min-h-screen flex-col md:ml-64 lg:ml-72">
+      <div className="flex min-h-screen flex-col md:ml-64 lg:ml-72 print:ml-0 print:min-h-0">
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
-        <SiteFooter />
+        <div className="print:hidden">
+          <SiteFooter />
+        </div>
       </div>
     </div>
   )

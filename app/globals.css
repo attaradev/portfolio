@@ -199,6 +199,34 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Print: always the light scheme on white, A4, no entrance animation. Pages opt in to
+     tighter layout with Tailwind's print: variant (see components/resume.tsx). */
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm 16mm;
+    }
+
+    :root,
+    .dark,
+    [data-theme='dark'] {
+      color-scheme: light !important;
+    }
+
+    html {
+      font-size: 11px;
+    }
+
+    html,
+    body {
+      background: #fff !important;
+    }
+
+    .page-enter {
+      animation: none !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

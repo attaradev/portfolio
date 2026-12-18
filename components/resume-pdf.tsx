@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Document, Page, Text, View, Link, StyleSheet } from '@react-pdf/renderer'
+import { Document, Font, Page, Text, View, Link, StyleSheet } from '@react-pdf/renderer'
 import {
   resumeHeader,
   professionalSummary,
@@ -12,61 +12,83 @@ import {
   community,
 } from '@/data/resume'
 
-// Palette: slate for text, teal (#0f766e) for accents. Helvetica keeps the PDF ATS-readable.
-const INK = '#0f172a'
-const TEXT = '#334155'
-const MUTED = '#64748b'
-const ACCENT = '#0f766e'
-const RULE = '#e2e8f0'
+// Mirrors the web resume (components/resume.tsx) in its light theme: Geist and Geist Mono, a narrow
+// label column, teal dashes. Fonts are static cuts in public/fonts (see brand/pdf_fonts.py).
+// In the browser they load from the site; when rendered in Node they load from disk.
+const FONT_BASE = globalThis.location ? '/fonts' : `${process.cwd()}/public/fonts`
+
+Font.register({
+  family: 'Geist',
+  fonts: [
+    { src: `${FONT_BASE}/geist-400.ttf`, fontWeight: 400 },
+    { src: `${FONT_BASE}/geist-500.ttf`, fontWeight: 500 },
+    { src: `${FONT_BASE}/geist-600.ttf`, fontWeight: 600 },
+  ],
+})
+Font.register({ family: 'Geist Mono', src: `${FONT_BASE}/geist-mono-400.ttf` })
+// Keep words whole instead of hyphenating them.
+Font.registerHyphenationCallback((word) => [word])
+
+// The site's light-theme tokens in hex
+const INK = '#11171b'
+const BODY = '#2b3237'
+const MUTED = '#555c61'
+const FAINT = '#80878c'
+const ACCENT = '#006973'
+const RULE = '#e3e6e8'
 
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 36,
-    paddingBottom: 36,
-    paddingHorizontal: 44,
-    fontFamily: 'Helvetica',
-    fontSize: 9.75,
-    lineHeight: 1.4,
-    color: TEXT,
+    paddingTop: 34,
+    paddingBottom: 34,
+    paddingHorizontal: 40,
+    fontFamily: 'Geist',
+    fontSize: 8.75,
+    lineHeight: 1.45,
+    color: MUTED,
   },
-  name: { fontSize: 22, lineHeight: 1.15, fontFamily: 'Helvetica-Bold', color: INK },
-  title: { fontSize: 11, lineHeight: 1.3, fontFamily: 'Helvetica-Bold', color: ACCENT, marginTop: 2 },
-  contactRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, color: MUTED },
-  contactLink: { color: MUTED, textDecoration: 'none' },
-  section: { marginTop: 12 },
-  sectionTitle: {
-    fontSize: 9,
-    fontFamily: 'Helvetica-Bold',
-    color: INK,
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 12 },
+  name: { fontSize: 20, lineHeight: 1.15, fontWeight: 600, color: INK },
+  title: { fontSize: 11, lineHeight: 1.3, color: ACCENT, marginTop: 2 },
+  location: { fontSize: 8, marginTop: 4 },
+  contacts: { alignItems: 'flex-end' },
+  mono: { fontFamily: 'Geist Mono', fontSize: 7.5 },
+  contactLink: { fontFamily: 'Geist Mono', fontSize: 7.5, color: MUTED, textDecoration: 'none', lineHeight: 1.6 },
+  section: { flexDirection: 'row', borderTopWidth: 0.75, borderTopColor: RULE, paddingVertical: 9 },
+  label: {
+    width: 84,
+    paddingTop: 1.5,
+    // No letter-spacing: text extraction would read it as "S U M M A R Y"
+    fontSize: 7,
     textTransform: 'uppercase',
-    letterSpacing: 1,
-    paddingBottom: 3,
-    marginBottom: 6,
-    borderBottomWidth: 0.75,
-    borderBottomColor: RULE,
+    color: MUTED,
   },
-  row: { flexDirection: 'row', marginBottom: 2 },
-  rowLabel: { width: 108, fontFamily: 'Helvetica-Bold', color: INK },
+  content: { flex: 1 },
+  summary: { color: BODY, fontSize: 9.25 },
+  row: { flexDirection: 'row', marginBottom: 2.5 },
+  rowLabel: { width: 104, fontWeight: 500, color: INK },
   rowValue: { flex: 1 },
-  item: { marginBottom: 8 },
-  itemHeader: { flexDirection: 'row', justifyContent: 'space-between' },
-  itemTitle: { fontFamily: 'Helvetica-Bold', fontSize: 10, color: INK },
-  itemMeta: { fontSize: 8.5, fontFamily: 'Helvetica', color: MUTED },
-  itemCompany: { color: ACCENT, marginBottom: 2 },
+  item: { marginBottom: 9 },
+  itemHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  itemTitle: { fontSize: 9.5, fontWeight: 600, color: INK },
+  itemMeta: { fontFamily: 'Geist Mono', fontSize: 7.25, color: MUTED },
+  company: { marginTop: 0.5, marginBottom: 3 },
   bulletItem: { flexDirection: 'row', marginBottom: 1.5 },
-  bullet: { width: 10, color: ACCENT },
-  bulletText: { flex: 1 },
-  stack: { fontSize: 8.5, color: MUTED, marginTop: 1 },
-  certRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 },
-  link: { color: ACCENT, textDecoration: 'none' },
+  dash: { width: 11, color: ACCENT, fontWeight: 600 },
+  bulletText: { flex: 1, color: BODY },
+  stack: { fontFamily: 'Geist Mono', fontSize: 7, color: FAINT, marginTop: 3 },
+  inline: { flexDirection: 'row', alignItems: 'baseline' },
+  role: { marginLeft: 6 },
+  link: { fontFamily: 'Geist Mono', fontSize: 7.5, color: ACCENT, marginTop: 3 },
+  strong: { fontWeight: 500, color: INK },
 })
 
-function BulletList({ items }: { items: string[] }) {
+function DashList({ items }: { items: string[] }) {
   return (
     <>
       {items.map((item) => (
         <View key={item} style={styles.bulletItem}>
-          <Text style={styles.bullet}>•</Text>
+          <Text style={styles.dash}>–</Text>
           <Text style={styles.bulletText}>{item}</Text>
         </View>
       ))}
@@ -76,12 +98,9 @@ function BulletList({ items }: { items: string[] }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <View style={styles.section}>
-      {/* Keep a heading with at least the start of its content */}
-      <Text style={styles.sectionTitle} minPresenceAhead={40}>
-        {title}
-      </Text>
-      {children}
+    <View style={styles.section} minPresenceAhead={36}>
+      <Text style={styles.label}>{title}</Text>
+      <View style={styles.content}>{children}</View>
     </View>
   )
 }
@@ -95,19 +114,18 @@ function Header() {
     { label: contact.linkedin, src: `https://${contact.linkedin}` },
   ]
   return (
-    <View>
-      <Text style={styles.name}>{resumeHeader.name}</Text>
-      <Text style={styles.title}>{resumeHeader.title}</Text>
-      <View style={styles.contactRow}>
+    <View style={styles.header}>
+      <View>
+        <Text style={styles.name}>{resumeHeader.name}</Text>
+        <Text style={styles.title}>{resumeHeader.title}</Text>
+        <Text style={styles.location}>{resumeHeader.location}</Text>
+      </View>
+      <View style={styles.contacts}>
         {links.map((link) => (
-          <Text key={link.src}>
-            <Link src={link.src} style={styles.contactLink}>
-              {link.label}
-            </Link>
-            {'  ·  '}
-          </Text>
+          <Link key={link.src} src={link.src} style={styles.contactLink}>
+            {link.label}
+          </Link>
         ))}
-        <Text>{resumeHeader.location}</Text>
       </View>
     </View>
   )
@@ -122,13 +140,31 @@ function Experience() {
             <Text style={styles.itemTitle}>{exp.title}</Text>
             <Text style={styles.itemMeta}>{exp.period}</Text>
           </View>
-          <Text style={styles.itemCompany}>
+          <Text style={styles.company}>
             {exp.company} · {exp.location}
           </Text>
-          <BulletList items={exp.bullets} />
+          <DashList items={exp.bullets} />
           {exp.technologies && <Text style={styles.stack}>{exp.technologies}</Text>}
         </View>
       ))}
+    </Section>
+  )
+}
+
+function OpenSource() {
+  return (
+    <Section title="Open source">
+      <View wrap={false}>
+        <View style={styles.inline}>
+          <Text style={styles.itemTitle}>{openSource.title}</Text>
+          <Text style={styles.role}>{openSource.role}</Text>
+        </View>
+        <Text style={styles.company}>{openSource.description}</Text>
+        <DashList items={openSource.highlights} />
+        <Link src={`https://${openSource.url}`} style={styles.link}>
+          {openSource.url}
+        </Link>
+      </View>
     </Section>
   )
 }
@@ -140,9 +176,9 @@ export default function ResumePDF() {
       <Page size="A4" style={styles.page}>
         <Header />
         <Section title="Summary">
-          <Text>{professionalSummary}</Text>
+          <Text style={styles.summary}>{professionalSummary}</Text>
         </Section>
-        <Section title="Skills">
+        <Section title="Competencies">
           {Object.entries(coreCompetencies).map(([category, skills]) => (
             <View key={category} style={styles.row}>
               <Text style={styles.rowLabel}>{category}</Text>
@@ -151,34 +187,26 @@ export default function ResumePDF() {
           ))}
         </Section>
         <Experience />
-        <Section title="Open source">
-          <View style={styles.item} wrap={false}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>
-                {openSource.title} <Text style={styles.itemMeta}>· {openSource.role}</Text>
-              </Text>
-              <Link src={`https://${openSource.url}`} style={[styles.itemMeta, styles.link]}>
-                {openSource.url}
-              </Link>
-            </View>
-            <BulletList items={openSource.highlights} />
-          </View>
+        <OpenSource />
+        <Section title="Writing">
+          <Text style={styles.company}>{technicalWriting.description}</Text>
+          <DashList items={technicalWriting.topics} />
         </Section>
         <Section title="Certifications">
           {certifications.map((cert) => (
-            <View key={cert.name} style={styles.certRow}>
-              <Text>{cert.name}</Text>
-              <Text style={styles.itemMeta}>{cert.detail}</Text>
-            </View>
+            <Text key={cert.name} style={styles.row}>
+              <Text style={styles.strong}>{cert.name}</Text> · {cert.detail}
+            </Text>
           ))}
         </Section>
         <Section title="Education">
+          <Text style={styles.strong}>{education.degree}</Text>
           <Text>
-            {education.degree}, {education.institution}, {education.location}
+            {education.institution} · {education.location}
           </Text>
         </Section>
-        <Section title="Community and writing">
-          <BulletList items={[...community, `Writing at blog.attara.dev: ${technicalWriting.topics.join(' · ')}`]} />
+        <Section title="Community">
+          <DashList items={community} />
         </Section>
       </Page>
     </Document>

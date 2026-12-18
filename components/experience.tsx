@@ -168,9 +168,11 @@ function RoleEntry({
         <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{role.title}</h2>
         <p className="mt-1 text-muted-foreground">{role.company}</p>
         <p className="prose-body mt-4">{role.description}</p>
-        <p className="mt-5 max-w-[68ch] border-l-2 border-accent pl-4 font-medium leading-relaxed text-foreground">
-          {role.impact}
-        </p>
+        {role.impact && (
+          <p className="mt-5 max-w-[68ch] border-l-2 border-accent pl-4 font-medium leading-relaxed text-foreground">
+            {role.impact}
+          </p>
+        )}
         {role.highlights.length > 0 && (
           <DashList items={role.highlights} className="mt-5 max-w-[68ch] text-[0.9375rem]" />
         )}

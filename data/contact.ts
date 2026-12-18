@@ -3,8 +3,9 @@ import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/brand-icons'
 import type { ContactHighlight, SocialLink } from '@/types/content'
 
 export const contactIntro = {
-  headline: 'Start a conversation.',
-  description: 'Architecture challenges, consulting, collaboration. I read every message and respond within 48 hours.',
+  headline: "Let's talk.",
+  description:
+    "I'm open to senior platform, cloud infrastructure and reliability roles. I'm also glad to hear about an architecture problem or an open-source idea. I reply within 48 hours.",
 }
 
 export const contactIntents = [
@@ -12,20 +13,19 @@ export const contactIntents = [
     id: 'hiring',
     icon: Briefcase,
     label: 'Full-Time Role',
-    description: "Remote backend, platform, or reliability role. Let's discuss fit.",
+    description: 'Remote platform, infrastructure or reliability role.',
   },
   {
     id: 'consulting',
     icon: MessageSquare,
     label: 'Consulting',
-    description: 'Architecture challenge, DevOps initiative, or technical review needing outside eyes.',
+    description: 'An architecture problem, a DevOps project, or a review that needs outside eyes.',
   },
   {
     id: 'speaking',
     icon: Mic,
     label: 'Speaking',
-    description:
-      'Conference, meetup, or internal workshop. I speak on architecture, DevOps, and engineering leadership.',
+    description: 'Conference, meetup or internal workshop, on architecture, DevOps or cloud security.',
   },
   {
     id: 'other',
@@ -95,12 +95,12 @@ export const contactExpectations: ContactHighlight[] = [
   {
     icon: Clock,
     title: 'Response',
-    description: 'Within 48 hours, Monday through Friday. I read everything.',
+    description: 'Within 48 hours, Monday to Friday.',
   },
   {
     icon: CalendarDays,
     title: 'Timezone',
-    description: 'GMT-based. Regular overlap with North America, Europe, Africa. Flexible on sync time.',
+    description: 'GMT. Good overlap with Europe and Africa, and mornings in North America.',
   },
   {
     icon: Handshake,

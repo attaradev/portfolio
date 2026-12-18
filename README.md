@@ -1,6 +1,6 @@
 # attara.dev
 
-Personal site of Mike Attara — Cloud & Platform Engineer. Built with Next.js 15 and Tailwind CSS 4, statically exported and deployed to GitHub Pages at [www.attara.dev](https://www.attara.dev).
+Personal site of Mike Attara — Platform Engineer. Built with Next.js 16 and Tailwind CSS 4, statically exported and deployed to GitHub Pages at [www.attara.dev](https://www.attara.dev).
 
 ## Features
 

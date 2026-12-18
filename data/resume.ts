@@ -1,14 +1,15 @@
 import { earnedCertifications } from '@/data/about'
+import { profile } from '@/data/profile'
 
 export const resumeIntro = {
   headline: 'Resume',
-  description: 'Review credentials below or download the PDF. For deeper context, see Case Studies and Experience.',
+  description: 'The one-page version, also available as a PDF. Case studies and the experience page have more detail.',
   downloads: [{ label: 'Download PDF', href: '/resume.pdf' }],
 }
 
 export const resumeHeader = {
   name: 'Mike Attara',
-  title: 'Cloud & Platform Engineer',
+  title: profile.role,
   contact: {
     email: 'mike@attara.dev',
     website: 'attara.dev',
@@ -19,7 +20,7 @@ export const resumeHeader = {
 }
 
 export const professionalSummary =
-  'Cloud & Platform Engineer building secure, resilient infrastructure — deployment pipelines, observability systems, and the developer platforms teams ship on. AWS Community Builder (Security). 6+ years across fintech transaction systems, event-driven architectures, and DevOps automation; systems trusted with $2M+ monthly volume. Deep expertise: AWS, Kubernetes, Terraform, Ruby on Rails, Go. Open source: Ditto (PII-safe ephemeral databases), JetStream Bridge, NatsPubsub.'
+  'Platform engineer with seven years in software. I own platform reliability and developer experience at Purple Wave Auction: AWS and Kubernetes infrastructure, deployment pipelines, observability and least-privilege access. Before that I built payment services at Wewire that carried $2M+ a month at 99.9% uptime, and led a squad of four. I maintain open-source NATS libraries (22,000+ RubyGems downloads) and Ditto, a tool for PII-safe ephemeral databases. AWS Community Builder (Security).'
 
 export const coreCompetencies = {
   'Cloud & Infrastructure': 'AWS (EC2, ECS, EKS, Lambda, RDS, S3, SQS), Kubernetes, Terraform, Docker',
@@ -108,7 +109,7 @@ export const openSource = {
   title: 'Ditto · JetStream Bridge · NatsPubsub',
   role: 'Creator & Maintainer',
   description:
-    'Platform and security tooling shipped to Homebrew, RubyGems, and npm — plus upstream contributions to cloud-infrastructure OSS (floci)',
+    'Platform and security tooling published to Homebrew, RubyGems and npm, plus a change merged upstream into floci, a local AWS emulator',
   highlights: [
     'Ditto (Go): ephemeral database copies with PII scrubbing and OIDC auth — keeps production data out of laptops and CI',
     'JetStream Bridge (Ruby): exactly-once outbox/inbox pipelines with a least-privilege NATS permissions guide',
@@ -118,11 +119,11 @@ export const openSource = {
 }
 
 export const technicalWriting = {
-  description: 'Regular author at blog.attara.dev covering:',
+  description: 'I write at blog.attara.dev, mostly about:',
   topics: [
-    'Event-driven architecture patterns and implementation',
-    'DevOps practices and observability strategies',
-    'Technical leadership and engineering team effectiveness',
+    'Cloud security on AWS: OIDC for CI, detection and response',
+    'Testing and data strategy',
+    'Architecture decisions: event-driven design, multi-tenancy, ADRs',
   ],
 }
 

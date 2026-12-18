@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 
+import { ButtonGroup } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
 
@@ -24,11 +25,7 @@ export function PageHeader({ index, label, title, lead, children, className, ...
       </Eyebrow>
       <h1 className="max-w-[22ch] text-title font-semibold tracking-tight text-balance text-foreground">{title}</h1>
       {lead && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground text-pretty">{lead}</p>}
-      {children && (
-        <div data-slot="page-header-actions" className="mt-8 flex flex-wrap items-center gap-3">
-          {children}
-        </div>
-      )}
+      {children && <ButtonGroup data-slot="page-header-actions">{children}</ButtonGroup>}
     </header>
   )
 }

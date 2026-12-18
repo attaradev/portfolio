@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { caseStudiesIntro, caseStudies } from '@/data/case-studies'
 import type { CaseStudy } from '@/types/content'
-import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, PageHeader } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow } from '@/components/ui/typography'
@@ -170,7 +170,7 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
 
 export default function CaseStudies() {
   return (
-    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-16 sm:pt-24`}>
       <PageHeader index="05" label="Case studies" title="Problems solved in depth." lead={caseStudiesIntro.description}>
         <nav aria-label="Case studies on this page" className="w-full">
           <ol className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3">
@@ -197,12 +197,9 @@ export default function CaseStudies() {
         <p className="mt-3 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
           I take on architecture reviews, advisory work and hands-on builds.
         </p>
-        <div className="mt-8">
-          <ButtonLink href="/contact">
-            Get in touch
-            <ArrowNudge />
-          </ButtonLink>
-        </div>
+        <ButtonGroup>
+          <ButtonLink href="/contact">Get in touch</ButtonLink>
+        </ButtonGroup>
       </section>
     </div>
   )

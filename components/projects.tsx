@@ -1,6 +1,6 @@
 import { projects, projectsIntro, externalContributions } from '@/data/projects'
 import type { Project } from '@/types/content'
-import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { ArrowNudge, ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, PageHeader, Section } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow, Tag } from '@/components/ui/typography'
@@ -56,18 +56,16 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <ButtonGroup>
           <ButtonLink href={project.repoUrl} variant="secondary">
             Source on GitHub
-            <ArrowNudge />
           </ButtonLink>
           {project.docsUrl && (
-            <ButtonLink href={project.docsUrl} variant="ghost" className="ml-2">
+            <ButtonLink href={project.docsUrl} variant="secondary">
               Documentation
-              <ArrowNudge />
             </ButtonLink>
           )}
-        </div>
+        </ButtonGroup>
       </div>
     </article>
   )

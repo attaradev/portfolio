@@ -1,4 +1,4 @@
-import { ButtonLink } from '@/components/ui/button'
+import { ButtonGroup, ButtonLink } from '@/components/ui/button'
 
 export default function NotFound() {
   return (
@@ -11,12 +11,12 @@ export default function NotFound() {
         <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <ButtonGroup>
           <ButtonLink href="/">Return home</ButtonLink>
           <ButtonLink href="/case-studies" variant="secondary">
-            Read the case studies
+            Case studies
           </ButtonLink>
-        </div>
+        </ButtonGroup>
       </div>
     </main>
   )

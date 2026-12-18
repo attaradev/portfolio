@@ -5,7 +5,7 @@ import { X } from 'lucide-react'
 
 import { careerHighlights, focusAreas, experiences, experienceIntro } from '@/data/experience'
 import type { Experience as Role } from '@/types/content'
-import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, PageHeader } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow } from '@/components/ui/typography'
@@ -217,15 +217,12 @@ function Engagement() {
         <p className="mt-3 leading-relaxed text-muted-foreground">
           I help teams design systems, get releases moving again, and coach the engineers who will run them.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/contact">
-            Get in touch
-            <ArrowNudge />
-          </ButtonLink>
+        <ButtonGroup>
+          <ButtonLink href="/contact">Get in touch</ButtonLink>
           <ButtonLink href="mailto:mike@attara.dev?subject=Project%20enquiry" variant="secondary">
             Email me a brief
           </ButtonLink>
-        </div>
+        </ButtonGroup>
       </div>
       <DashList items={engagementList} className="self-center text-[0.9375rem]" />
     </section>
@@ -250,9 +247,7 @@ export default function Experience() {
   return (
     <div className={`${frame} pt-16 sm:pt-24`}>
       <PageHeader index="04" label="Experience" title="A career in systems that have to work." lead={experienceIntro}>
-        <ResumeDownloadButton>
-          Download resume <span className="font-mono text-[0.6875rem] opacity-70">PDF</span>
-        </ResumeDownloadButton>
+        <ResumeDownloadButton />
       </PageHeader>
       <CareerHighlights />
       <FilterBar

@@ -2,8 +2,7 @@ import type { Project, ExternalContribution } from '@/types/content'
 
 export const projectsIntro = {
   headline: 'Projects',
-  description:
-    'Platform tooling, messaging libraries for NATS, and security utilities. The libraries are published packages; the smaller tools are working examples of patterns I use at work.',
+  description: 'Platform tools, NATS messaging libraries and security utilities.',
 }
 
 export const projects: Project[] = [

@@ -156,9 +156,11 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
         </div>
       </Row>
 
-      <Row label="What I'd do next">
-        <p className="prose-body">{study.nextSteps}</p>
-      </Row>
+      {study.nextSteps && (
+        <Row label="What I'd do next">
+          <p className="prose-body">{study.nextSteps}</p>
+        </Row>
+      )}
     </article>
   )
 }

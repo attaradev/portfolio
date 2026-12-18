@@ -106,6 +106,12 @@ export const certifications: Certification[] = [
     status: 'completed',
   },
   {
+    title: 'Google Cybersecurity Professional Certificate',
+    description: 'Google, via Coursera · 2026',
+    status: 'completed',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/5U3AZQYQ875Y',
+  },
+  {
     title: 'Cybersecurity',
     description: 'ALX Africa',
     status: 'completed',

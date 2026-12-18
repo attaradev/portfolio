@@ -129,6 +129,7 @@ export const certifications = [
   { name: 'AWS Certified Developer – Associate', status: 'completed' as const },
   { name: 'AWS Certified Cloud Practitioner', status: 'completed' as const },
   { name: 'GitHub Copilot Certified', status: 'completed' as const },
+  { name: 'Google Cybersecurity Professional Certificate', status: 'completed' as const },
   { name: 'Cybersecurity – ALX', status: 'completed' as const },
 ]
 

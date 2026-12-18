@@ -141,4 +141,4 @@ export const experiences: Experience[] = [
 ]
 
 export const experienceIntro =
-  'Seven years building software, most of it backend and payments, and now the platform underneath. Before that, three years teaching.'
+  'Seven years in software, mostly backend and payments, now platform engineering. Three years teaching before that.'

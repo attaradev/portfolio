@@ -6,7 +6,7 @@ import { quickFacts } from '@/data/navigation'
 import { posts } from '@/data/writing'
 import { profile } from '@/data/profile'
 import PostList from '@/components/posts'
-import { ArrowNudge, ButtonLink } from '@/components/ui/button'
+import { ArrowNudge, ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, Section } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow } from '@/components/ui/typography'
@@ -28,15 +28,12 @@ function Intro() {
         {heroContent.subheadline}
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
-        <ButtonLink href={heroCtas.primary.href}>
-          {heroCtas.primary.label}
-          <ArrowNudge />
-        </ButtonLink>
+      <ButtonGroup>
+        <ButtonLink href={heroCtas.primary.href}>{heroCtas.primary.label}</ButtonLink>
         <ButtonLink href={heroCtas.secondary.href} variant="secondary">
           {heroCtas.secondary.label}
         </ButtonLink>
-      </div>
+      </ButtonGroup>
 
       <dl className="mt-14 grid gap-x-10 gap-y-4 border-t border-border pt-6 sm:grid-cols-3">
         {quickFacts.map((fact) => (
@@ -103,7 +100,7 @@ function SelectedWork() {
       id="selected-work"
       index="02 — Case studies"
       title="Selected work"
-      description="Production problems, the constraints around them, and the decisions that resolved them."
+      description="Problems I solved, and how."
       aside={
         <Link
           href="/case-studies"
@@ -153,19 +150,13 @@ function OpenSource() {
           <p className="prose-body">
             <strong>Why it matters.</strong> {featuredProject.whyItMatters}
           </p>
-          <div className="flex flex-wrap gap-3 pt-3">
-            {featuredProject.links.map((link, i) => (
-              <ButtonLink
-                key={link.label}
-                href={link.href}
-                variant={i === 0 ? 'secondary' : 'ghost'}
-                className={i > 0 ? 'ml-2' : ''}
-              >
+          <ButtonGroup>
+            {featuredProject.links.map((link) => (
+              <ButtonLink key={link.label} href={link.href} variant="secondary">
                 {link.label}
-                <ArrowNudge />
               </ButtonLink>
             ))}
-          </div>
+          </ButtonGroup>
         </div>
         <div className="rounded-md border border-border bg-card p-6">
           <Eyebrow className="mb-4">What it solves</Eyebrow>
@@ -182,7 +173,7 @@ function Writing() {
       id="writing"
       index="04 — Writing"
       title="Recent writing"
-      description="Posts on cloud security, delivery pipelines and architecture."
+      description="Cloud security, delivery pipelines and architecture."
       aside={
         <Link
           href="/blog"
@@ -205,15 +196,12 @@ function Closing() {
         {closingCta.heading}
       </h2>
       <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">{closingCta.description}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <ButtonLink href={closingCta.primaryCta.href}>
-          {closingCta.primaryCta.label}
-          <ArrowNudge />
-        </ButtonLink>
+      <ButtonGroup>
+        <ButtonLink href={closingCta.primaryCta.href}>{closingCta.primaryCta.label}</ButtonLink>
         <ButtonLink href={closingCta.secondaryCta.href} variant="secondary">
           {closingCta.secondaryCta.label}
         </ButtonLink>
-      </div>
+      </ButtonGroup>
     </section>
   )
 }

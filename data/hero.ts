@@ -3,16 +3,16 @@ import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 export const heroContent = {
   headline: 'I build the platform product teams ship on.',
   subheadline:
-    'Infrastructure, delivery pipelines and security guardrails on AWS and Kubernetes. I spent years building payment and backend systems before moving to platform work, so I build with the people who run production in mind.',
+    'Infrastructure, delivery pipelines and security guardrails on AWS and Kubernetes. I spent years building payment and backend systems before moving to platform engineering, so I build with the people who run production in mind.',
 }
 
 export const heroCtas = {
   primary: {
-    label: 'View Projects',
+    label: 'View projects',
     href: '/projects',
   },
   secondary: {
-    label: 'Get in Touch',
+    label: 'Get in touch',
     href: '/contact',
   },
 }
@@ -31,7 +31,7 @@ export const proofStats: ProofStat[] = [
   {
     value: '7 yrs',
     label: 'In software',
-    context: 'Backend and payments, then platform. Three years teaching before that',
+    context: 'Backend and payments, then platform engineering. Three years teaching before that',
   },
   {
     value: 'AWS CB',
@@ -78,7 +78,7 @@ export const featuredProject: FeaturedProject = {
     'Copying production dumps into staging is how customer data ends up on laptops. Ditto makes the safe option the easy one.',
   links: [
     { label: 'GitHub', href: 'https://github.com/attaradev/ditto' },
-    { label: 'All Projects', href: '/projects' },
+    { label: 'All projects', href: '/projects' },
   ],
 }
 
@@ -86,11 +86,11 @@ export const closingCta = {
   heading: "Let's build something reliable.",
   description: "I'm always glad to talk platform engineering, cloud security and open source. I reply within 48 hours.",
   primaryCta: {
-    label: 'Get in Touch',
+    label: 'Get in touch',
     href: '/contact',
   },
   secondaryCta: {
-    label: 'View Experience',
+    label: 'View experience',
     href: '/experience',
   },
 }

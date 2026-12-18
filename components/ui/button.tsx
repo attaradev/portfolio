@@ -9,9 +9,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 const buttonBase =
   'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out-quart active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60'
 
+// Filled buttons share a minimum width so pairs and rows line up; ghost buttons stay text-width.
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'h-10 px-4 bg-foreground text-background hover:bg-foreground/85',
-  secondary: 'h-10 px-4 border border-border-strong text-foreground hover:border-foreground/50 hover:bg-muted/60',
+  primary: 'h-10 px-4 min-w-44 bg-foreground text-background hover:bg-foreground/85',
+  secondary:
+    'h-10 px-4 min-w-44 border border-border-strong text-foreground hover:border-foreground/50 hover:bg-muted/60',
   ghost: 'h-auto px-0 text-foreground hover:text-accent-text',
 }
 
@@ -25,7 +27,10 @@ interface ButtonLinkProps extends Omit<ComponentProps<'a'>, 'href'> {
   variant?: ButtonVariant
 }
 
-/** A link styled as a button: Next <Link> for internal routes, a new-tab <a> for external URLs. */
+/**
+ * A link styled as a button: Next <Link> for internal routes, a new-tab <a> for external URLs.
+ * External links get the ↗ arrow automatically, so it always means "leaves the site".
+ */
 export function ButtonLink({ href, variant = 'primary', className, children, ...props }: ButtonLinkProps) {
   const shared = {
     'data-slot': 'button-link',
@@ -38,7 +43,12 @@ export function ButtonLink({ href, variant = 'primary', className, children, ...
     return (
       <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...shared}>
         {children}
-        {external && <span className="sr-only"> (opens in a new tab)</span>}
+        {external && (
+          <>
+            <ArrowNudge />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </>
+        )}
       </a>
     )
   }
@@ -63,4 +73,9 @@ export function ArrowNudge({ className, ...props }: ComponentProps<typeof ArrowU
       {...props}
     />
   )
+}
+
+/** A row of buttons: primary first, then secondary. Same spacing everywhere; wraps on small screens. */
+export function ButtonGroup({ className, ...props }: ComponentProps<'div'>) {
+  return <div data-slot="button-group" className={cn('mt-8 flex flex-wrap items-center gap-3', className)} {...props} />
 }

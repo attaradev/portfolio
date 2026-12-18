@@ -255,7 +255,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
         <button
           type="submit"
           disabled={formStatus === 'submitting' || formStatus === 'success'}
-          className={buttonClasses('primary', 'h-11 w-full sm:w-auto sm:px-6')}
+          className={buttonClasses('primary')}
         >
           {formStatus === 'submitting' ? (
             <>

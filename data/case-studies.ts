@@ -12,8 +12,7 @@ import type { CaseStudy } from '@/types/content'
 
 export const caseStudiesIntro = {
   headline: 'Case Studies',
-  description:
-    'Problems in more depth: what was broken, what constrained the fix, and the decisions I made. Company and internal details are left out.',
+  description: 'What broke, what limited the fix, and what I chose. Company details are left out.',
 }
 
 export const caseStudies: CaseStudy[] = [

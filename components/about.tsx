@@ -160,8 +160,8 @@ function Certifications() {
     <Section
       id="certifications"
       index="04 — Credentials"
-      title="Certifications"
-      description="Newest first. Linked entries open their verified badge."
+      title="Learning and certifications"
+      description="Always learning, mostly cloud, Kubernetes and security."
       aside={
         <a
           href={credlyProfileUrl}

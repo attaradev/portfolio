@@ -207,7 +207,7 @@ function Engagement() {
   return (
     <section
       aria-labelledby="next-chapter"
-      className="reveal mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-2"
+      className="reveal mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]"
     >
       <div>
         <Eyebrow className="mb-3">Working together</Eyebrow>
@@ -220,7 +220,7 @@ function Engagement() {
         <ButtonGroup>
           <ButtonLink href="/contact">Get in touch</ButtonLink>
           <ButtonLink href="mailto:mike@attara.dev?subject=Project%20enquiry" variant="secondary">
-            Email me a brief
+            Email a brief
           </ButtonLink>
         </ButtonGroup>
       </div>
@@ -245,10 +245,14 @@ export default function Experience() {
   }
 
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
-      <PageHeader index="04" label="Experience" title="A career in systems that have to work." lead={experienceIntro}>
-        <ResumeDownloadButton />
-      </PageHeader>
+    <div className={`${frame} pt-10`}>
+      <PageHeader
+        index="04"
+        label="Experience"
+        title="A career in systems that have to work."
+        lead={experienceIntro}
+        actions={<ResumeDownloadButton>PDF resume</ResumeDownloadButton>}
+      />
       <CareerHighlights />
       <FilterBar
         selectedSkill={selectedSkill}

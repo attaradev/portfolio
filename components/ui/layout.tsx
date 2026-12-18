@@ -12,10 +12,12 @@ interface PageHeaderProps extends Omit<ComponentProps<'header'>, 'title'> {
   label: string
   title: ReactNode
   lead?: ReactNode
+  /** Buttons, laid out as a ButtonGroup. Other content goes in children. */
+  actions?: ReactNode
 }
 
-/** Top-of-page header: mono index, title, lead paragraph, and optional actions as children. */
-export function PageHeader({ index, label, title, lead, children, className, ...props }: PageHeaderProps) {
+/** Top-of-page header: mono index, title, lead paragraph, then optional actions and content. */
+export function PageHeader({ index, label, title, lead, actions, children, className, ...props }: PageHeaderProps) {
   return (
     <header data-slot="page-header" className={cn('pb-12 sm:pb-16', className)} {...props}>
       <Eyebrow className="mb-6 flex items-center gap-3">
@@ -25,7 +27,12 @@ export function PageHeader({ index, label, title, lead, children, className, ...
       </Eyebrow>
       <h1 className="max-w-[22ch] text-title font-semibold tracking-tight text-balance text-foreground">{title}</h1>
       {lead && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground text-pretty">{lead}</p>}
-      {children && <ButtonGroup data-slot="page-header-actions">{children}</ButtonGroup>}
+      {actions && <ButtonGroup data-slot="page-header-actions">{actions}</ButtonGroup>}
+      {children && (
+        <div data-slot="page-header-content" className="mt-8 flex flex-wrap items-center gap-3">
+          {children}
+        </div>
+      )}
     </header>
   )
 }

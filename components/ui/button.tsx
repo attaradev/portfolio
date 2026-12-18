@@ -9,11 +9,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 const buttonBase =
   'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out-quart active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60'
 
-// Filled buttons share a minimum width so pairs and rows line up; ghost buttons stay text-width.
+// Filled buttons: 44px tall on touch screens (Apple HIG 44pt, WCAG 2.5.5), 40px from sm up where
+// pointing is precise. From sm up a shared minimum width keeps rows even (on phones the ButtonGroup
+// columns set the width); ghost buttons stay text-width.
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'h-10 px-4 min-w-44 bg-foreground text-background hover:bg-foreground/85',
+  primary: 'h-11 px-3 sm:h-10 sm:px-4 sm:min-w-44 bg-foreground text-background hover:bg-foreground/85',
   secondary:
-    'h-10 px-4 min-w-44 border border-border-strong text-foreground hover:border-foreground/50 hover:bg-muted/60',
+    'h-11 px-3 sm:h-10 sm:px-4 sm:min-w-44 border border-border-strong text-foreground hover:border-foreground/50 hover:bg-muted/60',
   ghost: 'h-auto px-0 text-foreground hover:text-accent-text',
 }
 
@@ -75,7 +77,20 @@ export function ArrowNudge({ className, ...props }: ComponentProps<typeof ArrowU
   )
 }
 
-/** A row of buttons: primary first, then secondary. Same spacing everywhere; wraps on small screens. */
+/**
+ * A row of buttons: primary first, then secondary. On phones (360px and up) it is two equal columns,
+ * so a pair sits side by side and a lone button matches one of a pair; narrower screens stack them
+ * full width; from sm up, buttons sit in a row.
+ */
 export function ButtonGroup({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="button-group" className={cn('mt-8 flex flex-wrap items-center gap-3', className)} {...props} />
+  return (
+    <div
+      data-slot="button-group"
+      className={cn(
+        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3',
+        className
+      )}
+      {...props}
+    />
+  )
 }

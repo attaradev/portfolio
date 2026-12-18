@@ -12,7 +12,7 @@ export default function Contact() {
   const [selectedIntent, setSelectedIntent] = useState<ContactIntent | null>(null)
 
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-10`}>
       <PageHeader index="07" label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
         <a href="mailto:mike@attara.dev" className="link font-mono text-[0.9375rem]">
           mike@attara.dev

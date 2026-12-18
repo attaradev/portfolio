@@ -5,17 +5,18 @@ import { postsByYear, writingProfileUrl } from '@/data/writing'
 
 export default function Blog() {
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-10`}>
       <PageHeader
         index="06"
         label="Blog"
         title="Notes from building platforms."
         lead="Cloud security, delivery pipelines, testing and architecture."
-      >
-        <ButtonLink href={writingProfileUrl} variant="secondary">
-          Read on Medium
-        </ButtonLink>
-      </PageHeader>
+        actions={
+          <ButtonLink href={writingProfileUrl} variant="secondary">
+            Medium
+          </ButtonLink>
+        }
+      />
 
       {postsByYear.map(({ year, posts: yearPosts }) => (
         <Section

@@ -170,7 +170,7 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
 
 export default function CaseStudies() {
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-10`}>
       <PageHeader index="05" label="Case studies" title="Problems solved in depth." lead={caseStudiesIntro.description}>
         <nav aria-label="Case studies on this page" className="w-full">
           <ol className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3">

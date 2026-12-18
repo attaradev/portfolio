@@ -116,7 +116,7 @@ export const socialLinks: SocialLink[] = [
     label: 'Blog',
     helper: 'Deep dives & field notes',
     cta: 'Read articles',
-    href: 'https://attara.medium.com',
+    href: 'https://blog.attara.dev',
   },
   {
     icon: GithubIcon,

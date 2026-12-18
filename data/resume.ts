@@ -118,7 +118,7 @@ export const openSource = {
 }
 
 export const technicalWriting = {
-  description: 'Regular author at attara.medium.com covering:',
+  description: 'Regular author at blog.attara.dev covering:',
   topics: [
     'Event-driven architecture patterns and implementation',
     'DevOps practices and observability strategies',

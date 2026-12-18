@@ -9,10 +9,10 @@ export default function Blog() {
         index="06"
         label="Blog"
         title="Notes from building platforms."
-        lead={`${posts.length} posts on cloud security, delivery pipelines, testing and software architecture, published on Medium.`}
+        lead={`${posts.length} posts on cloud security, delivery pipelines, testing and software architecture.`}
       >
         <ButtonLink href={writingProfileUrl} variant="secondary">
-          Follow on Medium
+          Visit blog.attara.dev
         </ButtonLink>
       </PageHeader>
 

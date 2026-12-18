@@ -58,7 +58,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
 
         <ButtonGroup>
           <ButtonLink href={project.repoUrl} variant="secondary">
-            Source on GitHub
+            GitHub
           </ButtonLink>
           {project.docsUrl && (
             <ButtonLink href={project.docsUrl} variant="secondary">
@@ -73,7 +73,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
 
 export default function Projects() {
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-10`}>
       <PageHeader
         index="03"
         label="Projects"

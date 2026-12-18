@@ -13,7 +13,7 @@ import { Eyebrow } from '@/components/ui/typography'
 
 function Intro() {
   return (
-    <header className="pt-16 pb-16 sm:pt-24 sm:pb-20 lg:pt-28">
+    <header className="pt-10 pb-16 sm:pb-20">
       <Eyebrow className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="text-foreground">Mike Attara</span>
         <span aria-hidden="true" className="h-px w-6 bg-border-strong" />

@@ -201,7 +201,7 @@ function Certifications() {
 
 export default function About() {
   return (
-    <div className={`${frame} pt-16 sm:pt-24`}>
+    <div className={`${frame} pt-10`}>
       <PageHeader index="02" label="About" title="Teacher turned platform engineer." />
       <Story />
       <Principles />

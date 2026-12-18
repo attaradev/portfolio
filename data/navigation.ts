@@ -77,7 +77,7 @@ export const quickFacts = [
     value: 'Accra · GMT · Remote',
   },
   {
-    label: 'Open to',
-    value: 'Senior platform, infrastructure and reliability roles',
+    label: 'Focus',
+    value: 'Platform reliability, cloud security, developer experience',
   },
 ]

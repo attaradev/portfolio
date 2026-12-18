@@ -83,9 +83,8 @@ export const featuredProject: FeaturedProject = {
 }
 
 export const closingCta = {
-  heading: 'Hiring for platform or infrastructure work?',
-  description:
-    "I'm open to senior platform, cloud infrastructure and reliability roles, and happy to talk shop about platform engineering, cloud security or open source. I reply within 48 hours.",
+  heading: "Let's build something reliable.",
+  description: "I'm always glad to talk platform engineering, cloud security and open source. I reply within 48 hours.",
   primaryCta: {
     label: 'Get in Touch',
     href: '/contact',

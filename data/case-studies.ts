@@ -1,8 +1,16 @@
 import type { CaseStudy } from '@/types/content'
 
+/*
+ * Keep these factual. Figures must be backed by data/experience.ts or data/resume.ts
+ * (e.g. $2M+ monthly volume, 15 → 3 hours/week); unverified metrics, team sizes and
+ * timelines were removed on 2026-12-18. Results written "Label: before → after"
+ * render as a before/after table.
+ */
+
 export const caseStudiesIntro = {
   headline: 'Case Studies',
-  description: 'Real problems, real solutions, real numbers. Anonymized, but everything here shipped to production.',
+  description:
+    'The problem, the constraints, the decisions, and what changed. Anonymized, but everything here shipped to production.',
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -10,28 +18,27 @@ export const caseStudies: CaseStudy[] = [
     id: 'payment-reconciliation',
     navLabel: 'Payment reconciliation',
     title: 'Rebuilding a Failing Payment Reconciliation System',
-    outcome: 'Reduced daily reconciliation failures from 47 to 0 and cut manual intervention by 80%',
+    outcome: 'Cut manual reconciliation work from 15 to 3 hours a week by rebuilding reconciliation on an event log',
     context:
-      'Series B fintech, $2M+ monthly in cross-border transactions. Reconciliation ran on cron jobs and spreadsheets, failing multiple times weekly. Finance burned 15+ hours on manual fixes. Engineering flew blind on stuck transactions.',
+      'Cross-border B2B payments fintech, $2M+ monthly in transactions. Reconciliation ran on cron jobs and spreadsheets and failed regularly. Finance spent 15+ hours a week on manual fixes, and engineering had no visibility into stuck transactions.',
     problem: [
       'No single source of truth for transaction state',
       'Race conditions between payment processor webhooks and internal state updates',
-      'Zero observability. Failures discovered when customers complained',
+      'No observability: failures were discovered when customers complained',
       'No retry mechanism; failed reconciliations required manual database queries',
     ],
     constraints: [
       'Could not pause transaction processing during migration',
       'Existing data inconsistencies needed to be resolved without data loss',
-      'Team of 3 engineers, two of whom were junior',
-      '6-week deadline before audit season',
+      'Had to land ahead of audit season',
     ],
-    role: 'Sole architect, primary implementer. Mentored two junior engineers on event-driven patterns. Reported to VP Engineering on progress and tradeoffs.',
+    role: 'Architect and primary implementer. Mentored engineers on event-driven patterns along the way.',
     approach: [
       {
         phase: 'Phase 1',
         title: 'Visibility First',
         description:
-          'Before changing any processing logic, I instrumented the existing system. Added structured logging, created a transaction state dashboard, and built alerts for stuck transactions. This alone cut incident response time from hours to minutes.',
+          'Before changing any processing logic, I instrumented the existing system: structured logging, a transaction state dashboard, and alerts for stuck transactions.',
       },
       {
         phase: 'Phase 2',
@@ -43,32 +50,30 @@ export const caseStudies: CaseStudy[] = [
         phase: 'Phase 3',
         title: 'Idempotent Webhook Handler',
         description:
-          'Rebuilt the payment processor integration with idempotency keys and proper retry handling. Webhooks that arrived out of order no longer corrupted state. Used the transactional outbox pattern to guarantee event publication.',
+          'Rebuilt the payment processor integration with idempotency keys and proper retry handling, so webhooks arriving out of order no longer corrupted state. Used the transactional outbox pattern to guarantee event publication.',
       },
       {
         phase: 'Phase 4',
         title: 'Automated Reconciliation Pipeline',
         description:
-          'Replaced cron jobs with an event-driven pipeline using NATS JetStream. Dead letter queue for failed reconciliations with automated retry and alerting. Finance dashboard for real-time reconciliation status.',
+          'Replaced cron jobs with an event-driven pipeline: a dead-letter queue for failed reconciliations with automated retry and alerting, plus a finance dashboard for real-time reconciliation status.',
       },
     ],
     results: [
-      'Daily reconciliation failures: 47 → 0',
-      'Manual intervention hours: 15/week → 3/week',
-      'Mean time to detect stuck transactions: 4 hours → 8 minutes',
-      'Passed financial audit with zero findings on transaction integrity',
-      'Both junior engineers confidently deploying to the reconciliation system within 8 weeks',
+      'Manual intervention: 15 hours/week → 3 hours/week',
+      'Reconciliation runs as a projection over an append-only event log instead of comparing mutable state',
+      'Failed reconciliations are retried automatically and alerted on, instead of fixed by hand in the database',
     ],
     nextSteps:
-      'Next: distributed tracing to correlate events across payment processor, core banking, and notifications. Snapshot-based reconciliation for month-end to reduce event replay overhead.',
+      'Next: distributed tracing to correlate events across the payment processor, core banking, and notifications. Snapshot-based reconciliation for month-end to reduce event replay overhead.',
   },
   {
     id: 'event-driven-migration',
     navLabel: 'Event-driven migration',
     title: 'Event-Driven Migration for a Monolithic API',
-    outcome: 'Decomposed critical payment flows into event-driven services with zero downtime',
+    outcome: 'Decomposed critical payment flows from a monolith into independently deployable, event-driven services',
     context:
-      'Mid-stage fintech, 4-year-old Rails monolith. Onboarding, KYC, wallets, payments all in one codebase. 45-minute deploys. Any payment change risked breaking unrelated features.',
+      'Fintech running onboarding, KYC, wallets, and payments in one monolithic codebase. Deploys were slow, and any payment change risked breaking unrelated features.',
     problem: [
       'Single deployment artifact for unrelated business domains',
       'Database contention between KYC batch jobs and real-time payment queries',
@@ -76,102 +81,99 @@ export const caseStudies: CaseStudy[] = [
       'Engineers afraid to touch payment code due to blast radius',
     ],
     constraints: [
-      'Revenue-critical: system could not go offline',
-      'Small platform team (2 engineers + me)',
+      'Revenue-critical: the system could not go offline',
+      'Small platform team',
       'Existing tests were integration-heavy and slow',
       'No existing message broker infrastructure',
     ],
-    role: 'Technical lead. Owned architecture decisions, RFC process, rollout strategy. Coordinated feature freeze windows with product. Mentored team on event-driven patterns.',
+    role: 'Technical lead. Owned architecture decisions, the RFC process, and rollout strategy. Coordinated feature-freeze windows with product and mentored the team on event-driven patterns.',
     approach: [
       {
         phase: 'Phase 1',
         title: 'Strangler Pattern Setup',
         description:
-          'Introduced NATS JetStream as the event backbone. Created adapter layer in the monolith to publish domain events without changing existing business logic. Payments began emitting events while still processing synchronously.',
+          'Introduced NATS JetStream as the event backbone and an adapter layer in the monolith to publish domain events without changing existing business logic. Payments began emitting events while still processing synchronously.',
       },
       {
         phase: 'Phase 2',
         title: 'Extract Payment Processing',
         description:
-          'Built a new payment service that consumed events from the monolith and handled processor integrations. Used feature flags to gradually shift traffic. The monolith became an event publisher; the new service became the processor.',
+          'Built a new payment service that consumed events from the monolith and handled processor integrations, using feature flags to shift traffic gradually. The monolith became an event publisher; the new service became the processor.',
       },
       {
         phase: 'Phase 3',
         title: 'Implement Saga Coordination',
         description:
-          'Multi-step payment flows (authorize → capture → notify) became explicit sagas with compensation handlers. Failed captures automatically triggered refund workflows. State tracked in the event log, not scattered across service databases.',
+          'Multi-step payment flows (authorize → capture → notify) became explicit sagas with compensation handlers, so failed captures automatically triggered refund workflows. State lived in the event log, not scattered across service databases.',
       },
       {
         phase: 'Phase 4',
         title: 'Decommission Monolith Payment Code',
         description:
-          'Once traffic was fully migrated and stable for 4 weeks, removed payment processing from the monolith. Reduced monolith deployment time and database load.',
+          'Once traffic was fully migrated and stable, removed payment processing from the monolith, reducing its deployment time and database load.',
       },
     ],
     results: [
-      'Payment service deploys independently in 8 minutes (vs 45 for monolith)',
-      'Payment processing latency p99: 1200ms → 340ms',
-      'Database CPU during peak: 78% → 31%',
-      'Zero-downtime migration over 10 weeks',
-      'Team velocity on payment features increased measurably',
+      'Payment processing deploys and scales independently of the monolith',
+      'Multi-step payment flows run as explicit sagas with automatic compensation',
+      'Payment code removed from the monolith, taking its load off the shared database',
     ],
     nextSteps:
-      'Next: extract KYC verification (still causing DB contention during batches). Add consumer-driven contract testing between monolith and extracted services.',
+      'Next: extract KYC verification, which still causes database contention during batches, and add consumer-driven contract testing between the monolith and extracted services.',
   },
   {
     id: 'observability-from-zero',
     navLabel: 'Observability from zero',
     title: 'Building Observability from Zero',
-    outcome: 'Reduced mean time to resolution from 4 hours to 23 minutes',
+    outcome:
+      'Moved a team from finding incidents through customer complaints to dashboards, SLO-based alerts, and runbooks',
     context:
-      'Early-stage startup, growing Rails app serving B2B logistics. No centralized logging, no metrics, no alerting. Incidents discovered via customer complaints. On-call burning out the team.',
+      'Early-stage startup with a growing application serving B2B logistics. No centralized logging, no metrics, no alerting. Incidents were discovered via customer complaints, and on-call was wearing the team down.',
     problem: [
-      "No centralized logging. Engineers SSH'd into production to tail logs",
-      'No performance metrics. Slow endpoints discovered through customer complaints',
+      "No centralized logging; engineers SSH'd into production to tail logs",
+      'No performance metrics; slow endpoints surfaced through customer complaints',
       'Alert fatigue from noisy, threshold-based alerts that cried wolf',
-      'No runbooks. Incident response was tribal knowledge',
+      'No runbooks; incident response was tribal knowledge',
     ],
     constraints: [
-      'Tight budget: needed to use cost-effective tooling',
-      'Team of 5 engineers with no dedicated SRE',
-      'Could not introduce significant latency to request path',
+      'Tight budget: needed cost-effective tooling',
+      'Small engineering team with no dedicated SRE',
+      'Could not add significant latency to the request path',
       'Needed to show value quickly to justify continued investment',
     ],
-    role: 'Sole owner. Tooling selection, instrumentation, team training, on-call process design. Reported to CTO on progress and cost.',
+    role: 'Sole owner: tooling selection, instrumentation, team training, and on-call process design. Reported to the CTO on progress and cost.',
     approach: [
       {
         phase: 'Phase 1',
         title: 'Centralized Logging',
         description:
-          'Deployed a managed logging solution (Papertrail initially, later migrated to self-hosted Loki). Implemented structured JSON logging across all services. Created saved searches for common failure patterns.',
+          'Rolled out centralized logging with structured JSON logs across all services, plus saved searches for common failure patterns.',
       },
       {
         phase: 'Phase 2',
         title: 'Application Performance Monitoring',
         description:
-          'Instrumented the Rails application with key metrics: request latency by endpoint, error rates by controller, database query time, and background job duration. Built Grafana dashboards for real-time visibility.',
+          'Instrumented the application with key metrics: request latency by endpoint, error rates, database query time, and background job duration, with Grafana dashboards for real-time visibility.',
       },
       {
         phase: 'Phase 3',
         title: 'SLO-Based Alerting',
         description:
-          'Replaced threshold alerts with SLO-based alerting. Defined error budgets for critical flows (order creation, payment processing). Alerts fired when error budget burn rate indicated a real problem, not transient noise. Reduced alert volume by 70%.',
+          'Replaced threshold alerts with SLO-based alerting. Defined error budgets for critical flows (order creation, payment processing) so alerts fired when the burn rate indicated a real problem, not transient noise.',
       },
       {
         phase: 'Phase 4',
         title: 'Runbooks and Incident Process',
         description:
-          'Wrote runbooks for the top 10 incident types. Established a blameless postmortem process. Created an incident response channel with clear escalation paths. Trained the team on structured incident communication.',
+          'Wrote runbooks for the most common incident types, established blameless postmortems, set up an incident channel with clear escalation paths, and trained the team on structured incident communication.',
       },
     ],
     results: [
-      'Mean time to detection: 2 hours → 4 minutes',
-      'Mean time to resolution: 4 hours → 23 minutes',
-      'Alert volume: 45/week → 12/week (with higher signal)',
-      'On-call burnout complaints: eliminated',
-      'Customer-reported incidents: 8/month → 1/month',
+      'Centralized, structured logs replaced tailing logs over SSH',
+      'Dashboards and SLO-based alerts surface problems before customers report them',
+      'Runbooks and blameless postmortems replaced tribal knowledge in incident response',
     ],
     nextSteps:
-      'Next: distributed tracing across services, synthetic monitoring for critical journeys, automated remediation for common failures.',
+      'Next: distributed tracing across services, synthetic monitoring for critical journeys, and automated remediation for common failures.',
   },
 ]

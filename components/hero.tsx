@@ -110,7 +110,7 @@ function SelectedWork() {
       id="selected-work"
       index="02 — Case studies"
       title="Selected work"
-      description="Production problems, the constraints around them, and what changed after. Anonymized, with real numbers."
+      description="Production problems, the constraints around them, and the decisions that resolved them."
       aside={
         <Link
           href="/case-studies"
@@ -238,7 +238,7 @@ function Writing() {
 function Closing() {
   return (
     <section aria-labelledby="closing-heading" className="border-t border-border py-16 sm:py-24">
-      <h2 id="closing-heading" className="max-w-[20ch] text-title font-semibold tracking-[-0.025em] text-balance">
+      <h2 id="closing-heading" className="max-w-[20ch] text-title font-semibold tracking-tight text-balance">
         {closingCta.heading}
       </h2>
       <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">{closingCta.description}</p>

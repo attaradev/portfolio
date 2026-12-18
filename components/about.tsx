@@ -99,7 +99,7 @@ function Expertise() {
 
 function Community() {
   return (
-    <Section id="community" index="03 — Community" title="Community & advocacy">
+    <Section id="community" index="03 — Community" title="Community">
       <RowList items={communityHighlights} />
     </Section>
   )

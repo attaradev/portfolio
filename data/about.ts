@@ -21,27 +21,27 @@ export const expertiseAreas: ExpertiseArea[] = [
     icon: Zap,
     title: 'Platform and DevOps',
     description:
-      'Infrastructure as code, container platforms, CI/CD and observability. The parts of the stack every team relies on and nobody wants to babysit.',
-    topics: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'GitHub Actions', 'Grafana'],
+      'Infrastructure as code, Kubernetes, CI/CD and GitOps: the shared parts every team relies on and nobody wants to look after by hand.',
+    topics: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'GitHub Actions', 'Argo CD'],
   },
   {
     icon: Lightbulb,
     title: 'Cloud security',
     description:
-      'Least-privilege IAM, OIDC federation for CI, PII handling and supply-chain checks. I prefer guardrails in the platform to checklists in a review.',
+      'Least-privilege IAM, OIDC instead of long-lived keys, careful handling of personal data, and supply-chain checks. I would rather build safety into the platform than add a checklist to every review.',
     topics: ['IAM', 'OIDC', 'PII handling', 'Supply chain'],
   },
   {
     icon: Code,
     title: 'Backend and distributed systems',
     description:
-      'Services, APIs and messaging that hold up when traffic or a dependency misbehaves: idempotency, retries, outbox, dead-letter queues.',
+      'Services, APIs and messaging that keep working when traffic spikes or a dependency fails: idempotency, retries, outboxes and dead-letter queues.',
     topics: ['Event-driven', 'NATS JetStream', 'PostgreSQL', 'API design'],
   },
   {
     icon: Users,
     title: 'Leading and mentoring',
-    description: 'Design reviews, RFCs and code review, and helping newer engineers get confident in production.',
+    description: 'Design reviews, RFCs and code review, and helping newer engineers feel confident in production.',
     topics: ['Mentoring', 'RFCs', 'Code review', 'Architecture reviews'],
   },
 ]
@@ -50,7 +50,7 @@ export const workingPrinciples: WorkingPrinciple[] = [
   {
     icon: Target,
     title: 'Start from the constraint',
-    description: 'What has to be true for the business? I pick tools after I understand that, not before.',
+    description: 'What does the business need to be true? I choose tools once I understand that, not before.',
   },
   {
     icon: Sparkles,
@@ -181,7 +181,7 @@ export const aboutBio = {
   paragraph1:
     "I moved into software in 2019 and spent the next few years on backend work: Vodafone's AI assistant, then the payments core at Wewire, a cross-border B2B fintech. Wallets, KYC, reconciliation, transaction services carrying $2M+ a month. That's where I learned to care about idempotency, audit trails and what happens when a webhook arrives twice.",
   paragraph2:
-    "Now I work on the layer underneath. At Purple Wave Auction I own platform reliability and developer experience: infrastructure on AWS and Kubernetes, deployment pipelines, observability, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too.",
+    "Now I work on the layer underneath. At Purple Wave Auction I build the shared platform: one sign-in for every service, deployment pipelines on AWS and Kubernetes, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too.",
   paragraph3:
     'Outside work I run workshops with DjangoGirls, RailsGirls and GDG Accra. The industry gave me a lot; this is how I give some back.',
   blogLink: {

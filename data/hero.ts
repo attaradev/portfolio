@@ -24,14 +24,14 @@ export const proofStats: ProofStat[] = [
     context: 'Through the payment services I built at Wewire, at 99.9% uptime',
   },
   {
-    value: '22k+',
-    label: 'RubyGems downloads',
-    context: 'JetStream Bridge, my outbox/inbox library for NATS',
+    value: '15 → 3',
+    label: 'Hours a week',
+    context: 'Manual reconciliation work at Wewire, after I rebuilt it on an event log',
   },
   {
-    value: '4',
-    label: 'Cloud certifications',
-    context: 'AWS Solutions Architect, Developer, Cloud Practitioner · Kubernetes KCNA',
+    value: '7 yrs',
+    label: 'In software',
+    context: 'Backend and payments, then platform. Three years teaching before that',
   },
   {
     value: 'AWS CB',
@@ -44,7 +44,7 @@ export const whatIDo: WhatIDo[] = [
   {
     title: 'Platform and delivery',
     description:
-      'Infrastructure as code, CI/CD and observability on AWS and Kubernetes. The goal is a deploy path engineers trust and rarely have to think about.',
+      'Infrastructure as code, CI/CD and GitOps on AWS and Kubernetes. The goal is a deploy path engineers trust and rarely have to think about.',
   },
   {
     title: 'Cloud security',
@@ -65,17 +65,17 @@ export const whatIDo: WhatIDo[] = [
 
 export const featuredProject: FeaturedProject = {
   title: 'Ditto',
-  tagline: 'Ephemeral database copies with real schema, real data shape, and no shared state',
+  tagline: 'A disposable copy of your database for every developer and CI job',
   description:
-    'A Go CLI and shared-host service that gives every developer and CI job a throwaway copy of production-shaped data — with PII scrubbing baked into the dump, OIDC-secured access, and SDKs for Go, Ruby, and TypeScript.',
+    'A Go CLI and shared host that gives each developer and CI job its own copy of production-shaped data. Personal data is scrubbed when the dump is taken, access uses OIDC or tokens, and there are SDKs for Go, Python and TypeScript.',
   features: [
-    'PII scrubbing at dump time — real production data never reaches laptops or CI logs',
-    'Warm copy pool: fresh database copies in seconds, not minutes',
+    'Personal data scrubbed at dump time, so real customer data never reaches laptops or CI logs',
+    'A pool of warm copies, refilled automatically',
     'OIDC or token auth for shared team hosts',
-    'Ships via Homebrew, deb/rpm/apk, and Go install',
+    'Installs with Homebrew, deb, rpm, apk or go install',
   ],
   whyItMatters:
-    'Copying production dumps into staging is how customer data ends up on laptops. Ditto makes the safe option the quick one: scrubbed, disposable and ready in seconds.',
+    'Copying production dumps into staging is how customer data ends up on laptops. Ditto makes the safe option the easy one.',
   links: [
     { label: 'GitHub', href: 'https://github.com/attaradev/ditto' },
     { label: 'All Projects', href: '/projects' },

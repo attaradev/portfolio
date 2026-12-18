@@ -5,7 +5,8 @@ import type { CaseStudy } from '@/types/content'
  * public source (RubyGems, GitHub releases). Employer and client work is anonymous: no
  * company, product, internal system, team or person names, no vendor stack beyond what
  * the resume lists, no security weaknesses or unfinished fixes, and nothing claimed live
- * that shipped behind a flag. Results written "Label: before → after" render as a
+ * that shipped behind a flag. No vanity metrics (download, release or version counts).
+ * Results written "Label: before → after" render as a
  * before/after table.
  */
 
@@ -186,10 +187,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'jetstream-bridge',
-    navLabel: 'jetstream_bridge',
-    title: 'jetstream_bridge: reliable NATS messaging for Rails',
+    navLabel: 'JetStream Bridge',
+    title: 'JetStream Bridge: reliable NATS messaging for Rails',
     outcome:
-      'An open-source Ruby gem with a transactional outbox, idempotent inbox and dead-letter queue for NATS JetStream, with 22,000+ downloads and in production use',
+      'An open-source Ruby gem with a transactional outbox, idempotent inbox and dead-letter queue for NATS JetStream, now running in production',
     context:
       'Two Rails applications at work had to keep shared records in sync over NATS JetStream. A lost or duplicated message meant a wrong or missing record on the other side.',
     problem: [
@@ -231,18 +232,17 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      '60 versions on RubyGems, from 1.4.0 (August 2025) to 7.1.4 (February 2026), and 22,000+ downloads',
-      'About 96% test coverage at version 5.0, per the changelog',
       'In production between two Rails applications, where events that fail validation go to the dead-letter queue instead of being dropped',
-      'A companion library, nats-pubsub, offers the same publish and subscribe model in Ruby and TypeScript',
+      'Runs with least-privilege NATS users: with auto-provisioning off, the application makes no JetStream management calls',
+      'A companion library, NatsPubsub, offers the same publish and subscribe model in Ruby and TypeScript',
     ],
   },
   {
     id: 'ditto',
-    navLabel: 'ditto',
-    title: 'ditto: a disposable database per test run',
+    navLabel: 'Ditto',
+    title: 'Ditto: a disposable database per test run',
     outcome:
-      'An open-source Go CLI and shared host that restores isolated Postgres or MySQL copies from a scrubbed dump, across seven releases',
+      'An open-source Go CLI and shared host that restores isolated Postgres or MySQL copies from a scrubbed dump',
     context:
       'Database-backed tests and migrations fail in confusing ways when CI runs and developers share one mutable staging database, and copying production data to every laptop or runner isn’t acceptable either.',
     problem: [
@@ -284,7 +284,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      'Seven releases, from v0.1.0 (April 2026) to v0.4.0 (May 2026), with SDKs on PyPI and npm',
+      'SDKs for Go, Python and TypeScript, published to PyPI and npm',
       'A path-traversal issue found by code scanning was fixed in v0.3.1',
       'v0.4.0 can leave chosen tables out of dumps, and avoids full-table buffering and privilege errors on managed MySQL',
     ],

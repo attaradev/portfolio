@@ -189,14 +189,14 @@ export default function CaseStudies() {
 
       <section aria-labelledby="case-cta" className="border-t border-border py-16 sm:py-20">
         <h2 id="case-cta" className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
-          Have a similar challenge?
+          Working on a similar problem?
         </h2>
         <p className="mt-3 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
-          Architecture consulting, technical advisory, hands-on implementation. Let&apos;s talk.
+          I take on architecture reviews, advisory work and hands-on builds.
         </p>
         <div className="mt-8">
           <ButtonLink href="/contact">
-            Let&apos;s Talk
+            Get in touch
             <ArrowNudge />
           </ButtonLink>
         </div>

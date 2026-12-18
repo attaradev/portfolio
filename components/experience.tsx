@@ -9,9 +9,9 @@ import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, frame } from '@/
 import { cn } from '@/lib/utils'
 
 const engagementList = [
-  'Architecture sprints for complex integrations and event-driven flows',
-  'DevOps enablement that introduces automation without disrupting delivery',
-  'Technical leadership support to scale teams and align stakeholders',
+  'Short architecture engagements for integrations and event-driven systems',
+  'CI/CD and infrastructure automation, added without stopping delivery',
+  'Design reviews and mentoring for growing teams',
 ]
 
 const allSkills = Array.from(new Set(experiences.flatMap((exp) => exp.skills))).sort((a, b) => a.localeCompare(b))
@@ -203,21 +203,20 @@ function Engagement() {
       className="mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-2"
     >
       <div>
-        <Eyebrow className="mb-3">Next chapter</Eyebrow>
+        <Eyebrow className="mb-3">Working together</Eyebrow>
         <h2 id="next-chapter" className="text-2xl font-semibold tracking-[-0.02em] text-balance text-foreground">
-          Let&apos;s design your next resilient platform launch
+          Need help with a platform, or a system that has to stay up?
         </h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          I partner with product, platform, and leadership teams to architect systems, unblock delivery, and mentor the
-          engineers who will keep them running.
+          I help teams design systems, get releases moving again, and coach the engineers who will run them.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href="/contact">
-            Start a project conversation
+            Get in touch
             <ArrowNudge />
           </ButtonLink>
-          <ButtonLink href="mailto:mike@attara.dev?subject=Project%20Partnership%20Inquiry" variant="secondary">
-            Share a brief
+          <ButtonLink href="mailto:mike@attara.dev?subject=Project%20enquiry" variant="secondary">
+            Email me a brief
           </ButtonLink>
         </div>
       </div>

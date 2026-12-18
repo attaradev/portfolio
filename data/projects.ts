@@ -3,93 +3,94 @@ import type { Project, ExternalContribution } from '@/types/content'
 export const projectsIntro = {
   headline: 'Projects',
   description:
-    'Platform tooling, messaging libraries for NATS, and security utilities. The libraries are versioned and published, and JetStream Bridge has passed 22,000 downloads on RubyGems. The smaller tools are working references for patterns I use at work.',
+    'Platform tooling, messaging libraries for NATS, and security utilities. The libraries are published packages; the smaller tools are working examples of patterns I use at work.',
 }
 
 export const projects: Project[] = [
   {
     name: 'Ditto',
-    tagline: 'Ephemeral database copies with real schema, real data shape, and no shared state',
+    tagline: 'A disposable copy of your database for every developer and CI job',
     description:
-      'A Go CLI and shared-host service that gives every developer and CI job its own disposable copy of production-shaped data. PII is scrubbed when the dump is taken, access uses OIDC or static tokens, and a warm pool of copies keeps provisioning to seconds. The point is to keep real customer data off laptops and out of CI logs.',
+      'A Go CLI and shared host that gives each developer and CI job its own copy of production-shaped data. Personal data is scrubbed when the dump is taken, access uses OIDC or tokens, and a pool of warm copies is kept ready. The point is to keep real customer data off laptops and out of CI logs.',
     language: 'Go',
     tags: ['Developer Experience', 'Data Security', 'PII Scrubbing', 'OIDC', 'Docker', 'CI/CD'],
     repoUrl: 'https://github.com/attaradev/ditto',
-    packages: ['Homebrew', 'deb/rpm/apk', 'Go, Ruby & TypeScript SDKs'],
+    packages: ['Homebrew', 'deb/rpm/apk', 'Go, Python & TypeScript SDKs'],
     highlights: [
-      'PII scrubbing at dump time — sensitive data never leaves the source boundary',
-      'Shared-host API keeps dumps fresh and refills warm copies automatically',
-      'OIDC bearer or token auth for team deployments',
-      'Multi-platform releases with Homebrew tap and three language SDKs',
+      'Personal data scrubbed at dump time, before any copy is made',
+      'The shared host keeps dumps fresh and refills warm copies on its own',
+      'OIDC or token auth for team hosts',
+      'Builds for macOS and Linux, a Homebrew tap, and SDKs in three languages',
     ],
     featured: true,
   },
   {
     name: 'JetStream Bridge',
-    tagline: 'Exactly-once NATS JetStream pipelines for Rails',
+    tagline: 'Reliable NATS JetStream messaging for Rails',
     description:
-      'Transactional outbox and idempotent inbox for Ruby on Rails on NATS JetStream, with dead-letter queues, overlap-safe stream provisioning and a mock NATS for tests that need no infrastructure. It includes a least-privilege permissions guide for locked-down NATS deployments. 44 releases and 22,000+ RubyGems downloads.',
+      'A transactional outbox and idempotent inbox for Rails apps on NATS JetStream, with dead-letter queues, stream setup that checks for overlapping subjects, and a mock NATS so tests need no infrastructure. A guide covers running it with least-privilege NATS permissions.',
     language: 'Ruby',
-    tags: ['Event-Driven', 'Outbox Pattern', 'Exactly-Once', 'Rails', 'NATS'],
+    tags: ['Event-Driven', 'Outbox Pattern', 'Idempotency', 'Rails', 'NATS'],
     repoUrl: 'https://github.com/attaradev/jetstream_bridge',
     packages: ['RubyGems'],
     highlights: [
-      'Transactional outbox + idempotent inbox for exactly-once delivery',
-      'Runs under restricted NATS permissions (auto_provision=false) with a dedicated least-privilege guide',
-      'Rails generators, migrations, and health checks included',
+      'Outbox and inbox, so events survive a crash and duplicates are skipped',
+      'Runs with restricted NATS permissions (auto_provision=false), with a guide',
+      'Rails generators, migrations and a health check included',
     ],
   },
   {
     name: 'NatsPubsub',
     tagline: 'Declarative pub/sub for NATS JetStream in Ruby and TypeScript',
     description:
-      'Cross-language messaging with full Ruby ↔ TypeScript interoperability: durable pull consumers with exponential backoff, DLQs, middleware pipelines, hierarchical wildcard topics, and automatic stream topology management. Published to two package registries with a full documentation site.',
+      'Publish and subscribe across Ruby and TypeScript on NATS JetStream: durable pull consumers with backoff, dead-letter queues, middleware, wildcard topics and automatic stream setup. Packages on RubyGems and npm, with a documentation site.',
     language: 'Ruby · TypeScript',
     tags: ['Messaging', 'Distributed Systems', 'Cross-Language', 'NATS'],
     repoUrl: 'https://github.com/attaradev/nats-pubsub',
     docsUrl: 'https://attaradev.github.io/nats-pubsub/',
     packages: ['RubyGems', 'npm'],
     highlights: [
-      'Identical semantics across Ruby and TypeScript implementations',
-      'DLQ, retry with exponential backoff, and schema validation built in',
-      'Docs site with Kubernetes deployment and performance-tuning guides',
+      'The same behaviour in the Ruby and TypeScript versions',
+      'Dead-letter queue, retries with exponential backoff, and schema validation',
+      'Docs cover Kubernetes deployment and performance tuning',
     ],
   },
   {
     name: 'AV Scanner',
-    tagline: 'Supply-chain compromise auditing for GitHub organizations',
+    tagline: 'Checks GitHub organisations for a supply-chain compromise',
     description:
-      'A security CLI built in response to the 2026 axios npm supply-chain attack. It sweeps commit and PR patches across repos, whole orgs, or property-filtered subsets, detects known-bad versions and IOCs, and emits a timestamped Markdown audit report with first-seen dates, risk levels, and remediation steps.',
+      'A security CLI I wrote after the 2026 axios npm supply-chain attack. It checks commits and pull requests across chosen repos, whole organisations or filtered groups, flags known-bad versions and indicators of compromise, and writes a dated Markdown report with first-seen dates, risk levels and fixes.',
     language: 'Python',
     tags: ['Security', 'Supply Chain', 'Incident Response', 'GitHub'],
     repoUrl: 'https://github.com/attaradev/av-scanner',
     highlights: [
-      'Scans explicit repos, entire orgs, or custom-property-filtered fleets — including private repos',
-      'Pre-filters targets by language stats and lockfile presence, down to nested monorepo packages',
-      'Audit-ready Markdown reports with IOC matches and remediation guidance',
+      'Scans single repos, whole organisations, or repos filtered by custom property, private ones included',
+      'Skips repos that cannot be affected, using language stats and lockfiles, down to nested packages',
+      'Markdown reports listing each match and how to fix it',
     ],
   },
   {
     name: 'ScribeCloud',
-    tagline: 'Serverless translation platform on AWS, defined entirely in Terraform',
+    tagline: 'A serverless translation service on AWS, all in Terraform',
     description:
-      'Terraform modules for S3, Lambda, IAM, and API Gateway with a Cognito JWT authorizer, plus a CLI that handles Cognito Hosted UI login and token caching. A compact, end-to-end example of least-privilege IAM and managed-auth patterns on AWS.',
+      'Terraform modules for S3, Lambda, IAM and API Gateway with a Cognito JWT authorizer, and a CLI that handles Cognito sign-in and caches tokens. A small, complete example of least-privilege IAM and managed sign-in on AWS.',
     language: 'Terraform · HCL',
     tags: ['AWS', 'Terraform', 'IAM', 'Cognito', 'Serverless'],
     repoUrl: 'https://github.com/attaradev/scribecloud',
     highlights: [
-      'Module-per-service Terraform layout with least-privilege IAM roles',
-      'API Gateway HTTP v2 secured by a Cognito JWT authorizer',
+      'One Terraform module per service, each with least-privilege IAM roles',
+      'An API Gateway HTTP API protected by a Cognito JWT authorizer',
     ],
   },
   {
     name: 'Dotfiles',
-    tagline: 'Reproducible macOS setup with security-conscious defaults',
-    description: 'My macOS setup in version control: hardened defaults, CI on every change, and a one-command install.',
+    tagline: 'My macOS setup, reproducible and secure by default',
+    description:
+      'My macOS setup in version control: hardened defaults, a one-command install, and CI that tests it on every change.',
     language: 'Shell',
     tags: ['Automation', 'Security Defaults', 'CI'],
     repoUrl: 'https://github.com/attaradev/dotfiles',
-    highlights: ['CI-tested installation on every change', 'Security-conscious defaults out of the box'],
+    highlights: ['Install tested in CI on every change', 'Secure defaults from the start'],
   },
 ]
 
@@ -97,7 +98,7 @@ export const externalContributions: ExternalContribution[] = [
   {
     project: 'floci-io/floci',
     description:
-      "Added an option to disable k3s's bundled CNI in EKS emulation — merged upstream into the open-source local AWS emulator.",
+      "Added an option to turn off k3s's built-in CNI in the emulated EKS cluster, so a real CNI such as Cilium can run. Merged into floci, an open-source local AWS emulator.",
     url: 'https://github.com/floci-io/floci/pull/1793',
   },
 ]

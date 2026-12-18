@@ -41,7 +41,7 @@ export const NAV_ITEMS: NavItem[] = [
       { id: 'upstream', label: 'Upstream' },
     ],
   },
-  { label: 'Experience', href: '/experience', description: 'Career journey and wins' },
+  { label: 'Experience', href: '/experience', description: 'Roles and what I did in them' },
   {
     label: 'Case Studies',
     href: '/case-studies',
@@ -54,8 +54,8 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Writing on security, delivery, architecture',
     sections: postsByYear.map(({ year }) => ({ id: `posts-${year}`, label: year })),
   },
-  { label: 'Resume', href: '/resume', description: 'Credentials and history', sections: RESUME_SECTIONS },
-  { label: 'Contact', href: '/contact', description: 'Start the conversation' },
+  { label: 'Resume', href: '/resume', description: 'One-page summary and PDF', sections: RESUME_SECTIONS },
+  { label: 'Contact', href: '/contact', description: 'Email or the contact form' },
 ]
 
 export const socialLinks: SocialLink[] = [

@@ -183,7 +183,7 @@ function Writing() {
       id="writing"
       index="04 — Writing"
       title="Recent writing"
-      description="Field notes on cloud security, delivery pipelines, and architecture."
+      description="Posts on cloud security, delivery pipelines and architecture."
       aside={
         <Link
           href="/blog"

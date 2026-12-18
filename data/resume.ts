@@ -20,14 +20,15 @@ export const resumeHeader = {
 }
 
 export const professionalSummary =
-  'Platform engineer with seven years in software. I own platform reliability and developer experience at Purple Wave Auction: AWS and Kubernetes infrastructure, deployment pipelines, observability and least-privilege access. Before that I built payment services at Wewire that carried $2M+ a month at 99.9% uptime, and led a squad of four. I maintain open-source NATS libraries (22,000+ RubyGems downloads) and Ditto, a tool for PII-safe ephemeral databases. AWS Community Builder (Security).'
+  'Platform engineer with seven years in software, most of it backend and payments. I build shared auth, GitOps delivery and signed releases on AWS and Kubernetes at Purple Wave Auction. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security).'
 
+// Ordered by the roles this CV targets: platform and cloud first, backend last.
 export const coreCompetencies = {
-  'Cloud & Infrastructure': 'AWS (EC2, ECS, EKS, Lambda, RDS, S3, SQS), Kubernetes, Terraform, Docker',
-  Security: 'IAM least-privilege, OIDC, PII-safe data handling, supply-chain auditing, secure CI/CD',
-  'Backend Development': 'Ruby on Rails, NestJS, Node.js, TypeScript, Go, Python',
-  'Data & Messaging': 'PostgreSQL, Redis, NATS JetStream, Event Sourcing, Transactional Outbox',
-  'DevOps & Reliability': 'CI/CD (GitHub Actions), Observability (Grafana, Prometheus), SLO-based alerting',
+  Platform: 'Kubernetes, Argo CD, Kargo, GitHub Actions, Docker, Terraform',
+  AWS: 'IAM/IRSA, EKS, ECS, Lambda, RDS, S3, SQS',
+  Security: 'OAuth2/OIDC, least privilege, key rotation, supply-chain security',
+  'Distributed Systems': 'NATS JetStream, transactional outbox, PostgreSQL, Redis',
+  Languages: 'Go, TypeScript, Ruby, Python',
 }
 
 export const resumeExperiences = [
@@ -35,96 +36,80 @@ export const resumeExperiences = [
     title: 'Platform Engineer',
     company: 'Purple Wave Auction',
     location: 'Remote',
-    period: 'November 2025 – Present',
+    period: 'Nov 2025 – Present',
     bullets: [
-      'Owning platform reliability and developer experience for auction infrastructure',
-      'Building infrastructure automation and deployment pipelines that reduce release friction',
-      'Implementing observability stack with metrics, logging, and alerting for production systems',
-      'Driving least-privilege access patterns and PII-safe data workflows across environments',
+      'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, route by route with no cutover',
+      'Built signing-key rotation that runs in every environment without restarts',
+      'Replaced network calls inside database transactions with a transactional outbox and retried relays',
+      'Built shared CI with keyless image signing, and GitOps promotion from QA to production',
     ],
-    technologies: 'Kubernetes, Terraform, AWS, CI/CD, Observability, Go, TypeScript, Node.js',
+    technologies: 'Go, Kubernetes, AWS, Argo CD, Kargo, GitHub Actions',
   },
   {
     title: 'Backend Engineer',
-    company: 'Purple Wave Auction (via DevOps Africa)',
+    company: 'Purple Wave Auction (contract via DevOps Africa)',
     location: 'Remote',
-    period: 'September 2024 – November 2025',
+    period: 'Sep 2024 – Nov 2025',
     bullets: [
-      'Designed event-driven media ingestion pipeline for equipment appraisal workflows',
-      'Implemented service health monitoring with custom probes and alerting',
-      'Built data synchronization layer for offline-capable mobile applications',
+      'Built NATS JetStream sync between two Rails apps, now running on my open-source gem jetstream_bridge',
+      'Designed an event-driven media ingestion pipeline and the sync layer for offline mobile apps',
     ],
-    technologies: 'Ruby on Rails, NestJS, PostgreSQL, AWS, Docker, TypeScript, NATS JetStream',
+    technologies: 'Ruby on Rails, NestJS, PostgreSQL, AWS, NATS',
   },
   {
     title: 'Full Stack Software Engineer',
     company: 'Wewire Africa',
     location: 'Remote',
-    period: 'December 2022 – August 2024',
+    period: 'Dec 2022 – Aug 2024',
     bullets: [
-      'Architected transaction processing microservices handling $2M+ monthly volume with 99.9% uptime',
-      'Led squad of 4 engineers delivering KYC verification, virtual card issuance, and digital wallet features',
-      'Designed reconciliation pipeline that reduced manual intervention from 15 hours/week to 3 hours/week',
+      'Built B2B payment services carrying $2M+ a month at 99.9% uptime',
+      'Led a squad of four delivering KYC, virtual cards and wallets',
+      'Rebuilt reconciliation on an event log, cutting manual work from 15 to 3 hours a week',
     ],
-    technologies: 'NestJS, Next.js, React, PostgreSQL, AWS, Event-Driven Architecture, TypeScript',
+    technologies: 'NestJS, TypeScript, PostgreSQL, AWS',
   },
   {
-    // TODO(mike): confirm employment type — dates overlap Wewire (from Dec 2022)
+    // TODO(mike): confirm how this contract ran alongside Wewire from Dec 2022
     title: 'Software Engineer',
     company: 'Vodafone',
     location: 'Accra, Ghana',
-    period: 'August 2021 – February 2023 · Contract',
-    bullets: [
-      "Maintained microservices powering TOBi, Vodafone's AI-powered digital assistant",
-      'Implemented SLO-driven monitoring and alerting, improving service reliability',
-      'Designed REST APIs integrating CRM, analytics, and NLP services',
-    ],
-    technologies: 'Node.js, TypeScript, AWS, Microservices, REST APIs',
+    period: 'Aug 2021 – Feb 2023 · Contract',
+    bullets: ['Maintained the microservices behind the TOBi assistant and set up SLO-based alerting'],
+    technologies: 'Node.js, TypeScript, AWS',
+  },
+  {
+    title: 'Software Engineer',
+    company: 'turntabl',
+    location: 'Accra, Ghana',
+    period: 'Sep 2022 – May 2023 · Contract',
+    bullets: ['Built an OpenAI-powered content service for a financial-services client programme'],
+    technologies: 'Java, Spring Boot, Python',
   },
   {
     title: 'Software Developer',
-    company: 'Self-Employed (Freelance)',
+    company: 'Freelance',
     location: 'Remote',
-    period: 'September 2019 – December 2022',
-    bullets: [
-      'Delivered 10+ projects across fintech, logistics, and education sectors',
-      'Architected and deployed containerized applications on AWS for multiple clients',
-    ],
-    technologies: 'React, Node.js, AWS, GraphQL, TypeScript, Docker',
-  },
-  {
-    title: 'Technical Team Lead',
-    company: 'BloomTech',
-    location: 'Remote',
-    period: 'March 2020 – August 2020',
-    bullets: [
-      'Mentored cohort of 11 students through full-stack curriculum',
-      'Facilitated code reviews, agile rituals, and after-hour learning sessions',
-    ],
-    technologies: 'Team Leadership, Mentoring, Code Review, Agile',
+    period: 'Sep 2019 – Dec 2022',
+    bullets: ['Shipped 10+ client projects to production on AWS'],
+    technologies: 'React, Node.js, TypeScript, AWS',
   },
 ]
 
 export const openSource = {
-  title: 'Ditto · JetStream Bridge · NatsPubsub',
+  title: 'jetstream_bridge · ditto',
   role: 'Creator & Maintainer',
-  description:
-    'Platform and security tooling published to Homebrew, RubyGems and npm, plus a change merged upstream into floci, a local AWS emulator',
+  description: 'Platform and messaging tools on RubyGems, Homebrew, PyPI and npm.',
   highlights: [
-    'Ditto (Go): ephemeral database copies with PII scrubbing and OIDC auth — keeps production data out of laptops and CI',
-    'JetStream Bridge (Ruby): exactly-once outbox/inbox pipelines with a least-privilege NATS permissions guide',
-    'NatsPubsub (Ruby + TypeScript): cross-language pub/sub with DLQs, retries, and automatic stream topology',
+    'jetstream_bridge (Ruby): reliable NATS messaging for Rails; 22,000+ downloads',
+    'ditto (Go): disposable, scrubbed test databases; seven releases',
+    'floci: upstream change for real CNIs in emulated EKS (merged)',
   ],
   url: 'github.com/attaradev',
 }
 
 export const technicalWriting = {
   description: 'I write at blog.attara.dev, mostly about:',
-  topics: [
-    'Cloud security on AWS: OIDC for CI, detection and response',
-    'Testing and data strategy',
-    'Architecture decisions: event-driven design, multi-tenancy, ADRs',
-  ],
+  topics: ['Cloud security on AWS', 'Event-driven architecture and ADRs', 'Testing and data strategy'],
 }
 
 export const certifications = earnedCertifications.map((cert) => ({ name: cert.title }))
@@ -137,8 +122,7 @@ export const education = {
 
 export const community = [
   // TODO(mike): add your Community Builder cohort year
-  'AWS Community Builder: Security category (current)',
-  'Facilitator: DjangoGirls, RailsGirls, university outreach programs',
-  'Speaker: GDG Accra, FOSUniverse on architecture, DevOps, and engineering enablement',
-  'Mentor: Supporting underrepresented groups entering technology careers',
+  'AWS Community Builder (Security)',
+  'Speaker at GDG Accra and FOSUniverse',
+  'Mentor and workshop facilitator: BloomTech, DjangoGirls, RailsGirls',
 ]

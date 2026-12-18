@@ -100,6 +100,20 @@ function Expertise() {
 function Community() {
   return (
     <Section id="community" index="03 — Community" title="Community">
+      <figure className="mb-10">
+        <div className="relative aspect-3/2 overflow-hidden rounded-lg border border-border bg-muted">
+          <Image
+            src="/images/pycon-ghana-workshop.jpg"
+            alt="Mike Attara working on a laptop at a PyCon Ghana workshop"
+            fill
+            sizes="(min-width: 1024px) 48rem, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="mt-3 text-[0.8125rem] text-muted-foreground">
+          At a PyCon Ghana workshop. Photo: PyCon Ghana.
+        </figcaption>
+      </figure>
       <RowList items={communityHighlights} />
     </Section>
   )

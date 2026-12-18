@@ -39,7 +39,7 @@ function getPersonStructuredData(): WithContext<Person> {
     givenName: 'Mike',
     familyName: 'Attara',
     url: siteUrl,
-    image: `${siteUrl}/icon.png`,
+    image: `${siteUrl}/profile.jpg`,
     sameAs: [
       'https://github.com/attaradev',
       'https://linkedin.com/in/attaradev',

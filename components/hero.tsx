@@ -4,6 +4,7 @@ import { heroContent, heroCtas, proofStats, whatIDo, featuredProject, closingCta
 import { caseStudies } from '@/data/case-studies'
 import { quickFacts } from '@/data/navigation'
 import { posts } from '@/data/writing'
+import { profile } from '@/data/profile'
 import PostList from '@/components/post-list'
 import { ArrowNudge, ButtonLink, DashList, Eyebrow, Section, frame } from '@/components/ui/primitives'
 
@@ -13,7 +14,7 @@ function Intro() {
       <Eyebrow className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="text-foreground">Mike Attara</span>
         <span aria-hidden="true" className="h-px w-6 bg-border-strong" />
-        <span>Cloud &amp; Platform Engineer</span>
+        <span>{profile.role}</span>
       </Eyebrow>
 
       <h1 className="max-w-[18ch] text-display font-semibold tracking-[-0.035em] text-balance text-foreground">

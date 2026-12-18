@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { profile } from '@/data/profile'
+
 const resolveSiteUrl = () => {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL
 
@@ -12,9 +14,8 @@ const resolveSiteUrl = () => {
 
 const siteUrl = resolveSiteUrl()
 const siteName = 'Mike Attara'
-const defaultTitle = 'Mike Attara — Cloud & Platform Engineer'
-const defaultDescription =
-  'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security). Open source: Ditto, JetStream Bridge, NatsPubsub.'
+const defaultTitle = `${profile.name} — ${profile.role}`
+const defaultDescription = profile.summary
 const defaultImage = '/og-image.png'
 
 const normalizedPath = (path: string) => {
@@ -93,7 +94,7 @@ export const baseMetadata: Metadata = {
         url: defaultImage,
         width: 1200,
         height: 630,
-        alt: 'Mike Attara — Cloud & Platform Engineer',
+        alt: `${profile.name} — ${profile.role}`,
       },
     ],
   },

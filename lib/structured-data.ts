@@ -1,6 +1,7 @@
 import { Person, WebSite, WithContext } from 'schema-dts'
 
 import { earnedCertifications } from '@/data/about'
+import { profile } from '@/data/profile'
 
 const siteUrl = 'https://www.attara.dev'
 
@@ -46,13 +47,12 @@ function getPersonStructuredData(): WithContext<Person> {
       'https://blog.attara.dev',
       'https://www.credly.com/users/attaradev',
     ],
-    jobTitle: 'Cloud & Platform Engineer',
+    jobTitle: profile.role,
     worksFor: {
       '@type': 'Organization',
       name: 'Purple Wave Auction',
     },
-    description:
-      'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security). Creator of Ditto, JetStream Bridge, and NatsPubsub.',
+    description: profile.summary,
     email: 'mike@attara.dev',
     knowsAbout: KNOWS_ABOUT,
     alumniOf: {
@@ -79,8 +79,7 @@ function getWebSiteStructuredData(): WithContext<WebSite> {
     '@id': `${siteUrl}/#website`,
     name: 'Mike Attara',
     url: siteUrl,
-    description:
-      'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security).',
+    description: profile.summary,
     author: {
       '@id': `${siteUrl}/#person`,
     },

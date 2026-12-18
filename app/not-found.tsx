@@ -1,21 +1,23 @@
-import Link from 'next/link'
+import { ButtonLink } from '@/components/ui/primitives'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-accent mb-4">404</h1>
-        <h2 className="text-2xl font-semibold mb-4">Page Not Found</h2>
-        <p className="text-muted-foreground mb-8">
+    <main className="flex min-h-screen items-center px-6 sm:px-10 lg:px-20">
+      <div>
+        <p className="eyebrow mb-6">
+          <span className="text-accent-text">404</span> · Not found
+        </p>
+        <h1 className="text-title font-semibold tracking-[-0.025em] text-foreground">This page doesn&apos;t exist.</h1>
+        <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <Link
-          href="/"
-          className="px-6 py-3 bg-accent text-accent-foreground rounded-full hover:shadow-lg hover:shadow-accent/40 transition-all duration-300 font-semibold"
-        >
-          Return Home
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="/">Return home</ButtonLink>
+          <ButtonLink href="/case-studies" variant="secondary">
+            Read the case studies
+          </ButtonLink>
+        </div>
       </div>
-    </div>
+    </main>
   )
 }

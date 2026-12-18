@@ -98,7 +98,7 @@ export const externalContributions: ExternalContribution[] = [
   {
     project: 'floci-io/floci',
     description:
-      'Added an option to disable k3s\'s bundled CNI in EKS emulation — merged upstream into the open-source local AWS emulator.',
+      "Added an option to disable k3s's bundled CNI in EKS emulation — merged upstream into the open-source local AWS emulator.",
     url: 'https://github.com/floci-io/floci/pull/1793',
   },
 ]

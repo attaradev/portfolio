@@ -2,202 +2,230 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useRef } from 'react'
+import { FileText } from 'lucide-react'
 
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NAV_ITEMS, socialLinks, focusAreas } from '@/data/navigation'
+import { useFocusTrap } from '@/lib/use-focus-trap'
+import { useScrollSpy } from '@/lib/use-scroll-spy'
+import { cn } from '@/lib/utils'
+import type { NavItem } from '@/types/content'
 
 interface NavigationProps {
   mobileMenuOpen: boolean
   setMobileMenuOpen: (open: boolean) => void
 }
 
+/** usePathname may or may not carry the trailing slash (trailingSlash: true); compare normalised paths. */
+function normalise(path: string | null) {
+  if (!path) return '/'
+  return path.length > 1 ? path.replace(/\/+$/, '') : path
+}
+
+type NavVariant = 'sidebar' | 'mobile'
+
+interface NavRowProps {
+  item: NavItem
+  index: number
+  isActive: boolean
+  variant: NavVariant
+  onNavigate: () => void
+}
+
+function NavRow({ item, index, isActive, variant, onNavigate }: NavRowProps) {
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      aria-current={isActive ? 'page' : undefined}
+      className={cn(
+        'group relative flex items-baseline gap-3 rounded-sm py-1.5 pr-2 pl-3 transition-colors duration-150',
+        variant === 'mobile' ? 'py-3 text-lg' : 'text-[0.9375rem]',
+        isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          'absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full transition-colors duration-150',
+          isActive ? 'bg-accent' : 'bg-transparent group-hover:bg-border-strong'
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          'font-mono text-[0.6875rem] tabular transition-colors',
+          isActive ? 'text-accent-text' : 'text-faint'
+        )}
+      >
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className={cn(isActive && 'font-medium')}>{item.label}</span>
+    </Link>
+  )
+}
+
+/** In-page sections of the current route, highlighting the one being read. */
+function SectionList({ item, activeSection }: { item: NavItem; activeSection: string | null }) {
+  return (
+    <ul
+      className="mt-1 mb-3 ml-[2.4rem] space-y-0.5 border-l border-sidebar-border"
+      aria-label={`${item.label} sections`}
+    >
+      {item.sections?.map((section) => {
+        const current = activeSection === section.id
+        return (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              aria-current={current ? 'location' : undefined}
+              className={cn(
+                '-ml-px block border-l py-1 pl-3 text-[0.8125rem] leading-snug transition-colors duration-150',
+                current
+                  ? 'border-accent text-foreground'
+                  : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground'
+              )}
+            >
+              {section.label}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function NavList({ onNavigate, variant }: { onNavigate: () => void; variant: NavVariant }) {
+  const pathname = normalise(usePathname())
+  const activeItem = NAV_ITEMS.find((item) => item.href === pathname)
+  const showSections = variant === 'sidebar' && Boolean(activeItem?.sections?.length)
+  const activeSection = useScrollSpy(activeItem?.sections?.map((s) => s.id) ?? [], showSections)
+
+  return (
+    <ol className="space-y-0.5">
+      {NAV_ITEMS.map((item, index) => (
+        <li key={item.href}>
+          <NavRow item={item} index={index} isActive={item === activeItem} variant={variant} onNavigate={onNavigate} />
+          {showSections && item === activeItem && <SectionList item={item} activeSection={activeSection} />}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function SocialRow({ size = 18 }: { size?: number }) {
+  return (
+    <ul className="flex items-center gap-1">
+      {socialLinks.map((link) => {
+        const Icon = link.icon
+        const external = link.href.startsWith('http')
+        return (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+              aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
+            >
+              <Icon size={size} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function Identity({ onNavigate }: { onNavigate: () => void }) {
+  return (
+    <div>
+      <Link
+        href="/"
+        onClick={onNavigate}
+        className="text-[1.375rem] font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-accent-text"
+      >
+        Mike Attara
+      </Link>
+      <p className="mt-1 text-sm text-muted-foreground">Cloud &amp; Platform Engineer</p>
+      <p className="mt-4 font-mono text-[0.6875rem] leading-5 text-faint">{focusAreas.join(' · ')}</p>
+    </div>
+  )
+}
+
+function Sidebar({ onNavigate: close }: { onNavigate: () => void }) {
+  return (
+    <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar md:flex lg:w-72">
+      <div className="flex flex-1 flex-col overflow-y-auto px-6 pt-10 pb-6 lg:px-8">
+        <Identity onNavigate={close} />
+
+        <nav aria-label="Main navigation" className="mt-10 -ml-3">
+          <NavList onNavigate={close} variant="sidebar" />
+        </nav>
+
+        <div className="mt-auto pt-10">
+          <Link
+            href="/resume"
+            className="group mb-6 flex items-center justify-between rounded-md border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-muted/50"
+          >
+            <span className="flex items-center gap-2">
+              <FileText size={15} strokeWidth={1.75} className="text-muted-foreground" aria-hidden="true" />
+              Resume
+            </span>
+            <span className="font-mono text-[0.6875rem] text-faint group-hover:text-muted-foreground">PDF</span>
+          </Link>
+
+          <div className="flex items-center justify-between border-t border-sidebar-border pt-4">
+            <div className="-ml-2.5">
+              <SocialRow />
+            </div>
+            <ThemeToggle size="sm" />
+          </div>
+          <p className="mt-3 font-mono text-[0.6875rem] text-faint">Accra, Ghana · GMT · Remote</p>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+function MobileMenu({ onNavigate: close }: { onNavigate: () => void }) {
+  const mobileNavRef = useRef<HTMLDivElement>(null)
+  useFocusTrap(mobileNavRef, true, 'mobile-menu-toggle')
+
+  return (
+    <div
+      ref={mobileNavRef}
+      id="mobile-navigation"
+      className="fixed inset-0 top-14 z-40 overflow-y-auto bg-background md:hidden"
+    >
+      <div className="page-enter flex min-h-full flex-col px-6 pt-8 pb-10">
+        <nav aria-label="Mobile navigation" className="-ml-3">
+          <NavList onNavigate={close} variant="mobile" />
+        </nav>
+        <div className="mt-auto space-y-4 border-t border-border pt-6">
+          <p className="font-mono text-[0.6875rem] leading-5 text-faint">{focusAreas.join(' · ')}</p>
+          <div className="-ml-2.5">
+            <SocialRow size={20} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Navigation({ mobileMenuOpen, setMobileMenuOpen }: NavigationProps) {
-  const pathname = usePathname()
+  const close = () => setMobileMenuOpen(false)
 
   return (
     <>
-      {/* Skip to main content link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-foreground focus:rounded-lg focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
       >
         Skip to main content
       </a>
-
-      {/* Desktop Sidebar */}
-      <nav
-        className="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-card/60 backdrop-blur-lg border-r border-border flex-col px-6 py-8 justify-between overflow-y-auto"
-        aria-label="Main navigation"
-      >
-        <div className="space-y-8">
-          <div className="space-y-5">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <Link
-                  href="/"
-                  prefetch
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-[1.75rem] font-bold text-foreground tracking-tight hover:text-accent transition-colors"
-                >
-                  Mike Attara
-                </Link>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                  Platform engineer crafting resilient backend and DevOps systems for fintech and high-impact products.
-                </p>
-              </div>
-              <ThemeToggle />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {focusAreas.map((area) => (
-                <span
-                  key={area}
-                  className="px-3 py-1 text-[11px] font-semibold uppercase tracking-widest rounded-full border border-accent/30 bg-accent/10 text-accent"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-[11px] font-semibold text-muted-foreground mb-4 tracking-widest uppercase">Navigate</p>
-            <ul className="space-y-3">
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href
-                return (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      prefetch
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`group block rounded-lg border px-4 py-3 transition-all duration-200 ${
-                        isActive
-                          ? 'border-accent/40 bg-card/70'
-                          : 'border-transparent hover:border-accent/40 hover:bg-card/50'
-                      }`}
-                      aria-current={isActive ? 'page' : undefined}
-                    >
-                      <span
-                        className={`text-sm font-semibold transition-colors ${
-                          isActive ? 'text-accent' : 'text-foreground group-hover:text-accent'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                      <span className="block text-xs text-muted-foreground mt-1">{item.description}</span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </div>
-
-        {/* Social Links */}
-        <div className="flex items-center justify-between border-t border-border pt-6">
-          <p className="text-xs text-muted-foreground">Connect</p>
-          <div className="flex gap-4">
-            {socialLinks.map((link) => {
-              const Icon = link.icon
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-accent transition-colors hover:scale-110 duration-200"
-                  aria-label={link.label}
-                >
-                  <Icon size={20} />
-                </a>
-              )
-            })}
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-sm" id="mobile-navigation">
-          <nav className="pt-20 px-6 pb-12 space-y-8 h-full overflow-y-auto" aria-label="Mobile navigation">
-            <div>
-              <Link
-                href="/"
-                prefetch
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-2xl font-bold text-foreground hover:text-accent transition-colors inline-block"
-              >
-                Mike Attara
-              </Link>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                Building resilient platforms, mentoring teams, and leading with operational empathy.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-4">
-                {focusAreas.map((area) => (
-                  <span
-                    key={area}
-                    className="px-3 py-1 text-[11px] font-semibold uppercase tracking-widest rounded-full border border-accent/30 bg-accent/10 text-accent"
-                  >
-                    {area}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[11px] font-semibold text-muted-foreground mb-4 tracking-widest uppercase">Navigate</p>
-              <ul className="space-y-4">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = pathname === item.href
-                  return (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        prefetch
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`group block rounded-xl border px-4 py-3 bg-card/70 transition-all duration-200 ${
-                          isActive
-                            ? 'border-accent/60 bg-card/80'
-                            : 'border-border/50 hover:border-accent/40 hover:bg-card/90'
-                        }`}
-                        aria-current={isActive ? 'page' : undefined}
-                      >
-                        <span
-                          className={`text-base font-semibold transition-colors ${
-                            isActive ? 'text-accent' : 'text-foreground'
-                          }`}
-                        >
-                          {item.label}
-                        </span>
-                        <span className="block text-xs text-muted-foreground mt-1">{item.description}</span>
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            {/* Mobile Social Links */}
-            <div className="flex gap-4 pt-6 border-t border-border">
-              {socialLinks.map((link) => {
-                const Icon = link.icon
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                    aria-label={link.label}
-                  >
-                    <Icon size={24} />
-                  </a>
-                )
-              })}
-            </div>
-          </nav>
-        </div>
-      )}
+      <Sidebar onNavigate={close} />
+      {mobileMenuOpen && <MobileMenu onNavigate={close} />}
     </>
   )
 }

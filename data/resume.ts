@@ -1,7 +1,6 @@
 export const resumeIntro = {
   headline: 'Resume',
-  description:
-    'Review credentials below or download the PDF. For deeper context, see Case Studies and Experience.',
+  description: 'Review credentials below or download the PDF. For deeper context, see Case Studies and Experience.',
   downloads: [{ label: 'Download PDF', href: '/resume.pdf' }],
 }
 
@@ -22,7 +21,7 @@ export const professionalSummary =
 
 export const coreCompetencies = {
   'Cloud & Infrastructure': 'AWS (EC2, ECS, EKS, Lambda, RDS, S3, SQS), Kubernetes, Terraform, Docker',
-  'Security': 'IAM least-privilege, OIDC, PII-safe data handling, supply-chain auditing, secure CI/CD',
+  Security: 'IAM least-privilege, OIDC, PII-safe data handling, supply-chain auditing, secure CI/CD',
   'Backend Development': 'Ruby on Rails, NestJS, Node.js, TypeScript, Go, Python',
   'Data & Messaging': 'PostgreSQL, Redis, NATS JetStream, Event Sourcing, Transactional Outbox',
   'DevOps & Reliability': 'CI/CD (GitHub Actions), Observability (Grafana, Prometheus), SLO-based alerting',
@@ -117,7 +116,7 @@ export const openSource = {
 }
 
 export const technicalWriting = {
-  description: 'Regular author at blog.attara.dev covering:',
+  description: 'Regular author at attara.medium.com covering:',
   topics: [
     'Event-driven architecture patterns and implementation',
     'DevOps practices and observability strategies',
@@ -135,7 +134,6 @@ export const certifications = [
   { name: 'AWS Community Builder – Security (current)', status: 'completed' as const },
 ]
 
-// TODO(mike): lib/structured-data.ts says University of Education, Winneba — confirm which is correct and align both files
 export const education = {
   degree: 'Bachelor of Education in Information Technology',
   institution: 'University of Cape Coast',

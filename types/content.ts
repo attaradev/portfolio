@@ -1,4 +1,15 @@
-import { LucideIcon } from 'lucide-react'
+import type { ComponentType } from 'react'
+import type { LucideIcon } from 'lucide-react'
+
+/** Lucide icon or a brand mark with the same props (see components/ui/brand-icons). */
+type IconComponent =
+  | LucideIcon
+  | ComponentType<{
+      size?: number | string
+      strokeWidth?: number | string
+      className?: string
+      'aria-hidden'?: boolean | 'true' | 'false'
+    }>
 
 export interface HighlightStat {
   icon: LucideIcon
@@ -68,20 +79,8 @@ export interface CareerHighlight {
   description: string
 }
 
-export interface HeroHighlight {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
-export interface CollaborationArea {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
 export interface SocialLink {
-  icon: LucideIcon
+  icon: IconComponent
   href: string
   label: string
   description?: string
@@ -95,15 +94,17 @@ export interface ContactHighlight {
   description: string
 }
 
-export interface CollaborationPath {
-  title: string
-  description: string
+interface PageSection {
+  id: string
+  label: string
 }
 
 export interface NavItem {
   label: string
   href: string
   description: string
+  /** In-page sections shown beneath the active item and tracked while scrolling. */
+  sections?: PageSection[]
 }
 
 export interface ProofStat {
@@ -122,46 +123,23 @@ export interface FeaturedProject {
   tagline: string
   description: string
   features: string[]
+  whyItMatters: string
   links: { label: string; href: string }[]
 }
 
 export interface WritingHighlight {
   title: string
   description: string
-}
-
-export interface Testimonial {
-  quote: string
-  context: string
-  attribution: string
-}
-
-export interface TargetRole {
-  title: string
-}
-
-export interface IdealCompany {
-  label: string
-  description: string
-}
-
-export interface Strength {
-  title: string
-  description: string
-}
-
-export interface First30Days {
-  period: string
-  items: string[]
-}
-
-export interface RemoteWorkStyle {
-  title: string
-  description: string
+  /** Canonical URL of the published post. */
+  url: string
+  /** Publication date, ISO yyyy-mm-dd. */
+  date: string
 }
 
 export interface CaseStudy {
   id: string
+  /** Short label for in-page navigation. */
+  navLabel: string
   title: string
   outcome: string
   context: string
@@ -181,33 +159,4 @@ export interface CaseStudy {
     alt: string
     caption?: string
   }[]
-}
-
-export interface HowIWorkSection {
-  id: string
-  title: string
-  description: string
-  items: {
-    title: string
-    description: string
-  }[]
-}
-
-export interface WorkValue {
-  title: string
-  description: string
-}
-
-export interface ResumeExperience {
-  title: string
-  company: string
-  location: string
-  period: string
-  bullets: string[]
-  technologies?: string
-}
-
-export interface ResumeSection {
-  title: string
-  items: string[]
 }

@@ -2,13 +2,13 @@ import type { CaseStudy } from '@/types/content'
 
 export const caseStudiesIntro = {
   headline: 'Case Studies',
-  description:
-    'Real problems, real solutions, real numbers. Anonymized, but everything here shipped to production.',
+  description: 'Real problems, real solutions, real numbers. Anonymized, but everything here shipped to production.',
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     id: 'payment-reconciliation',
+    navLabel: 'Payment reconciliation',
     title: 'Rebuilding a Failing Payment Reconciliation System',
     outcome: 'Reduced daily reconciliation failures from 47 to 0 and cut manual intervention by 80%',
     context:
@@ -61,17 +61,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     nextSteps:
       'Next: distributed tracing to correlate events across payment processor, core banking, and notifications. Snapshot-based reconciliation for month-end to reduce event replay overhead.',
-    media: [
-      {
-        type: 'image',
-        src: '/images/case-studies/payment-reconciliation.png',
-        alt: 'Payment Reconciliation Dashboard showing 100% match rate',
-        caption: 'The custom reconciliation dashboard built for the finance team.',
-      },
-    ],
   },
   {
     id: 'event-driven-migration',
+    navLabel: 'Event-driven migration',
     title: 'Event-Driven Migration for a Monolithic API',
     outcome: 'Decomposed critical payment flows into event-driven services with zero downtime',
     context:
@@ -124,23 +117,16 @@ export const caseStudies: CaseStudy[] = [
     ],
     nextSteps:
       'Next: extract KYC verification (still causing DB contention during batches). Add consumer-driven contract testing between monolith and extracted services.',
-    media: [
-      {
-        type: 'image',
-        src: '/images/case-studies/event-driven-migration.png',
-        alt: 'Architecture diagram showing monolith decomposition',
-        caption: 'High-level architecture of the new event-driven payment system.',
-      },
-    ],
   },
   {
     id: 'observability-from-zero',
+    navLabel: 'Observability from zero',
     title: 'Building Observability from Zero',
     outcome: 'Reduced mean time to resolution from 4 hours to 23 minutes',
     context:
       'Early-stage startup, growing Rails app serving B2B logistics. No centralized logging, no metrics, no alerting. Incidents discovered via customer complaints. On-call burning out the team.',
     problem: [
-      'No centralized logging. Engineers SSH\'d into production to tail logs',
+      "No centralized logging. Engineers SSH'd into production to tail logs",
       'No performance metrics. Slow endpoints discovered through customer complaints',
       'Alert fatigue from noisy, threshold-based alerts that cried wolf',
       'No runbooks. Incident response was tribal knowledge',
@@ -187,13 +173,5 @@ export const caseStudies: CaseStudy[] = [
     ],
     nextSteps:
       'Next: distributed tracing across services, synthetic monitoring for critical journeys, automated remediation for common failures.',
-    media: [
-      {
-        type: 'image',
-        src: '/images/case-studies/observability-from-zero.png',
-        alt: 'Grafana dashboard showing system metrics',
-        caption: 'The main observability dashboard used by the engineering team.',
-      },
-    ],
   },
 ]

@@ -1,20 +1,60 @@
-import { Github, Linkedin, Mail, Twitter } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { GithubIcon, LinkedinIcon, XIcon } from '@/components/ui/brand-icons'
 import type { NavItem, SocialLink } from '@/types/content'
+import { caseStudies } from '@/data/case-studies'
+import { projects } from '@/data/projects'
+import { slugify } from '@/lib/utils'
+
+const HOME_SECTIONS = [
+  { id: 'focus', label: 'What I do' },
+  { id: 'selected-work', label: 'Selected work' },
+  { id: 'open-source', label: 'Open source' },
+  { id: 'writing', label: 'Writing' },
+]
+
+const ABOUT_SECTIONS = [
+  { id: 'story', label: 'Story' },
+  { id: 'principles', label: 'Principles' },
+  { id: 'expertise', label: 'Expertise' },
+  { id: 'community', label: 'Community' },
+  { id: 'certifications', label: 'Certifications' },
+]
+
+const RESUME_SECTIONS = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'competencies', label: 'Competencies' },
+  { id: 'resume-experience', label: 'Experience' },
+  { id: 'resume-open-source', label: 'Open source' },
+  { id: 'credentials', label: 'Credentials' },
+]
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/', description: 'Overview and current focus' },
-  { label: 'About', href: '/about', description: 'Story, principles, strengths' },
-  { label: 'Projects', href: '/projects', description: 'Open source and platform tooling' },
+  { label: 'Home', href: '/', description: 'Overview and current focus', sections: HOME_SECTIONS },
+  { label: 'About', href: '/about', description: 'Story, principles, strengths', sections: ABOUT_SECTIONS },
+  {
+    label: 'Projects',
+    href: '/projects',
+    description: 'Open source and platform tooling',
+    sections: [
+      ...projects.map((project) => ({ id: slugify(project.name), label: project.name })),
+      { id: 'upstream', label: 'Upstream' },
+    ],
+  },
   { label: 'Experience', href: '/experience', description: 'Career journey and wins' },
-  { label: 'Case Studies', href: '/case-studies', description: 'Problems solved in depth' },
-  { label: 'Resume', href: '/resume', description: 'Credentials and history' },
+  {
+    label: 'Case Studies',
+    href: '/case-studies',
+    description: 'Problems solved in depth',
+    sections: caseStudies.map((study) => ({ id: study.id, label: study.navLabel })),
+  },
+  { label: 'Resume', href: '/resume', description: 'Credentials and history', sections: RESUME_SECTIONS },
   { label: 'Contact', href: '/contact', description: 'Start the conversation' },
 ]
 
 export const socialLinks: SocialLink[] = [
-  { icon: Github, href: 'https://github.com/attaradev', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/in/attaradev', label: 'LinkedIn' },
-  { icon: Twitter, href: 'https://twitter.com/attaradev', label: 'Twitter' },
+  { icon: GithubIcon, href: 'https://github.com/attaradev', label: 'GitHub' },
+  { icon: LinkedinIcon, href: 'https://linkedin.com/in/attaradev', label: 'LinkedIn' },
+  { icon: XIcon, href: 'https://twitter.com/attaradev', label: 'X (Twitter)' },
   { icon: Mail, href: 'mailto:hello@attara.dev', label: 'Email' },
 ]
 

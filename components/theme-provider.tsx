@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   createContext,
@@ -7,11 +7,12 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
-} from "react"
+} from 'react'
 
-type Theme = "light" | "dark"
-type ThemePreference = Theme | "system"
+type Theme = 'light' | 'dark'
+type ThemePreference = Theme | 'system'
 
 interface ThemeContextValue {
   theme: ThemePreference
@@ -22,87 +23,49 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
-const STORAGE_KEY = "theme-preference"
-const isBrowser = typeof window !== "undefined"
+// Keep in sync with the pre-paint script in app/layout.tsx.
+const STORAGE_KEY = 'theme-preference'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 function getStoredPreference(): ThemePreference {
-  if (!isBrowser) return "system"
+  if (typeof window === 'undefined') return 'system'
   const stored = window.localStorage.getItem(STORAGE_KEY)
-  return stored === "light" || stored === "dark" ? stored : "system"
+  return stored === 'light' || stored === 'dark' ? stored : 'system'
+}
+
+function subscribeToSystemTheme(onChange: () => void) {
+  const media = window.matchMedia(DARK_QUERY)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+const systemPrefersDark = () => window.matchMedia(DARK_QUERY).matches
+const serverPrefersDark = () => false
+
+/** Reflect the theme on <html> (class + data attribute) and persist explicit choices. */
+function applyTheme(preference: ThemePreference, resolved: Theme) {
+  const root = document.documentElement
+  root.classList.toggle('dark', resolved === 'dark')
+  if (preference === 'system') {
+    if (resolved === 'dark') root.dataset.theme = 'dark'
+    else delete root.dataset.theme
+    window.localStorage.removeItem(STORAGE_KEY)
+    return
+  }
+  root.dataset.theme = resolved
+  window.localStorage.setItem(STORAGE_KEY, preference)
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<ThemePreference>(() => getStoredPreference())
-  const [systemPrefersDark, setSystemPrefersDark] = useState(false)
+  const [theme, setTheme] = useState<ThemePreference>(getStoredPreference)
+  const prefersDark = useSyncExternalStore(subscribeToSystemTheme, systemPrefersDark, serverPrefersDark)
+  const resolvedTheme: Theme = theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme
 
-  useEffect(() => {
-    if (!isBrowser) return
+  useEffect(() => applyTheme(theme, resolvedTheme), [theme, resolvedTheme])
 
-    const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const updateSystemPreference = (event: MediaQueryListEvent | MediaQueryList) => {
-      setSystemPrefersDark(event.matches)
-    }
+  const toggleTheme = useCallback(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'), [resolvedTheme])
 
-    updateSystemPreference(media)
-    media.addEventListener("change", updateSystemPreference)
-
-    return () => {
-      media.removeEventListener("change", updateSystemPreference)
-    }
-  }, [])
-
-  const resolvedTheme: Theme = theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme
-
-  useEffect(() => {
-    if (!isBrowser) return
-
-    const root = window.document.documentElement
-
-    if (theme === "system") {
-      root.classList.remove("dark")
-      delete root.dataset.theme
-      window.localStorage.removeItem(STORAGE_KEY)
-      return
-    }
-
-    if (theme === "dark") {
-      root.classList.add("dark")
-      root.dataset.theme = "dark"
-    } else {
-      root.classList.remove("dark")
-      root.dataset.theme = "light"
-    }
-
-    window.localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
-
-  useEffect(() => {
-    if (!isBrowser || theme !== "system") return
-
-    const root = window.document.documentElement
-    if (systemPrefersDark) {
-      root.classList.add("dark")
-      root.dataset.theme = "dark"
-    } else {
-      root.classList.remove("dark")
-      delete root.dataset.theme
-    }
-  }, [systemPrefersDark, theme])
-
-  const toggleTheme = useCallback(() => {
-    const next = resolvedTheme === "dark" ? "light" : "dark"
-    setTheme(next)
-  }, [resolvedTheme])
-
-  const value = useMemo(
-    () => ({
-      theme,
-      resolvedTheme,
-      setTheme,
-      toggleTheme,
-    }),
-    [theme, resolvedTheme, toggleTheme],
-  )
+  const value = useMemo(() => ({ theme, resolvedTheme, setTheme, toggleTheme }), [theme, resolvedTheme, toggleTheme])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
@@ -110,7 +73,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function useTheme() {
   const context = useContext(ThemeContext)
   if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider")
+    throw new Error('useTheme must be used within a ThemeProvider')
   }
   return context
 }

@@ -3,6 +3,8 @@
 import { useState, useCallback } from 'react'
 import { Download, Loader2 } from 'lucide-react'
 
+import { buttonClasses } from '@/components/ui/primitives'
+
 interface ResumeDownloadButtonProps {
   label: string
 }
@@ -37,10 +39,16 @@ export default function ResumeDownloadButton({ label }: ResumeDownloadButtonProp
     <button
       onClick={handleDownload}
       disabled={isGenerating}
-      className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-accent text-accent-foreground rounded-full hover:shadow-lg hover:shadow-accent/40 transition-all disabled:opacity-70 disabled:cursor-wait"
+      type="button"
+      aria-busy={isGenerating}
+      className={buttonClasses('primary', 'disabled:cursor-wait')}
     >
-      {isGenerating ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
-      {isGenerating ? 'Generating...' : label}
+      {isGenerating ? (
+        <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+      ) : (
+        <Download size={16} aria-hidden="true" />
+      )}
+      {isGenerating ? 'Generating…' : label}
     </button>
   )
 }

@@ -1,150 +1,104 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail } from 'lucide-react'
+
 import ContactForm from '@/components/contact-form'
-import Breadcrumbs from '@/components/breadcrumbs'
-import {
-  contactIntro,
-  contactIntents,
-  contactExpectations,
-  socialLinks,
-  type ContactIntent,
-} from '@/data/contact'
-import ScrollReveal from '@/components/ui/scroll-reveal'
+import { contactIntro, contactIntents, contactExpectations, socialLinks, type ContactIntent } from '@/data/contact'
+import { ArrowNudge, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
 
 export default function Contact() {
   const [selectedIntent, setSelectedIntent] = useState<ContactIntent | null>(null)
 
   return (
-    <section id="contact" className="py-6 sm:py-8 lg:py-10 fade-in">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-10">
-        <Breadcrumbs />
-        {/* Header */}
-        <div className="mb-8 sm:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-balance">
-            {contactIntro.headline}
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            {contactIntro.description}
-          </p>
-        </div>
+    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
+      <PageHeader index="07" label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
+        <a href="mailto:hello@attara.dev" className="link font-mono text-[0.9375rem]">
+          hello@attara.dev
+        </a>
+      </PageHeader>
 
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] items-start">
-          {/* Main Content */}
-          <div>
-            {!selectedIntent ? (
-              /* Intent Selection */
-              <div>
-                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-4">
-                  What brings you here?
-                </h2>
-                <div className="space-y-3">
-                  {contactIntents.map((intent, index) => {
-                    const Icon = intent.icon
-                    return (
-                      <ScrollReveal key={intent.id} delay={index * 0.1}>
-                        <button
-                          onClick={() => setSelectedIntent(intent.id)}
-                          className="w-full text-left p-5 rounded-xl border border-border/50 bg-card/40 hover:border-accent/50 hover:bg-card/70 transition-all duration-200 group"
-                        >
-                          <div className="flex items-start gap-4">
-                            <div className="w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors">
-                              <Icon size={20} />
-                            </div>
-                            <div>
-                              <h3 className="font-semibold text-foreground group-hover:text-accent transition-colors">
-                                {intent.label}
-                              </h3>
-                              <p className="text-sm text-muted-foreground mt-1">{intent.description}</p>
-                            </div>
-                          </div>
-                        </button>
-                      </ScrollReveal>
-                    )
-                  })}
-                </div>
-              </div>
-            ) : (
-              /* Contact Form */
-              <div className="border border-border/50 rounded-xl p-6 bg-card/40">
-                <ContactForm selectedIntent={selectedIntent} onBack={() => setSelectedIntent(null)} />
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <aside className="space-y-6">
-            {/* What to Expect */}
-            <div className="border border-border/50 rounded-xl p-5 sm:p-6 bg-card/40 backdrop-blur-sm">
-              <h3 className="text-sm font-semibold text-muted-foreground tracking-widest uppercase mb-4">
-                What to Expect
-              </h3>
-              <ul className="space-y-4">
-                {contactExpectations.map((item, index) => {
-                  const Icon = item.icon
+      <div className="grid items-start gap-14 pb-20 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          {!selectedIntent ? (
+            <div role="group" aria-labelledby="intent-heading">
+              <h2 id="intent-heading" className="eyebrow mb-4">
+                What brings you here?
+              </h2>
+              <ul className="border-t border-border">
+                {contactIntents.map((intent, i) => {
+                  const Icon = intent.icon
                   return (
-                    <ScrollReveal key={item.title} delay={index * 0.1}>
-                      <li className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-full bg-accent/10 text-accent flex items-center justify-center mt-0.5 flex-shrink-0">
-                          <Icon size={18} />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                        </div>
-                      </li>
-                    </ScrollReveal>
+                    <li key={intent.id} className="border-b border-border">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIntent(intent.id)}
+                        className="group grid w-full grid-cols-[1.75rem_1fr_auto] items-start gap-x-4 py-5 text-left"
+                      >
+                        <span className="font-mono text-[0.6875rem] text-faint tabular pt-1">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span>
+                          <span className="flex items-center gap-2.5 font-medium text-foreground transition-colors group-hover:text-accent-text">
+                            <Icon size={16} strokeWidth={1.75} aria-hidden="true" className="text-muted-foreground" />
+                            {intent.label}
+                          </span>
+                          <span className="mt-1 block text-[0.9375rem] leading-relaxed text-muted-foreground">
+                            {intent.description}
+                          </span>
+                        </span>
+                        <ArrowNudge className="mt-1 text-faint group-hover:text-foreground" />
+                      </button>
+                    </li>
                   )
                 })}
               </ul>
             </div>
-
-            {/* Alternative Contact */}
-            <div className="border border-border/50 rounded-xl p-5 sm:p-6 bg-card/40">
-              <h3 className="text-sm font-semibold text-muted-foreground tracking-widest uppercase mb-3">
-                Alternative Contact
-              </h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Prefer email? Reach me directly at
-              </p>
-              <a
-                href="mailto:hello@attara.dev"
-                className="inline-flex items-center gap-2 text-accent hover:underline font-medium"
-              >
-                <Mail size={16} />
-                hello@attara.dev
-              </a>
+          ) : (
+            <div className="page-enter">
+              <ContactForm selectedIntent={selectedIntent} onBack={() => setSelectedIntent(null)} />
             </div>
-
-            {/* Quick Links */}
-            <div className="border border-border/50 rounded-xl p-5 sm:p-6 bg-card/40">
-              <h3 className="text-sm font-semibold text-muted-foreground tracking-widest uppercase mb-3">
-                Find Me Online
-              </h3>
-              <div className="space-y-3">
-                {socialLinks.map((link, index) => {
-                  const Icon = link.icon
-                  return (
-                    <ScrollReveal key={link.label} delay={index * 0.1}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-3 text-sm text-muted-foreground hover:text-accent transition-colors"
-                      >
-                        <Icon size={18} />
-                        <span>{link.label}</span>
-                        <span className="text-xs text-muted-foreground/60">— {link.helper}</span>
-                      </a>
-                    </ScrollReveal>
-                  )
-                })}
-              </div>
-            </div>
-          </aside>
+          )}
         </div>
+
+        <aside className="space-y-10 lg:border-l lg:border-border lg:pl-10">
+          <div>
+            <Eyebrow className="mb-4">What to expect</Eyebrow>
+            <dl className="space-y-5">
+              {contactExpectations.map((item) => (
+                <div key={item.title}>
+                  <dt className="text-sm font-medium text-foreground">{item.title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div>
+            <Eyebrow className="mb-3">Find me online</Eyebrow>
+            <ul className="border-t border-border">
+              {socialLinks.map((link) => {
+                const Icon = link.icon
+                return (
+                  <li key={link.label} className="border-b border-border">
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-3 py-3 text-sm"
+                    >
+                      <Icon size={16} strokeWidth={1.75} aria-hidden="true" className="text-muted-foreground" />
+                      <span className="font-medium text-foreground group-hover:text-accent-text">{link.label}</span>
+                      <span className="truncate text-muted-foreground">{link.helper}</span>
+                      <ArrowNudge className="ml-auto text-faint group-hover:text-foreground" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </aside>
       </div>
-    </section>
+    </div>
   )
 }

@@ -1,225 +1,204 @@
-'use client'
-
-import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import ScrollReveal from '@/components/ui/scroll-reveal'
-import {
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Target,
-  AlertTriangle,
-  Lock,
-  User,
-  Wrench,
-  TrendingUp,
-  Lightbulb,
-} from 'lucide-react'
+import type { ReactNode } from 'react'
+
 import { caseStudiesIntro, caseStudies } from '@/data/case-studies'
 import type { CaseStudy } from '@/types/content'
-import Breadcrumbs from '@/components/breadcrumbs'
+import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
 
-function CaseStudyCard({ study, defaultExpanded = false }: { study: CaseStudy; defaultExpanded?: boolean }) {
-  const [expanded, setExpanded] = useState(defaultExpanded)
+interface Metric {
+  label: string
+  before: string
+  after: string
+}
+
+/** Results written as "Label: before → after" become rows in a before/after table. */
+function splitResults(results: string[]) {
+  const metrics: Metric[] = []
+  const notes: string[] = []
+  for (const result of results) {
+    const match = result.match(/^(.+?):\s*(.+?)\s*→\s*(.+)$/)
+    if (match) metrics.push({ label: match[1], before: match[2], after: match[3] })
+    else notes.push(result)
+  }
+  return { metrics, notes }
+}
+
+/** One labelled row of the spec sheet: label in the margin, content beside it. */
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-x-10 gap-y-3 border-t border-border py-8 lg:grid-cols-[10rem_1fr]">
+      <h3 className="eyebrow pt-0.5">{label}</h3>
+      <div>{children}</div>
+    </div>
+  )
+}
+
+function MetricsTable({ metrics, caption }: { metrics: Metric[]; caption: string }) {
+  return (
+    <div className="overflow-x-auto rounded-md border border-border">
+      <table className="w-full min-w-[28rem] border-collapse text-left text-[0.9375rem]">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b border-border bg-card">
+            <th scope="col" className="eyebrow px-4 py-2.5 font-normal">
+              Metric
+            </th>
+            <th scope="col" className="eyebrow px-4 py-2.5 text-right font-normal">
+              Before
+            </th>
+            <th scope="col" className="eyebrow px-4 py-2.5 text-right font-normal">
+              After
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {metrics.map((metric) => (
+            <tr key={metric.label} className="border-b border-border last:border-b-0">
+              <th scope="row" className="px-4 py-3 font-normal text-foreground">
+                {metric.label}
+              </th>
+              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] whitespace-nowrap text-muted-foreground tabular">
+                {metric.before}
+              </td>
+              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] font-medium whitespace-nowrap text-accent-text tabular">
+                {metric.after}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number }) {
+  const { metrics, notes } = splitResults(study.results)
+  const number = String(index + 1).padStart(2, '0')
 
   return (
-    <article className="border border-border/40 rounded-xl bg-card/60 backdrop-blur-sm overflow-hidden">
-      {/* Header - Always visible */}
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="w-full text-left p-6 sm:p-8 hover:bg-card/80 transition-colors"
-        aria-expanded={expanded}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-3">{study.title}</h2>
-            <p className="text-sm sm:text-base text-accent font-medium">{study.outcome}</p>
-          </div>
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-accent/10 text-accent flex items-center justify-center">
-            {expanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-          </div>
-        </div>
-      </button>
+    <article
+      id={study.id}
+      aria-labelledby={`${study.id}-title`}
+      className="border-t-2 border-foreground pt-8 pb-16 sm:pb-24"
+    >
+      <header className="pb-10">
+        <Eyebrow className="mb-5 flex items-center gap-3">
+          <span className="text-accent-text">Case {number}</span>
+          <span aria-hidden="true" className="h-px w-6 bg-border-strong" />
+          <span>{study.navLabel}</span>
+        </Eyebrow>
+        <h2
+          id={`${study.id}-title`}
+          className="max-w-[24ch] text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] text-balance text-foreground sm:text-4xl"
+        >
+          {study.title}
+        </h2>
+        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-foreground/80 text-pretty">{study.outcome}</p>
+      </header>
 
-      {/* Expanded Content */}
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 sm:px-8 pb-6 sm:pb-8 space-y-8 border-t border-border/40">
-              {/* Media Gallery */}
-              {study.media && study.media.length > 0 && (
-                <div className="pt-8">
-                  <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border/40 bg-muted/20">
-                    <Image
-                      src={study.media[0].src}
-                      alt={study.media[0].alt}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  {study.media[0].caption && (
-                    <p className="mt-2 text-xs text-center text-muted-foreground italic">
-                      {study.media[0].caption}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {/* Context */}
-              <section className={!study.media ? "pt-6" : ""}>
-                <div className="flex items-center gap-2 mb-3">
-                  <Target size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Context</h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{study.context}</p>
-              </section>
-
-              {/* Problem */}
-              <section>
-                <div className="flex items-center gap-2 mb-3">
-                  <AlertTriangle size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Problem</h3>
-                </div>
-                <ul className="space-y-2">
-                  {study.problem.map((item, index) => (
-                    <li key={index} className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <span className="text-accent mt-0.5">-</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {/* Constraints */}
-              <section>
-                <div className="flex items-center gap-2 mb-3">
-                  <Lock size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Constraints</h3>
-                </div>
-                <ul className="space-y-2">
-                  {study.constraints.map((item, index) => (
-                    <li key={index} className="flex items-start gap-3 text-sm text-muted-foreground">
-                      <span className="text-accent mt-0.5">-</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {/* Role */}
-              <section>
-                <div className="flex items-center gap-2 mb-3">
-                  <User size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Role & Ownership</h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{study.role}</p>
-              </section>
-
-              {/* Technical Approach */}
-              <section>
-                <div className="flex items-center gap-2 mb-4">
-                  <Wrench size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Technical Approach</h3>
-                </div>
-                <div className="space-y-4">
-                  {study.approach.map((phase, index) => (
-                    <div
-                      key={index}
-                      className="border-l-2 border-accent/30 pl-4 hover:border-accent transition-colors"
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-semibold text-accent uppercase tracking-wide">{phase.phase}</span>
-                        <span className="text-sm font-semibold text-foreground">{phase.title}</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{phase.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* Results */}
-              <section>
-                <div className="flex items-center gap-2 mb-3">
-                  <TrendingUp size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Results</h3>
-                </div>
-                <ul className="space-y-2">
-                  {study.results.map((item, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 text-sm text-foreground font-medium"
-                    >
-                      <span className="text-accent mt-0.5">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {/* What I'd Do Next */}
-              <section className="bg-accent/5 rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <Lightbulb size={16} className="text-accent" />
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">What I&apos;d Do Next</h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{study.nextSteps}</p>
-              </section>
+      {study.media?.map((item) =>
+        item.type === 'image' ? (
+          <figure key={item.src} className="mb-10">
+            <div className="relative aspect-video overflow-hidden rounded-md border border-border bg-muted">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(min-width: 1024px) 48rem, 100vw"
+                className="object-cover"
+              />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {item.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{item.caption}</figcaption>}
+          </figure>
+        ) : null
+      )}
+
+      <Row label="Context">
+        <p className="prose-body">{study.context}</p>
+      </Row>
+
+      <Row label="Problem">
+        <DashList items={study.problem} className="max-w-[68ch]" />
+      </Row>
+
+      <Row label="Constraints">
+        <DashList items={study.constraints} className="max-w-[68ch]" />
+      </Row>
+
+      <Row label="Role">
+        <p className="prose-body">{study.role}</p>
+      </Row>
+
+      <Row label="Approach">
+        <ol className="relative space-y-8 before:absolute before:top-2 before:bottom-2 before:left-[0.6875rem] before:w-px before:bg-border">
+          {study.approach.map((phase, i) => (
+            <li key={phase.title} className="relative grid grid-cols-[1.5rem_1fr] gap-x-4">
+              <span
+                aria-hidden="true"
+                className="relative z-10 mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-border-strong bg-background font-mono text-[0.625rem] text-foreground tabular"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <p className="eyebrow mb-1">{phase.phase}</p>
+                <h4 className="font-semibold text-foreground">{phase.title}</h4>
+                <p className="prose-body mt-2 text-[0.9375rem]">{phase.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Row>
+
+      <Row label="Results">
+        <div className="space-y-6">
+          {metrics.length > 0 && <MetricsTable metrics={metrics} caption={`Measured results: ${study.title}`} />}
+          {notes.length > 0 && <DashList items={notes} className="max-w-[68ch] [&_li]:text-foreground" />}
+        </div>
+      </Row>
+
+      <Row label="What I'd do next">
+        <p className="prose-body">{study.nextSteps}</p>
+      </Row>
     </article>
   )
 }
 
 export default function CaseStudies() {
   return (
-    <div className="py-6 sm:py-8 lg:py-10 fade-in">
-      <div className="max-w-4xl w-full mx-auto px-6 sm:px-8 lg:px-10">
-        <Breadcrumbs />
-        {/* Hero */}
-        <section className="mb-8 sm:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">{caseStudiesIntro.headline}</h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            {caseStudiesIntro.description}
-          </p>
-        </section>
+    <div className={`${frame} page-enter pt-16 sm:pt-24`}>
+      <PageHeader index="05" label="Case studies" title="Problems solved in depth." lead={caseStudiesIntro.description}>
+        <nav aria-label="Case studies on this page" className="w-full">
+          <ol className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3">
+            {caseStudies.map((study, i) => (
+              <li key={study.id} className="bg-background">
+                <a href={`#${study.id}`} className="group block h-full p-4 transition-colors hover:bg-card">
+                  <span className="font-mono text-[0.6875rem] text-accent-text">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mt-1.5 block text-sm font-medium text-foreground">{study.navLabel}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </PageHeader>
 
-        {/* Case Studies */}
-        <section className="space-y-6 mb-10 sm:mb-12">
-          {caseStudies.map((study, index) => (
-            <ScrollReveal key={study.id} delay={index * 0.1}>
-              <CaseStudyCard study={study} defaultExpanded={index === 0} />
-            </ScrollReveal>
-          ))}
-        </section>
+      {caseStudies.map((study, index) => (
+        <CaseStudyArticle key={study.id} study={study} index={index} />
+      ))}
 
-        {/* CTA */}
-        <section className="border-t border-border/40 pt-12 sm:pt-16">
-          <div className="text-center max-w-xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">Have a similar challenge?</h2>
-            <p className="text-base text-muted-foreground mb-8">
-              Architecture consulting, technical advisory, hands-on implementation. Let's talk.
-            </p>
-            <Link
-              href="/contact"
-              prefetch
-              className="inline-flex px-8 py-4 bg-accent text-accent-foreground rounded-full hover:shadow-lg hover:shadow-accent/40 transition-all duration-300 font-semibold items-center justify-center gap-2 group glow-accent hover:scale-105"
-            >
-              Let's Talk
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </section>
-      </div>
+      <section aria-labelledby="case-cta" className="border-t border-border py-16 sm:py-20">
+        <h2 id="case-cta" className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
+          Have a similar challenge?
+        </h2>
+        <p className="mt-3 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
+          Architecture consulting, technical advisory, hands-on implementation. Let&apos;s talk.
+        </p>
+        <div className="mt-8">
+          <ButtonLink href="/contact">
+            Let&apos;s Talk
+            <ArrowNudge />
+          </ButtonLink>
+        </div>
+      </section>
     </div>
   )
 }

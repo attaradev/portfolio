@@ -20,15 +20,15 @@ export const resumeHeader = {
 }
 
 export const professionalSummary =
-  'Platform engineer with seven years in software, most of it backend and payments. I build shared auth, GitOps delivery and signed releases on AWS and Kubernetes at Purple Wave Auction. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security).'
+  'Platform engineer with seven years in software, most of it backend and payments. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security).'
 
 // Ordered by the roles this CV targets: platform and cloud first, backend last.
 export const coreCompetencies = {
-  Platform: 'Kubernetes, Argo CD, Kargo, GitHub Actions, Docker, Terraform',
-  AWS: 'IAM/IRSA, EKS, ECS, Lambda, RDS, S3, SQS',
-  Security: 'OAuth2/OIDC, least privilege, key rotation, supply-chain security',
-  'Distributed Systems': 'NATS JetStream, transactional outbox, PostgreSQL, Redis',
-  Languages: 'Go, TypeScript, Ruby, Python',
+  'Platform & CI/CD': 'Kubernetes, GitOps (Argo CD, Kargo), GitHub Actions, Docker, Terraform, Cosign',
+  'Cloud (AWS)': 'IAM, IRSA, EKS, ECS, EC2, Lambda, RDS, S3, SQS, ALB',
+  Security: 'OAuth2, OpenID Connect, API gateway auth, least-privilege IAM, key rotation, supply-chain security',
+  'Distributed Systems': 'NATS JetStream, event-driven architecture, transactional outbox, PostgreSQL, Redis',
+  Languages: 'Go, TypeScript, Ruby, Python · Node.js, NestJS, Ruby on Rails',
 }
 
 export const resumeExperiences = [
@@ -38,10 +38,11 @@ export const resumeExperiences = [
     location: 'Remote',
     period: 'Nov 2025 – Present',
     bullets: [
-      'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, route by route with no cutover',
-      'Built signing-key rotation that runs in every environment without restarts',
-      'Replaced network calls inside database transactions with a transactional outbox and retried relays',
-      'Built shared CI with keyless image signing, and GitOps promotion from QA to production',
+      'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, giving one place to check issuer and audience; rolled out route by route with no cutover',
+      'Built signing-key rotation that runs on a schedule in every environment without restarts, with alerting if it fails',
+      'Replaced network calls inside database transactions with a transactional outbox and retried relays, so a crash after commit no longer loses events',
+      'Built shared CI/CD with keyless image signing (Cosign) and GitOps promotion from QA through staging to production',
+      'Wrote the decision records and onboarding guides product teams use to adopt the platform',
     ],
     technologies: 'Go, Kubernetes, AWS, Argo CD, Kargo, GitHub Actions',
   },
@@ -53,6 +54,7 @@ export const resumeExperiences = [
     bullets: [
       'Built NATS JetStream sync between two Rails apps, now running on my open-source gem jetstream_bridge',
       'Designed an event-driven media ingestion pipeline and the sync layer for offline mobile apps',
+      'Added service health monitoring with custom probes and alerting',
     ],
     technologies: 'Ruby on Rails, NestJS, PostgreSQL, AWS, NATS',
   },
@@ -69,6 +71,14 @@ export const resumeExperiences = [
     technologies: 'NestJS, TypeScript, PostgreSQL, AWS',
   },
   {
+    title: 'Software Engineer',
+    company: 'turntabl',
+    location: 'Accra, Ghana',
+    period: 'Sep 2022 – May 2023 · Contract',
+    bullets: ['Built an OpenAI-powered content service for a financial-services client programme'],
+    technologies: 'Java, Spring Boot, Python',
+  },
+  {
     // TODO(mike): confirm how this contract ran alongside Wewire from Dec 2022
     title: 'Software Engineer',
     company: 'Vodafone',
@@ -76,14 +86,6 @@ export const resumeExperiences = [
     period: 'Aug 2021 – Feb 2023 · Contract',
     bullets: ['Maintained the microservices behind the TOBi assistant and set up SLO-based alerting'],
     technologies: 'Node.js, TypeScript, AWS',
-  },
-  {
-    title: 'Software Engineer',
-    company: 'turntabl',
-    location: 'Accra, Ghana',
-    period: 'Sep 2022 – May 2023 · Contract',
-    bullets: ['Built an OpenAI-powered content service for a financial-services client programme'],
-    technologies: 'Java, Spring Boot, Python',
   },
   {
     title: 'Software Developer',
@@ -112,7 +114,10 @@ export const technicalWriting = {
   topics: ['Cloud security on AWS', 'Event-driven architecture and ADRs', 'Testing and data strategy'],
 }
 
-export const certifications = earnedCertifications.map((cert) => ({ name: cert.title }))
+export const certifications = earnedCertifications.map((cert) => ({
+  name: cert.title,
+  detail: [cert.issuer, cert.year].filter(Boolean).join(', '),
+}))
 
 export const education = {
   degree: 'Bachelor of Education in Information Technology',

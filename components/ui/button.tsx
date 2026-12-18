@@ -79,15 +79,15 @@ export function ArrowNudge({ className, ...props }: ComponentProps<typeof ArrowU
 
 /**
  * A row of buttons: primary first, then secondary. On phones (360px and up) it is two equal columns,
- * so a pair sits side by side and a lone button matches one of a pair; narrower screens stack them
- * full width; from sm up, buttons sit in a row.
+ * so a pair sits side by side; a lone button spans the full width; narrower screens stack them.
+ * From sm up, buttons sit in a row at the shared minimum width.
  */
 export function ButtonGroup({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="button-group"
       className={cn(
-        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3',
+        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 *:only:col-span-full sm:flex sm:flex-wrap sm:items-center sm:gap-3',
         className
       )}
       {...props}

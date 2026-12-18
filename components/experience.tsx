@@ -251,7 +251,7 @@ export default function Experience() {
         label="Experience"
         title="A career in systems that have to work."
         lead={experienceIntro}
-        actions={<ResumeDownloadButton>PDF resume</ResumeDownloadButton>}
+        actions={<ResumeDownloadButton />}
       />
       <CareerHighlights />
       <FilterBar

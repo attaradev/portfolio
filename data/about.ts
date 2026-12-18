@@ -12,8 +12,7 @@ export const highlightStats: HighlightStat[] = [
     icon: Globe2,
     label: 'Community',
     value: 'AWS CB',
-    description:
-      'AWS Community Builder (Security). Facilitator with GDG Accra, DjangoGirls, and RailsGirls.',
+    description: 'AWS Community Builder (Security). Facilitator with GDG Accra, DjangoGirls, and RailsGirls.',
   },
 ]
 
@@ -50,20 +49,17 @@ export const workingPrinciples: WorkingPrinciple[] = [
   {
     icon: Target,
     title: 'Business first',
-    description:
-      'Engineering serves outcomes. I start with the constraint, not the technology.',
+    description: 'Engineering serves outcomes. I start with the constraint, not the technology.',
   },
   {
     icon: Sparkles,
     title: 'Built for 3 AM',
-    description:
-      'Every system I ship, I ask: "What happens when this breaks at 3 AM?" Then I build accordingly.',
+    description: 'Every system I ship, I ask: "What happens when this breaks at 3 AM?" Then I build accordingly.',
   },
   {
     icon: Users,
     title: 'Leave it better',
-    description:
-      "Code, docs, people. The goal is a team that's stronger after I leave than when I arrived.",
+    description: "Code, docs, people. The goal is a team that's stronger after I leave than when I arrived.",
   },
 ]
 
@@ -76,18 +72,15 @@ export const communityHighlights: CommunityHighlight[] = [
   },
   {
     title: 'Workshop facilitator',
-    description:
-      'DjangoGirls, RailsGirls, university programs. Hands-on teaching for engineers breaking in.',
+    description: 'DjangoGirls, RailsGirls, university programs. Hands-on teaching for engineers breaking in.',
   },
   {
     title: 'Speaker',
-    description:
-      'GDG Accra, FOSUniverse. Talks on architecture, operations, and building engineering culture.',
+    description: 'GDG Accra, FOSUniverse. Talks on architecture, operations, and building engineering culture.',
   },
   {
     title: 'Writer',
-    description:
-      "Field notes at blog.attara.dev. What I've learned building systems that matter.",
+    description: "Field notes at attara.medium.com. What I've learned building systems that matter.",
   },
 ]
 
@@ -135,13 +128,13 @@ export const aboutBio = {
   paragraph1:
     "I've spent years building backend systems where failure isn't abstract. Fintech transaction processing, AI assistants serving millions, KYC workflows where getting it wrong means compliance violations. The common thread: systems that need to work, stay up, and remain understandable as they scale.",
   paragraph2:
-    "My tools: AWS, Kubernetes, Terraform, and Go on the platform side; Ruby on Rails, NestJS, and PostgreSQL for services; NATS.io for event-driven architectures. Security threads through all of it — least-privilege access, PII-safe data handling, supply-chain hygiene. Tools change; what stays constant is caring about the humans who operate these systems and the users who depend on them.",
+    'My tools: AWS, Kubernetes, Terraform, and Go on the platform side; Ruby on Rails, NestJS, and PostgreSQL for services; NATS.io for event-driven architectures. Security threads through all of it — least-privilege access, PII-safe data handling, supply-chain hygiene. Tools change; what stays constant is caring about the humans who operate these systems and the users who depend on them.',
   paragraph3:
-    "Outside work, I teach. DjangoGirls, RailsGirls, GDG Accra, university workshops. The industry gave me a lot; I try to give some back.",
+    'Outside work, I teach. DjangoGirls, RailsGirls, GDG Accra, university workshops. The industry gave me a lot; I try to give some back.',
   blogLink: {
-    text: "blog.attara.dev",
-    url: "https://blog.attara.dev",
-    context: "I write about what I learn at",
-    continuation: ": architecture decisions, operational lessons, leadership notes.",
+    text: 'attara.medium.com',
+    url: 'https://attara.medium.com',
+    context: 'I write about what I learn at',
+    continuation: ': architecture decisions, operational lessons, leadership notes.',
   },
 }

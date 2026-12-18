@@ -24,14 +24,6 @@ const normalizedPath = (path: string) => {
 
 const resolveUrl = (path: string) => new URL(normalizedPath(path), siteUrl).toString()
 
-export const siteMetadata = {
-  title: defaultTitle,
-  description: defaultDescription,
-  url: siteUrl,
-  siteName,
-  ogImage: defaultImage,
-}
-
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {

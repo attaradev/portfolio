@@ -2,33 +2,38 @@
 
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
 import Navigation from '@/components/navigation'
+import SiteFooter from '@/components/site-footer'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+  const [lastPathname, setLastPathname] = useState(pathname)
 
-  // Close the mobile menu when navigating to a new route.
-  useEffect(() => {
+  // Close the mobile menu when the route changes (including back/forward navigation).
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
     setMobileMenuOpen(false)
-  }, [pathname])
+  }
 
-  // Handle escape key to close mobile menu and add focus trap
+  // Escape closes the menu (returning focus to the toggle); lock background scroll while open.
   useEffect(() => {
     if (!mobileMenuOpen) return
 
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false)
+        document.getElementById('mobile-menu-toggle')?.focus()
       }
     }
 
     document.addEventListener('keydown', handleEscape)
-    document.body.style.overflow = 'hidden' // Prevent background scroll
+    document.body.style.overflow = 'hidden'
 
     return () => {
       document.removeEventListener('keydown', handleEscape)
@@ -38,25 +43,34 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="fixed top-6 right-6 z-50 flex items-center gap-3 md:hidden">
-        <ThemeToggle size="sm" className="relative z-50" />
-        <button
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          className="p-2 rounded-full border border-border/60 bg-card/80 text-foreground hover:border-accent/50 hover:text-accent transition-colors"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          <span className="sr-only">{mobileMenuOpen ? 'Close navigation' : 'Open navigation'}</span>
-        </button>
-      </div>
+      {/* Mobile top bar */}
+      <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/90 px-6 backdrop-blur-md md:hidden">
+        <Link href="/" className="font-semibold tracking-[-0.015em] text-foreground">
+          Mike Attara
+        </Link>
+        <div className="flex items-center gap-1">
+          <ThemeToggle size="sm" />
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
 
-      <div className="flex">
-        <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
-        <main id="main-content" className="flex-1 md:ml-64" role="main">
+      <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+
+      <div className="flex min-h-screen flex-col md:ml-64 lg:ml-72">
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
+        <SiteFooter />
       </div>
     </div>
   )

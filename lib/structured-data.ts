@@ -1,8 +1,38 @@
-import { Person, WebSite, WithContext, ProfilePage } from 'schema-dts'
+import { Person, WebSite, WithContext } from 'schema-dts'
 
 const siteUrl = 'https://www.attara.dev'
 
-export function getPersonStructuredData(): WithContext<Person> {
+const KNOWS_ABOUT = [
+  'Platform Engineering',
+  'Cloud Security',
+  'DevSecOps',
+  'Infrastructure as Code',
+  'Terraform',
+  'AWS',
+  'Kubernetes',
+  'IAM',
+  'Supply Chain Security',
+  'Event-Driven Systems',
+  'Microservices',
+  'Go',
+  'Ruby on Rails',
+  'TypeScript',
+  'PostgreSQL',
+  'NATS JetStream',
+  'Observability',
+  'Site Reliability Engineering',
+  'Fintech',
+  'Technical Leadership',
+]
+
+const CREDENTIALS = [
+  'AWS Certified Solutions Architect – Associate',
+  'AWS Certified Developer – Associate',
+  'AWS Certified Cloud Practitioner',
+  'GitHub Copilot Certified',
+]
+
+function getPersonStructuredData(): WithContext<Person> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -12,11 +42,7 @@ export function getPersonStructuredData(): WithContext<Person> {
     familyName: 'Attara',
     url: siteUrl,
     image: `${siteUrl}/icon.png`,
-    sameAs: [
-      'https://github.com/attaradev',
-      'https://linkedin.com/in/attaradev',
-      'https://twitter.com/attaradev',
-    ],
+    sameAs: ['https://github.com/attaradev', 'https://linkedin.com/in/attaradev', 'https://twitter.com/attaradev'],
     jobTitle: 'Cloud & Platform Engineer',
     worksFor: {
       '@type': 'Organization',
@@ -25,59 +51,20 @@ export function getPersonStructuredData(): WithContext<Person> {
     description:
       'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security). Creator of Ditto, JetStream Bridge, and NatsPubsub.',
     email: 'hello@attara.dev',
-    knowsAbout: [
-      'Platform Engineering',
-      'Cloud Security',
-      'DevSecOps',
-      'Infrastructure as Code',
-      'Terraform',
-      'AWS',
-      'Kubernetes',
-      'IAM',
-      'Supply Chain Security',
-      'Event-Driven Systems',
-      'Microservices',
-      'Go',
-      'Ruby on Rails',
-      'TypeScript',
-      'PostgreSQL',
-      'NATS JetStream',
-      'Observability',
-      'Site Reliability Engineering',
-      'Fintech',
-      'Technical Leadership',
-    ],
-    // TODO(mike): data/resume.ts says University of Cape Coast — confirm which is correct and align both files
+    knowsAbout: KNOWS_ABOUT,
     alumniOf: {
       '@type': 'EducationalOrganization',
-      name: 'University of Education, Winneba',
+      name: 'University of Cape Coast',
     },
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'AWS Certified Solutions Architect – Associate',
-        credentialCategory: 'certification',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'AWS Certified Developer – Associate',
-        credentialCategory: 'certification',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'AWS Certified Cloud Practitioner',
-        credentialCategory: 'certification',
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'GitHub Copilot Certified',
-        credentialCategory: 'certification',
-      },
-    ],
+    hasCredential: CREDENTIALS.map((name) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name,
+      credentialCategory: 'certification',
+    })),
   }
 }
 
-export function getWebSiteStructuredData(): WithContext<WebSite> {
+function getWebSiteStructuredData(): WithContext<WebSite> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -96,22 +83,8 @@ export function getWebSiteStructuredData(): WithContext<WebSite> {
   }
 }
 
-export function getProfilePageStructuredData(pagePath: string): WithContext<ProfilePage> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    '@id': `${siteUrl}${pagePath}`,
-    url: `${siteUrl}${pagePath}`,
-    mainEntity: {
-      '@id': `${siteUrl}/#person`,
-    },
-    dateCreated: '2024-01-01',
-    dateModified: new Date().toISOString().split('T')[0],
-  }
-}
-
 export function generateStructuredDataScript(
-  data: WithContext<Person> | WithContext<WebSite> | WithContext<ProfilePage> | Array<WithContext<Person> | WithContext<WebSite> | WithContext<ProfilePage>>
+  data: WithContext<Person> | WithContext<WebSite> | Array<WithContext<Person> | WithContext<WebSite>>
 ): string {
   return JSON.stringify(data)
 }

@@ -1,17 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type BaseSyntheticEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Send, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-react'
-import {
-  contactIntents,
-  intentFields,
-  consultingOptions,
-  speakingFormats,
-  type ContactIntent,
-} from '@/data/contact'
+import { Send, CheckCircle, AlertCircle, ArrowLeft, Loader2 } from 'lucide-react'
+
+import { buttonClasses } from '@/components/ui/primitives'
+import { contactIntents, intentFields, consultingOptions, speakingFormats, type ContactIntent } from '@/data/contact'
 
 const baseSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
@@ -19,6 +15,12 @@ const baseSchema = z.object({
 })
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
+
+const fieldClass =
+  'block w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-[0.9375rem] text-foreground placeholder:text-faint transition-[border-color,box-shadow] duration-150 hover:border-border-strong focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 disabled:opacity-60'
+const labelClass = 'mb-1.5 block text-sm font-medium text-foreground'
+const optionClass = 'flex cursor-pointer items-center gap-3 text-[0.9375rem] text-muted-foreground'
+const legendClass = 'mb-2.5 text-sm font-medium text-foreground'
 
 interface ContactFormProps {
   selectedIntent: ContactIntent | null
@@ -41,12 +43,14 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
   const fields = selectedIntent ? intentFields[selectedIntent] : []
   const intentLabel = contactIntents.find((i) => i.id === selectedIntent)?.label || ''
 
-  const onSubmit = async (_: Record<string, string>) => {
+  const onSubmit = async (_: Record<string, string>, event?: BaseSyntheticEvent) => {
     setFormStatus('submitting')
     setErrorMessage('')
 
     // Collect all form data including dynamic fields
-    const formData = new FormData(document.querySelector('form') as HTMLFormElement)
+    const form = event?.target
+    if (!(form instanceof HTMLFormElement)) return
+    const formData = new FormData(form)
     const allData: Record<string, string> = {}
     formData.forEach((value, key) => {
       allData[key] = value.toString()
@@ -85,7 +89,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
           .map(([key, value]) => `${key}: ${value}`)
           .join('\n\n')
         const mailtoLink = `mailto:hello@attara.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-        window.location.href = mailtoLink
+        window.location.assign(mailtoLink)
 
         setTimeout(() => {
           setFormStatus('success')
@@ -103,25 +107,29 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
   return (
     <div>
       <button
+        type="button"
         onClick={onBack}
-        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors mb-6"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={16} />
+        <ArrowLeft size={16} aria-hidden="true" />
         Choose a different option
       </button>
 
       <div className="mb-6">
-        <h3 className="text-xl font-semibold text-foreground">{intentLabel}</h3>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{intentLabel}</h2>
+        <p className="mt-1 text-[0.9375rem] text-muted-foreground">
           {contactIntents.find((i) => i.id === selectedIntent)?.description}
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         {/* Name Field */}
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1.5">
-            Your Name <span className="text-accent">*</span>
+          <label htmlFor="name" className={labelClass}>
+            Your name{' '}
+            <span className="text-accent-text" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             {...register('name')}
@@ -129,16 +137,27 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
             id="name"
             name="name"
             placeholder="Jane Smith"
-            className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+            autoComplete="name"
+            required
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? 'name-error' : undefined}
+            className={fieldClass}
             disabled={formStatus === 'submitting'}
           />
-          {errors.name && <p className="mt-1.5 text-sm text-destructive">{errors.name.message as string}</p>}
+          {errors.name && (
+            <p id="name-error" className="mt-1.5 text-sm text-destructive">
+              {errors.name.message as string}
+            </p>
+          )}
         </div>
 
         {/* Email Field */}
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
-            Your Email <span className="text-accent">*</span>
+          <label htmlFor="email" className={labelClass}>
+            Your email{' '}
+            <span className="text-accent-text" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             {...register('email')}
@@ -146,16 +165,24 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
             id="email"
             name="email"
             placeholder="jane@company.com"
-            className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+            autoComplete="email"
+            required
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            className={fieldClass}
             disabled={formStatus === 'submitting'}
           />
-          {errors.email && <p className="mt-1.5 text-sm text-destructive">{errors.email.message as string}</p>}
+          {errors.email && (
+            <p id="email-error" className="mt-1.5 text-sm text-destructive">
+              {errors.email.message as string}
+            </p>
+          )}
         </div>
 
         {/* Dynamic Fields based on Intent */}
         {fields.map((field, index) => (
           <div key={index}>
-            <label htmlFor={`field-${index}`} className="block text-sm font-medium text-foreground mb-1.5">
+            <label htmlFor={`field-${index}`} className={labelClass}>
               {field.label}
             </label>
             {field.type === 'textarea' ? (
@@ -164,7 +191,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
                 name={field.label}
                 placeholder={field.placeholder}
                 rows={4}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all resize-none"
+                className={`${fieldClass} resize-y`}
                 disabled={formStatus === 'submitting'}
               />
             ) : (
@@ -173,7 +200,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
                 id={`field-${index}`}
                 name={field.label}
                 placeholder={field.placeholder}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+                className={fieldClass}
                 disabled={formStatus === 'submitting'}
               />
             )}
@@ -183,92 +210,87 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
         {/* Consulting-specific fields */}
         {selectedIntent === 'consulting' && (
           <>
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Timeline</label>
-              <div className="space-y-2">
+            <fieldset>
+              <legend className={legendClass}>Timeline</legend>
+              <div className="space-y-2.5">
                 {consultingOptions.timeline.map((option) => (
-                  <label key={option.value} className="flex items-center gap-3 cursor-pointer">
+                  <label key={option.value} className={optionClass}>
                     <input
                       type="radio"
                       name="timeline"
                       value={option.value}
-                      className="w-4 h-4 text-accent border-border focus:ring-accent"
+                      className="h-4 w-4 accent-[var(--accent)]"
                     />
-                    <span className="text-sm text-muted-foreground">{option.label}</span>
+                    {option.label}
                   </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Type of engagement</label>
-              <div className="space-y-2">
+            <fieldset>
+              <legend className={legendClass}>Type of engagement</legend>
+              <div className="space-y-2.5">
                 {consultingOptions.engagement.map((option) => (
-                  <label key={option.value} className="flex items-center gap-3 cursor-pointer">
+                  <label key={option.value} className={optionClass}>
                     <input
                       type="checkbox"
                       name="engagement"
                       value={option.value}
-                      className="w-4 h-4 text-accent border-border rounded focus:ring-accent"
+                      className="h-4 w-4 accent-[var(--accent)]"
                     />
-                    <span className="text-sm text-muted-foreground">{option.label}</span>
+                    {option.label}
                   </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
           </>
         )}
 
         {/* Speaking-specific fields */}
         {selectedIntent === 'speaking' && (
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Event Format</label>
+          <fieldset>
+            <legend className={legendClass}>Event Format</legend>
             <div className="grid grid-cols-2 gap-2">
               {speakingFormats.map((format) => (
-                <label key={format.value} className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="format"
-                    value={format.value}
-                    className="w-4 h-4 text-accent border-border focus:ring-accent"
-                  />
-                  <span className="text-sm text-muted-foreground">{format.label}</span>
+                <label key={format.value} className={optionClass}>
+                  <input type="radio" name="format" value={format.value} className="h-4 w-4 accent-[var(--accent)]" />
+                  {format.label}
                 </label>
               ))}
             </div>
-          </div>
+          </fieldset>
         )}
 
         {/* Submit Button */}
         <button
           type="submit"
           disabled={formStatus === 'submitting' || formStatus === 'success'}
-          className="w-full px-8 py-4 bg-accent text-accent-foreground rounded-full hover:shadow-lg hover:shadow-accent/40 transition-all duration-300 font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className={buttonClasses('primary', 'h-11 w-full sm:w-auto sm:px-6')}
         >
           {formStatus === 'submitting' ? (
             <>
-              <div className="w-5 h-5 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin" />
-              Sending...
+              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+              Sending…
             </>
           ) : formStatus === 'success' ? (
             <>
-              <CheckCircle size={20} />
-              Message Sent!
+              <CheckCircle size={16} aria-hidden="true" />
+              Message sent
             </>
           ) : (
             <>
-              <Send size={18} />
-              Submit
+              <Send size={16} aria-hidden="true" />
+              Send message
             </>
           )}
         </button>
 
         {/* Success Message */}
         {formStatus === 'success' && (
-          <div className="p-4 rounded-lg bg-accent/10 border border-accent/30 flex items-start gap-3">
-            <CheckCircle size={20} className="text-accent flex-shrink-0 mt-0.5" />
+          <div role="status" className="flex items-start gap-3 rounded-md border border-accent/40 bg-accent-subtle p-4">
+            <CheckCircle size={18} className="mt-0.5 shrink-0 text-accent-text" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-accent">Thank you for reaching out!</p>
+              <p className="text-sm font-medium text-foreground">Thank you for reaching out!</p>
               <p className="text-sm text-muted-foreground mt-1">
                 I&apos;ll review your message and respond within 48 hours.
               </p>
@@ -278,10 +300,13 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
 
         {/* Error Message */}
         {formStatus === 'error' && (
-          <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/30 flex items-start gap-3">
-            <AlertCircle size={20} className="text-destructive flex-shrink-0 mt-0.5" />
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-md border border-destructive/40 bg-destructive/10 p-4"
+          >
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-destructive" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-destructive">Something went wrong</p>
+              <p className="text-sm font-medium text-destructive">Something went wrong</p>
               <p className="text-sm text-muted-foreground mt-1">{errorMessage}</p>
             </div>
           </div>

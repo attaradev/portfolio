@@ -1,5 +1,5 @@
-import { createMetadata } from "@/lib/metadata"
-import Contact from "@/components/contact"
+import { createMetadata } from '@/lib/metadata'
+import Contact from '@/components/contact'
 
 export const metadata = createMetadata({
   title: 'Contact Mike Attara — Cloud & Platform Engineer',

@@ -67,7 +67,7 @@ export const experiences: Experience[] = [
     period: 'Dec 2022 - Aug 2024',
     employmentType: 'Full-time',
     description:
-      'Core engineer for transaction processing systems. I designed and built the KYC workflows, digital wallet ledgers, and real-time payment integrations that served the platform\'s rapid growth.',
+      "Core engineer for transaction processing systems. I designed and built the KYC workflows, digital wallet ledgers, and real-time payment integrations that served the platform's rapid growth.",
     impact: 'Scaled transaction engine to process millions with 99.9% availability',
     highlights: [
       'Launched PCI-compliant transaction microservices with automated reconciliation, catching errors instantly.',
@@ -98,8 +98,7 @@ export const experiences: Experience[] = [
     employmentType: 'Contract',
     description:
       "Maintained the critical microservices powering Vodafone's AI assistant (TOBi). Responsible for ensuring the high availability and performance of a system serving millions of requests.",
-    impact:
-      'Ensured 99.95% availability for AI assistant serving 2M+ subscribers',
+    impact: 'Ensured 99.95% availability for AI assistant serving 2M+ subscribers',
     highlights: [
       'Optimized conversational AI microservices, reducing latency and improving user satisfaction scores.',
       'Maintained SLO-driven monitoring dashboards and served on-call rotation for production incidents.',

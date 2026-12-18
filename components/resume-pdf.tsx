@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Document, Page, Text, View, Link, StyleSheet } from '@react-pdf/renderer'
 import {
   resumeHeader,
@@ -11,211 +12,60 @@ import {
   community,
 } from '@/data/resume'
 
-// Palette: slate for text (#0f172a/#334155/#475569/#64748b), teal for accents (#0d9488)
-const layoutStyles = StyleSheet.create({
+// Palette: slate for text, teal (#0f766e) for accents. Helvetica keeps the PDF ATS-readable.
+const INK = '#0f172a'
+const TEXT = '#334155'
+const MUTED = '#64748b'
+const ACCENT = '#0f766e'
+const RULE = '#e2e8f0'
+
+const styles = StyleSheet.create({
   page: {
-    padding: 0, // Remove default padding to allow header to span full width
-    fontFamily: 'Helvetica',
-    fontSize: 9,
-    lineHeight: 1.5,
-    color: '#334155',
-    backgroundColor: '#ffffff',
-  },
-  contentContainer: {
-    paddingTop: 0,
-    paddingRight: 48,
-    paddingBottom: 36,
-    paddingLeft: 48,
-  },
-  section: {
-    marginBottom: 18,
-  },
-  sectionTitle: {
-    fontSize: 11,
-    fontFamily: 'Helvetica-Bold',
-    color: '#0f172a',
-    textTransform: 'uppercase',
-    letterSpacing: 1.2,
-    marginBottom: 10,
-    paddingBottom: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: '#e2e8f0',
-  },
-  paragraph: {
-    fontSize: 10,
-    textAlign: 'justify',
-    color: '#334155',
-    lineHeight: 1.6,
-  },
-  twoColumn: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-})
-
-const headerStyles = StyleSheet.create({
-  headerContainer: {
-    backgroundColor: '#f0fdfa',
     paddingTop: 36,
-    paddingRight: 48,
-    paddingBottom: 24,
-    paddingLeft: 48,
-    marginBottom: 24,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ccfbf1',
+    paddingBottom: 36,
+    paddingHorizontal: 44,
+    fontFamily: 'Helvetica',
+    fontSize: 9.75,
+    lineHeight: 1.4,
+    color: TEXT,
   },
-  name: {
-    fontSize: 26,
-    fontFamily: 'Helvetica-Bold',
-    color: '#0f172a',
-    marginBottom: 6,
-  },
-  title: {
-    fontSize: 12,
-    fontFamily: 'Helvetica-Bold',
-    color: '#0d9488',
-    marginBottom: 14,
-  },
-  contactRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 18,
-    marginBottom: 10,
-  },
-  contactItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  contactLink: {
-    fontSize: 10,
-    color: '#475569',
-    textDecoration: 'none',
-  },
-  location: {
-    fontSize: 10,
-    color: '#64748b',
-    marginTop: 6,
-  },
-})
-
-const competencyStyles = StyleSheet.create({
-  competenciesContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 6,
-  },
-  competencyPill: {
-    backgroundColor: '#f1f5f9',
-    paddingVertical: 3,
-    paddingHorizontal: 8,
-    borderRadius: 4,
+  name: { fontSize: 22, lineHeight: 1.15, fontFamily: 'Helvetica-Bold', color: INK },
+  title: { fontSize: 11, lineHeight: 1.3, fontFamily: 'Helvetica-Bold', color: ACCENT, marginTop: 2 },
+  contactRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, color: MUTED },
+  contactLink: { color: MUTED, textDecoration: 'none' },
+  section: { marginTop: 12 },
+  sectionTitle: {
     fontSize: 9,
-    color: '#334155',
-  },
-})
-
-const experienceStyles = StyleSheet.create({
-  experienceItem: {
-    marginBottom: 14,
-  },
-  experienceHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    marginBottom: 2,
-  },
-  experienceTitle: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 11,
-    color: '#0f172a',
-  },
-  experiencePeriod: {
-    fontSize: 9,
-    color: '#64748b',
-    fontFamily: 'Helvetica-Bold',
-  },
-  experienceCompany: {
-    fontSize: 10,
-    color: '#0d9488',
-    fontFamily: 'Helvetica-Bold',
+    color: INK,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    paddingBottom: 3,
     marginBottom: 6,
+    borderBottomWidth: 0.75,
+    borderBottomColor: RULE,
   },
-  bulletItem: {
-    flexDirection: 'row',
-    marginBottom: 4,
-    paddingLeft: 4,
-  },
-  bullet: {
-    width: 12,
-    fontSize: 10,
-    color: '#0d9488',
-    lineHeight: 1.3,
-  },
-  bulletText: {
-    flex: 1,
-    fontSize: 10,
-    lineHeight: 1.5,
-    color: '#334155',
-  },
-  techLabel: {
-    fontSize: 9,
-    color: '#64748b',
-    marginTop: 6,
-    fontStyle: 'italic',
-  },
+  row: { flexDirection: 'row', marginBottom: 2 },
+  rowLabel: { width: 108, fontFamily: 'Helvetica-Bold', color: INK },
+  rowValue: { flex: 1 },
+  item: { marginBottom: 8 },
+  itemHeader: { flexDirection: 'row', justifyContent: 'space-between' },
+  itemTitle: { fontFamily: 'Helvetica-Bold', fontSize: 10, color: INK },
+  itemMeta: { fontSize: 8.5, fontFamily: 'Helvetica', color: MUTED },
+  itemCompany: { color: ACCENT, marginBottom: 2 },
+  bulletItem: { flexDirection: 'row', marginBottom: 1.5 },
+  bullet: { width: 10, color: ACCENT },
+  bulletText: { flex: 1 },
+  stack: { fontSize: 8.5, color: MUTED, marginTop: 1 },
+  certRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 },
+  link: { color: ACCENT, textDecoration: 'none' },
 })
-
-const credentialStyles = StyleSheet.create({
-  certItem: {
-    flexDirection: 'row',
-    width: '48%',
-    marginBottom: 6,
-    alignItems: 'center',
-    backgroundColor: '#f8fafc',
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 6,
-  },
-  checkmark: {
-    color: '#0d9488',
-    marginRight: 8,
-    fontSize: 10,
-  },
-  certText: {
-    fontSize: 10,
-    color: '#334155',
-    fontFamily: 'Helvetica-Bold',
-  },
-  educationItem: {
-    marginBottom: 6,
-  },
-  educationDegree: {
-    fontFamily: 'Helvetica-Bold',
-    fontSize: 10,
-    color: '#0f172a',
-  },
-  educationInstitution: {
-    fontSize: 10,
-    color: '#475569',
-  },
-})
-
-const styles = {
-  ...layoutStyles,
-  ...headerStyles,
-  ...competencyStyles,
-  ...experienceStyles,
-  ...credentialStyles,
-}
 
 function BulletList({ items }: { items: string[] }) {
   return (
     <>
-      {items.map((item, i) => (
-        <View key={i} style={styles.bulletItem}>
+      {items.map((item) => (
+        <View key={item} style={styles.bulletItem}>
           <Text style={styles.bullet}>•</Text>
           <Text style={styles.bulletText}>{item}</Text>
         </View>
@@ -224,164 +74,112 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      {/* Keep a heading with at least the start of its content */}
+      <Text style={styles.sectionTitle} minPresenceAhead={40}>
+        {title}
+      </Text>
+      {children}
+    </View>
+  )
+}
+
 function Header() {
   const { contact } = resumeHeader
-  const contactLinks = [
+  const links = [
     { label: contact.email, src: `mailto:${contact.email}` },
     { label: contact.website, src: `https://${contact.website}` },
     { label: contact.github, src: `https://${contact.github}` },
     { label: contact.linkedin, src: `https://${contact.linkedin}` },
   ]
-
   return (
-    <View style={styles.headerContainer}>
+    <View>
       <Text style={styles.name}>{resumeHeader.name}</Text>
       <Text style={styles.title}>{resumeHeader.title}</Text>
       <View style={styles.contactRow}>
-        {contactLinks.map((link) => (
-          <View key={link.src} style={styles.contactItem}>
+        {links.map((link) => (
+          <Text key={link.src}>
             <Link src={link.src} style={styles.contactLink}>
               {link.label}
             </Link>
-          </View>
-        ))}
-      </View>
-      <Text style={styles.location}>{resumeHeader.location}</Text>
-    </View>
-  )
-}
-
-function SummarySection() {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Professional Summary</Text>
-      <Text style={styles.paragraph}>{professionalSummary}</Text>
-    </View>
-  )
-}
-
-function CompetenciesSection() {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Core Competencies</Text>
-      <View style={styles.competenciesContainer}>
-        {Object.entries(coreCompetencies).map(([category, skills]) => (
-          <Text key={category} style={styles.competencyPill}>
-            {category}: {skills}
+            {'  ·  '}
           </Text>
         ))}
+        <Text>{resumeHeader.location}</Text>
       </View>
     </View>
   )
 }
 
-function ExperienceSection() {
+function Experience() {
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Professional Experience</Text>
-      {resumeExperiences.map((exp, index) => (
-        <View key={index} style={styles.experienceItem} wrap={false}>
-          <View style={styles.experienceHeader}>
-            <Text style={styles.experienceTitle}>{exp.title}</Text>
-            <Text style={styles.experiencePeriod}>{exp.period}</Text>
+    <Section title="Experience">
+      {resumeExperiences.map((exp) => (
+        <View key={`${exp.company}-${exp.period}`} style={styles.item} wrap={false}>
+          <View style={styles.itemHeader}>
+            <Text style={styles.itemTitle}>{exp.title}</Text>
+            <Text style={styles.itemMeta}>{exp.period}</Text>
           </View>
-          <Text style={styles.experienceCompany}>
+          <Text style={styles.itemCompany}>
             {exp.company} · {exp.location}
           </Text>
           <BulletList items={exp.bullets} />
-          {exp.technologies && <Text style={styles.techLabel}>Stack: {exp.technologies}</Text>}
+          {exp.technologies && <Text style={styles.stack}>{exp.technologies}</Text>}
         </View>
       ))}
-    </View>
+    </Section>
   )
 }
 
-function OpenSourceSection() {
-  return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>Open Source</Text>
-      <View style={styles.experienceItem}>
-        <View style={styles.experienceHeader}>
-          <Text style={styles.experienceTitle}>{openSource.title}</Text>
-          <Text style={styles.experiencePeriod}>{openSource.role}</Text>
-        </View>
-        <Text style={[styles.paragraph, { marginBottom: 4 }]}>{openSource.description}</Text>
-        <BulletList items={openSource.highlights} />
-        <Text style={styles.techLabel}>
-          Docs:{' '}
-          <Link src={openSource.url} style={{ color: '#0d9488', textDecoration: 'none' }}>
-            {openSource.url}
-          </Link>
-        </Text>
-      </View>
-    </View>
-  )
-}
-
-function WritingSection() {
-  return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>Technical Writing</Text>
-      <Text style={[styles.paragraph, { marginBottom: 6 }]}>{technicalWriting.description}</Text>
-      <BulletList items={technicalWriting.topics} />
-    </View>
-  )
-}
-
-function CertificationsSection() {
-  return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>Certifications</Text>
-      <View style={styles.twoColumn}>
-        {certifications.map((cert, i) => (
-          <View key={i} style={styles.certItem}>
-            <Text style={styles.checkmark}>✓</Text>
-            <Text style={styles.certText}>{cert.name}</Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  )
-}
-
-function EducationSection() {
-  return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>Education</Text>
-      <View style={styles.educationItem}>
-        <Text style={styles.educationDegree}>{education.degree}</Text>
-        <Text style={styles.educationInstitution}>
-          {education.institution} · {education.location}
-        </Text>
-      </View>
-    </View>
-  )
-}
-
-function CommunitySection() {
-  return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>Community & Speaking</Text>
-      <BulletList items={community} />
-    </View>
-  )
-}
-
+// Keep this to two A4 pages at most: check the render after changing data/resume.ts.
 export default function ResumePDF() {
   return (
-    <Document>
+    <Document title={`${resumeHeader.name} – Resume`} author={resumeHeader.name}>
       <Page size="A4" style={styles.page}>
         <Header />
-        <View style={styles.contentContainer}>
-          <SummarySection />
-          <CompetenciesSection />
-          <ExperienceSection />
-          <OpenSourceSection />
-          <WritingSection />
-          <CertificationsSection />
-          <EducationSection />
-          <CommunitySection />
-        </View>
+        <Section title="Summary">
+          <Text>{professionalSummary}</Text>
+        </Section>
+        <Section title="Skills">
+          {Object.entries(coreCompetencies).map(([category, skills]) => (
+            <View key={category} style={styles.row}>
+              <Text style={styles.rowLabel}>{category}</Text>
+              <Text style={styles.rowValue}>{skills}</Text>
+            </View>
+          ))}
+        </Section>
+        <Experience />
+        <Section title="Open source">
+          <View style={styles.item} wrap={false}>
+            <View style={styles.itemHeader}>
+              <Text style={styles.itemTitle}>
+                {openSource.title} <Text style={styles.itemMeta}>· {openSource.role}</Text>
+              </Text>
+              <Link src={`https://${openSource.url}`} style={[styles.itemMeta, styles.link]}>
+                {openSource.url}
+              </Link>
+            </View>
+            <BulletList items={openSource.highlights} />
+          </View>
+        </Section>
+        <Section title="Certifications">
+          {certifications.map((cert) => (
+            <View key={cert.name} style={styles.certRow}>
+              <Text>{cert.name}</Text>
+              <Text style={styles.itemMeta}>{cert.detail}</Text>
+            </View>
+          ))}
+        </Section>
+        <Section title="Education">
+          <Text>
+            {education.degree}, {education.institution}, {education.location}
+          </Text>
+        </Section>
+        <Section title="Community and writing">
+          <BulletList items={[...community, `Writing at blog.attara.dev: ${technicalWriting.topics.join(' · ')}`]} />
+        </Section>
       </Page>
     </Document>
   )

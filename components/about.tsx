@@ -26,9 +26,9 @@ function Story() {
         </p>
       </div>
 
-      <aside className="order-first lg:order-none">
-        <figure className="max-w-[15rem]">
-          <div className="relative aspect-[342/512] overflow-hidden rounded-lg border border-border bg-muted">
+      <aside className="order-first lg:order-0">
+        <figure className="max-w-60">
+          <div className="relative aspect-342/512 overflow-hidden rounded-lg border border-border bg-muted">
             <Image
               src="/profile.jpg"
               alt="Portrait of Mike Attara"

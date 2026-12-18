@@ -7,7 +7,7 @@ export default function NotFound() {
         <p className="eyebrow mb-6">
           <span className="text-accent-text">404</span> · Not found
         </p>
-        <h1 className="text-title font-semibold tracking-[-0.025em] text-foreground">This page doesn&apos;t exist.</h1>
+        <h1 className="text-title font-semibold tracking-tight text-foreground">This page doesn&apos;t exist.</h1>
         <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>

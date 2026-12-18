@@ -215,12 +215,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
               <div className="space-y-2.5">
                 {consultingOptions.timeline.map((option) => (
                   <label key={option.value} className={optionClass}>
-                    <input
-                      type="radio"
-                      name="timeline"
-                      value={option.value}
-                      className="h-4 w-4 accent-[var(--accent)]"
-                    />
+                    <input type="radio" name="timeline" value={option.value} className="h-4 w-4 accent-accent" />
                     {option.label}
                   </label>
                 ))}
@@ -232,12 +227,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
               <div className="space-y-2.5">
                 {consultingOptions.engagement.map((option) => (
                   <label key={option.value} className={optionClass}>
-                    <input
-                      type="checkbox"
-                      name="engagement"
-                      value={option.value}
-                      className="h-4 w-4 accent-[var(--accent)]"
-                    />
+                    <input type="checkbox" name="engagement" value={option.value} className="h-4 w-4 accent-accent" />
                     {option.label}
                   </label>
                 ))}
@@ -253,7 +243,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
             <div className="grid grid-cols-2 gap-2">
               {speakingFormats.map((format) => (
                 <label key={format.value} className={optionClass}>
-                  <input type="radio" name="format" value={format.value} className="h-4 w-4 accent-[var(--accent)]" />
+                  <input type="radio" name="format" value={format.value} className="h-4 w-4 accent-accent" />
                   {format.label}
                 </label>
               ))}

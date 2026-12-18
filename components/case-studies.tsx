@@ -36,7 +36,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function MetricsTable({ metrics, caption }: { metrics: Metric[]; caption: string }) {
   return (
     <div className="overflow-x-auto rounded-md border border-border">
-      <table className="w-full min-w-[28rem] border-collapse text-left text-[0.9375rem]">
+      <table className="w-full min-w-md border-collapse text-left text-[0.9375rem]">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-border bg-card">
@@ -89,7 +89,7 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
         </Eyebrow>
         <h2
           id={`${study.id}-title`}
-          className="max-w-[24ch] text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] text-balance text-foreground sm:text-4xl"
+          className="max-w-[24ch] text-[1.75rem] leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl"
         >
           {study.title}
         </h2>
@@ -130,7 +130,7 @@ function CaseStudyArticle({ study, index }: { study: CaseStudy; index: number })
       </Row>
 
       <Row label="Approach">
-        <ol className="relative space-y-8 before:absolute before:top-2 before:bottom-2 before:left-[0.6875rem] before:w-px before:bg-border">
+        <ol className="relative space-y-8 before:absolute before:top-2 before:bottom-2 before:left-2.75 before:w-px before:bg-border">
           {study.approach.map((phase, i) => (
             <li key={phase.title} className="relative grid grid-cols-[1.5rem_1fr] gap-x-4">
               <span

@@ -44,7 +44,7 @@ function getPersonStructuredData(): WithContext<Person> {
       'https://github.com/attaradev',
       'https://linkedin.com/in/attaradev',
       'https://twitter.com/attaradev',
-      'https://blog.attara.dev',
+      'https://attara.medium.com',
       'https://www.credly.com/users/attaradev',
     ],
     jobTitle: profile.role,

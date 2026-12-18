@@ -64,7 +64,7 @@ export default function Resume() {
         {/* Document header */}
         <header className="flex flex-col gap-6 py-8 sm:py-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-3xl font-semibold tracking-[-0.025em] text-foreground">{resumeHeader.name}</p>
+            <p className="text-3xl font-semibold tracking-tight text-foreground">{resumeHeader.name}</p>
             <p className="mt-1 text-lg text-accent-text">{resumeHeader.title}</p>
             <p className="mt-2 text-sm text-muted-foreground">{resumeHeader.location}</p>
           </div>

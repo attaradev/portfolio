@@ -5,12 +5,12 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /** Horizontal page frame shared by every route. Left-aligned, editorial measure. */
-export const frame = 'w-full max-w-[64rem] px-6 sm:px-10 lg:px-14 xl:px-20'
+export const frame = 'w-full max-w-5xl px-6 sm:px-10 lg:px-14 xl:px-20'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 
 const buttonBase =
-  'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 ease-[var(--ease-out-quart)] disabled:pointer-events-none disabled:opacity-60'
+  'group/button inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-150 ease-out-quart disabled:pointer-events-none disabled:opacity-60'
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'h-10 px-4 bg-foreground text-background hover:bg-foreground/85',
@@ -59,7 +59,7 @@ export function ArrowNudge({ className }: { className?: string }) {
       size={16}
       aria-hidden="true"
       className={cn(
-        'shrink-0 transition-transform duration-150 ease-[var(--ease-out-quart)] group-hover:-translate-y-px group-hover:translate-x-px group-hover/button:-translate-y-px group-hover/button:translate-x-px',
+        'shrink-0 transition-transform duration-150 ease-out-quart group-hover:-translate-y-px group-hover:translate-x-px group-hover/button:-translate-y-px group-hover/button:translate-x-px',
         className
       )}
     />
@@ -100,9 +100,7 @@ export function PageHeader({ index, label, title, lead, children }: PageHeaderPr
         <span aria-hidden="true" className="h-px w-6 bg-border-strong" />
         <span>{label}</span>
       </Eyebrow>
-      <h1 className="max-w-[22ch] text-title font-semibold tracking-[-0.025em] text-balance text-foreground">
-        {title}
-      </h1>
+      <h1 className="max-w-[22ch] text-title font-semibold tracking-tight text-balance text-foreground">{title}</h1>
       {lead && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground text-pretty">{lead}</p>}
       {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
     </header>

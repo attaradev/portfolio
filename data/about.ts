@@ -80,7 +80,7 @@ export const communityHighlights: CommunityHighlight[] = [
   },
   {
     title: 'Writer',
-    description: "Field notes at attara.medium.com. What I've learned building systems that matter.",
+    description: "Field notes at blog.attara.dev. What I've learned building systems that matter.",
   },
 ]
 
@@ -179,8 +179,8 @@ export const aboutBio = {
   paragraph3:
     'Outside work, I teach. DjangoGirls, RailsGirls, GDG Accra, university workshops. The industry gave me a lot; I try to give some back.',
   blogLink: {
-    text: 'attara.medium.com',
-    url: 'https://attara.medium.com',
+    text: 'blog.attara.dev',
+    url: 'https://blog.attara.dev',
     context: 'I write about what I learn at',
     continuation: ': architecture decisions, operational lessons, leadership notes.',
   },

@@ -3,7 +3,7 @@ import type { Post } from '@/types/content'
 
 const postDate = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-/** Published posts as a ruled list; each row opens the post on Medium in a new tab. */
+/** Published posts as a ruled list; each row opens the post on blog.attara.dev in a new tab. */
 export default function PostList({ posts }: { posts: Post[] }) {
   return (
     <ol className="border-t border-border">
@@ -29,7 +29,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
               </span>
             </span>
             <ArrowNudge className="hidden text-faint group-hover:text-foreground sm:mt-1 sm:block" />
-            <span className="sr-only">(opens on Medium in a new tab)</span>
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         </li>
       ))}

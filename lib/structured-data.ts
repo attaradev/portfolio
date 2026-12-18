@@ -30,6 +30,7 @@ const CREDENTIALS = [
   'AWS Certified Developer – Associate',
   'AWS Certified Cloud Practitioner',
   'GitHub Copilot Certified',
+  'Google Cybersecurity Professional Certificate',
 ]
 
 function getPersonStructuredData(): WithContext<Person> {
@@ -59,7 +60,7 @@ function getPersonStructuredData(): WithContext<Person> {
     memberOf: {
       '@type': 'Organization',
       name: 'AWS Community Builders',
-      url: 'https://aws.amazon.com/developer/community/community-builders/',
+      url: 'https://builder.aws.com/community/community-builders',
     },
     hasCredential: CREDENTIALS.map((name) => ({
       '@type': 'EducationalOccupationalCredential',

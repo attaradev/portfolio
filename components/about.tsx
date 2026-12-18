@@ -114,7 +114,14 @@ function Certifications() {
           <ul className="border-t border-border">
             {completed.map((cert) => (
               <li key={cert.title} className="flex items-baseline justify-between gap-6 border-b border-border py-3.5">
-                <span className="font-medium text-foreground">{cert.title}</span>
+                {cert.verifyUrl ? (
+                  <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="link font-medium">
+                    {cert.title}
+                    <span className="sr-only"> (verify on Coursera, opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span className="font-medium text-foreground">{cert.title}</span>
+                )}
                 <span className="text-right text-sm text-muted-foreground">{cert.description}</span>
               </li>
             ))}

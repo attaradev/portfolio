@@ -40,6 +40,8 @@ export interface Certification {
   title: string
   description: string
   status: 'completed' | 'in-progress'
+  /** Public page where the credential can be verified. */
+  verifyUrl?: string
 }
 
 export interface Experience {

@@ -24,9 +24,9 @@ export const proofStats: ProofStat[] = [
     context: 'Processed by transaction systems I architected',
   },
   {
-    value: '4',
+    value: '3',
     label: 'AWS Certifications',
-    context: 'Solutions Architect, Developer, Cloud Practitioner + 2 Pro in progress',
+    context: 'Solutions Architect, Developer, Cloud Practitioner · 2 Professional in progress',
   },
   {
     value: 'AWS CB',

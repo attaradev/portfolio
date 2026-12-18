@@ -29,8 +29,10 @@ const CREDENTIALS = [
   'AWS Certified Solutions Architect – Associate',
   'AWS Certified Developer – Associate',
   'AWS Certified Cloud Practitioner',
+  'Kubernetes and Cloud Native Associate (KCNA)',
   'GitHub Copilot Certified',
   'Google Cybersecurity Professional Certificate',
+  'Google IT Support Professional Certificate',
 ]
 
 function getPersonStructuredData(): WithContext<Person> {
@@ -43,7 +45,12 @@ function getPersonStructuredData(): WithContext<Person> {
     familyName: 'Attara',
     url: siteUrl,
     image: `${siteUrl}/icon.png`,
-    sameAs: ['https://github.com/attaradev', 'https://linkedin.com/in/attaradev', 'https://twitter.com/attaradev'],
+    sameAs: [
+      'https://github.com/attaradev',
+      'https://linkedin.com/in/attaradev',
+      'https://twitter.com/attaradev',
+      'https://www.credly.com/users/attaradev',
+    ],
     jobTitle: 'Cloud & Platform Engineer',
     worksFor: {
       '@type': 'Organization',

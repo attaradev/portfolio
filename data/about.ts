@@ -84,21 +84,39 @@ export const communityHighlights: CommunityHighlight[] = [
   },
 ]
 
+/** Credly profile (read 2026-12-18). Certifications with a Credly badge link to it; keep the two in step. */
+export const credlyProfileUrl = 'https://www.credly.com/users/attaradev'
+
 export const certifications: Certification[] = [
   {
     title: 'AWS Solutions Architect Associate',
-    description: 'Architecture design on AWS',
+    description: 'Architecture design on AWS · 2025',
     status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/f37e8047-8d45-4b5e-91ad-925580ee279c',
   },
   {
     title: 'AWS Developer Associate',
-    description: 'Application development on AWS',
+    description: 'Application development on AWS · 2025',
     status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/fc05ab6e-a7e2-4c57-b3c4-dd7874486768',
   },
   {
     title: 'AWS Cloud Practitioner',
-    description: 'Cloud fundamentals',
+    description: 'Cloud fundamentals · 2025',
     status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/a09a7f86-daaa-468e-b7f6-c6a1d4df4087',
+  },
+  {
+    title: 'Kubernetes and Cloud Native Associate (KCNA)',
+    description: 'The Linux Foundation · 2026',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/f15e88a2-6a86-4739-a1cb-55f4af30aa52',
+  },
+  {
+    title: 'Google Cybersecurity Professional Certificate',
+    description: 'Google, via Coursera · 2026',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/0242ab91-9300-4af0-9f1a-676651ceecd3',
   },
   {
     title: 'GitHub Copilot',
@@ -106,15 +124,15 @@ export const certifications: Certification[] = [
     status: 'completed',
   },
   {
-    title: 'Google Cybersecurity Professional Certificate',
-    description: 'Google, via Coursera · 2026',
-    status: 'completed',
-    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/5U3AZQYQ875Y',
-  },
-  {
     title: 'Cybersecurity',
     description: 'ALX Africa',
     status: 'completed',
+  },
+  {
+    title: 'Google IT Support Professional Certificate',
+    description: 'Google, via Coursera · 2021',
+    status: 'completed',
+    verifyUrl: 'https://www.credly.com/badges/e7b62ce4-f570-4475-9456-24ec80933671',
   },
   {
     title: 'AWS DevOps Engineer Professional',

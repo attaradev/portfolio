@@ -85,7 +85,7 @@ export const featuredProject: FeaturedProject = {
 export const closingCta = {
   heading: "Let's build something reliable.",
   description:
-    "I'm not job-hunting — but I'm always glad to talk platform engineering, cloud security, and open source. I read every message and respond within 48 hours.",
+    "I'm always glad to talk platform engineering, cloud security, and open source. I read every message and respond within 48 hours.",
   primaryCta: {
     label: 'Get in Touch',
     href: '/contact',

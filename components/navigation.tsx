@@ -7,6 +7,7 @@ import { FileText } from 'lucide-react'
 
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NAV_ITEMS, socialLinks, focusAreas } from '@/data/navigation'
+import { profile } from '@/data/profile'
 import { useFocusTrap } from '@/lib/use-focus-trap'
 import { useScrollSpy } from '@/lib/use-scroll-spy'
 import { cn } from '@/lib/utils'
@@ -147,7 +148,7 @@ function Identity({ onNavigate }: { onNavigate: () => void }) {
       >
         Mike Attara
       </Link>
-      <p className="mt-1 text-sm text-muted-foreground">Cloud &amp; Platform Engineer</p>
+      <p className="mt-1 text-sm text-muted-foreground">{profile.role}</p>
       <p className="mt-4 font-mono text-[0.6875rem] leading-5 text-faint">{focusAreas.join(' · ')}</p>
     </div>
   )
@@ -181,7 +182,7 @@ function Sidebar({ onNavigate: close }: { onNavigate: () => void }) {
             </div>
             <ThemeToggle size="sm" />
           </div>
-          <p className="mt-3 font-mono text-[0.6875rem] text-faint">Accra, Ghana · GMT · Remote</p>
+          <p className="mt-3 font-mono text-[0.6875rem] text-faint">{profile.location}</p>
         </div>
       </div>
     </aside>

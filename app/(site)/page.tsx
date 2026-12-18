@@ -1,10 +1,10 @@
 import { createMetadata } from '@/lib/metadata'
 import Hero from '@/components/hero'
+import { profile } from '@/data/profile'
 
 export const metadata = createMetadata({
-  title: 'Mike Attara — Cloud & Platform Engineer',
-  description:
-    'Cloud & Platform Engineer building secure, resilient infrastructure on AWS and Kubernetes. AWS Community Builder (Security). Creator of Ditto, JetStream Bridge, and NatsPubsub.',
+  title: `${profile.name} — ${profile.role}`,
+  description: profile.summary,
   path: '/',
   type: 'website',
 })

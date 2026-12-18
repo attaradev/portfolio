@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
-import { FileText } from 'lucide-react'
+import { FileText, Loader2 } from 'lucide-react'
 
+import { useResumeDownload } from '@/components/resume-download-button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NAV_ITEMS, socialLinks, focusAreas } from '@/data/navigation'
 import { profile } from '@/data/profile'
@@ -154,6 +155,32 @@ function Identity({ onNavigate }: { onNavigate: () => void }) {
   )
 }
 
+/** Sidebar shortcut that builds and downloads the resume PDF. */
+function ResumeButton() {
+  const { download, isGenerating } = useResumeDownload()
+  const Icon = isGenerating ? Loader2 : FileText
+  return (
+    <button
+      type="button"
+      onClick={download}
+      disabled={isGenerating}
+      aria-busy={isGenerating}
+      className="group mb-6 flex w-full items-center justify-between rounded-md border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-muted/50 disabled:cursor-wait"
+    >
+      <span className="flex items-center gap-2">
+        <Icon
+          size={15}
+          strokeWidth={1.75}
+          className={cn('text-muted-foreground', isGenerating && 'animate-spin')}
+          aria-hidden="true"
+        />
+        {isGenerating ? 'Generating…' : 'Download resume'}
+      </span>
+      <span className="font-mono text-[0.6875rem] text-faint group-hover:text-muted-foreground">PDF</span>
+    </button>
+  )
+}
+
 function Sidebar({ onNavigate: close }: { onNavigate: () => void }) {
   return (
     <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar md:flex lg:w-72">
@@ -165,16 +192,7 @@ function Sidebar({ onNavigate: close }: { onNavigate: () => void }) {
         </nav>
 
         <div className="mt-auto pt-10">
-          <Link
-            href="/resume"
-            className="group mb-6 flex items-center justify-between rounded-md border border-sidebar-border px-3 py-2.5 text-sm text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-muted/50"
-          >
-            <span className="flex items-center gap-2">
-              <FileText size={15} strokeWidth={1.75} className="text-muted-foreground" aria-hidden="true" />
-              Resume
-            </span>
-            <span className="font-mono text-[0.6875rem] text-faint group-hover:text-muted-foreground">PDF</span>
-          </Link>
+          <ResumeButton />
 
           <div className="flex items-center justify-between border-t border-sidebar-border pt-4">
             <div className="-ml-2.5">

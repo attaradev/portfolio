@@ -21,14 +21,6 @@ const ABOUT_SECTIONS = [
   { id: 'certifications', label: 'Certifications' },
 ]
 
-const RESUME_SECTIONS = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'competencies', label: 'Competencies' },
-  { id: 'resume-experience', label: 'Experience' },
-  { id: 'resume-open-source', label: 'Open source' },
-  { id: 'credentials', label: 'Credentials' },
-]
-
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/', description: 'Overview and current focus', sections: HOME_SECTIONS },
   { label: 'About', href: '/about', description: 'Story, principles, strengths', sections: ABOUT_SECTIONS },
@@ -54,7 +46,6 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Writing on security, delivery, architecture',
     sections: postsByYear.map(({ year }) => ({ id: `posts-${year}`, label: year })),
   },
-  { label: 'Resume', href: '/resume', description: 'One-page summary and PDF', sections: RESUME_SECTIONS },
   { label: 'Contact', href: '/contact', description: 'Email or the contact form' },
 ]
 

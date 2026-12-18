@@ -1,12 +1,6 @@
 import { earnedCertifications } from '@/data/about'
 import { profile } from '@/data/profile'
 
-export const resumeIntro = {
-  headline: 'Resume',
-  description: 'The one-page version, also available as a PDF. Case studies and the experience page have more detail.',
-  downloads: [{ label: 'Download PDF', href: '/resume.pdf' }],
-}
-
 export const resumeHeader = {
   name: 'Mike Attara',
   title: profile.role,

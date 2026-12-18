@@ -160,7 +160,8 @@ export interface CaseStudy {
     description: string
   }[]
   results: string[]
-  nextSteps: string
+  /** Only when there is evidence for it (a roadmap, an open issue); omit otherwise. */
+  nextSteps?: string
   media?: {
     type: 'image' | 'video'
     src: string

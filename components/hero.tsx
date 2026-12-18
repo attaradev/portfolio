@@ -116,7 +116,7 @@ function SelectedWork() {
       }
     >
       <ol className="border-t border-border">
-        {caseStudies.map((study, i) => (
+        {caseStudies.slice(0, 4).map((study, i) => (
           <li key={study.id} className="border-b border-border">
             <Link
               href={`/case-studies#${study.id}`}

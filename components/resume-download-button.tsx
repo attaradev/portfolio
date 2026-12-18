@@ -1,24 +1,21 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, type ReactNode } from 'react'
 import { Download, Loader2 } from 'lucide-react'
 
 import { buttonClasses } from '@/components/ui/primitives'
 
-interface ResumeDownloadButtonProps {
-  label: string
-}
-
-export default function ResumeDownloadButton({ label }: ResumeDownloadButtonProps) {
+/** Builds the resume PDF in the browser on demand; the renderer loads only on first click. */
+export function useResumeDownload() {
   const [isGenerating, setIsGenerating] = useState(false)
 
-  const handleDownload = useCallback(async () => {
+  const download = useCallback(async () => {
     setIsGenerating(true)
     try {
-      // Dynamic imports to avoid SSR issues
-      const { pdf } = await import('@react-pdf/renderer')
-      const { default: ResumePDF } = await import('./resume-pdf')
-
+      const [{ pdf }, { default: ResumePDF }] = await Promise.all([
+        import('@react-pdf/renderer'),
+        import('./resume-pdf'),
+      ])
       const blob = await pdf(<ResumePDF />).toBlob()
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
@@ -26,7 +23,7 @@ export default function ResumeDownloadButton({ label }: ResumeDownloadButtonProp
       link.download = 'Mike_Attara_Resume.pdf'
       document.body.appendChild(link)
       link.click()
-      document.body.removeChild(link)
+      link.remove()
       URL.revokeObjectURL(url)
     } catch (error) {
       console.error('Error generating PDF:', error)
@@ -35,20 +32,33 @@ export default function ResumeDownloadButton({ label }: ResumeDownloadButtonProp
     }
   }, [])
 
+  return { download, isGenerating }
+}
+
+interface ResumeDownloadButtonProps {
+  children?: ReactNode
+  variant?: 'primary' | 'secondary' | 'ghost'
+  className?: string
+}
+
+export default function ResumeDownloadButton({
+  children = 'Download resume',
+  variant = 'primary',
+  className,
+}: ResumeDownloadButtonProps) {
+  const { download, isGenerating } = useResumeDownload()
+  const Icon = isGenerating ? Loader2 : Download
+
   return (
     <button
-      onClick={handleDownload}
+      onClick={download}
       disabled={isGenerating}
       type="button"
       aria-busy={isGenerating}
-      className={buttonClasses('primary', 'disabled:cursor-wait')}
+      className={buttonClasses(variant, `disabled:cursor-wait ${className ?? ''}`)}
     >
-      {isGenerating ? (
-        <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-      ) : (
-        <Download size={16} aria-hidden="true" />
-      )}
-      {isGenerating ? 'Generating…' : label}
+      <Icon size={16} className={isGenerating ? 'animate-spin' : undefined} aria-hidden="true" />
+      {isGenerating ? 'Generating…' : children}
     </button>
   )
 }

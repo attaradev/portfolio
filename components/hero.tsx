@@ -7,6 +7,7 @@ import { posts } from '@/data/writing'
 import { profile } from '@/data/profile'
 import PostList from '@/components/post-list'
 import { ArrowNudge, ButtonLink, DashList, Eyebrow, Section, frame } from '@/components/ui/primitives'
+import ResumeDownloadButton from '@/components/resume-download-button'
 
 function Intro() {
   return (
@@ -33,10 +34,10 @@ function Intro() {
         <ButtonLink href={heroCtas.secondary.href} variant="secondary">
           {heroCtas.secondary.label}
         </ButtonLink>
-        <ButtonLink href="/resume" variant="ghost" className="ml-2 text-muted-foreground">
+        <ResumeDownloadButton variant="ghost" className="ml-2 text-muted-foreground">
           Resume
           <span className="font-mono text-[0.6875rem] text-faint">PDF</span>
-        </ButtonLink>
+        </ResumeDownloadButton>
       </div>
 
       <dl className="mt-14 grid gap-x-10 gap-y-4 border-t border-border pt-6 sm:grid-cols-3">

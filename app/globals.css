@@ -237,7 +237,7 @@
   }
 
   /* Print: always the light scheme on white, A4, no entrance animation. Pages opt in to
-     tighter layout with Tailwind's print: variant (see components/resume.tsx). */
+     tighter layout with Tailwind's print: variant. */
   @media print {
     @page {
       size: A4;

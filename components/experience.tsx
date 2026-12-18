@@ -6,6 +6,7 @@ import { X } from 'lucide-react'
 import { careerHighlights, focusAreas, experiences, experienceIntro } from '@/data/experience'
 import type { Experience as Role } from '@/types/content'
 import { ArrowNudge, ButtonLink, DashList, Eyebrow, PageHeader, frame } from '@/components/ui/primitives'
+import ResumeDownloadButton from '@/components/resume-download-button'
 import { cn } from '@/lib/utils'
 
 const engagementList = [
@@ -242,7 +243,11 @@ export default function Experience() {
 
   return (
     <div className={`${frame} pt-16 sm:pt-24`}>
-      <PageHeader index="04" label="Experience" title="A career in systems that have to work." lead={experienceIntro} />
+      <PageHeader index="04" label="Experience" title="A career in systems that have to work." lead={experienceIntro}>
+        <ResumeDownloadButton>
+          Download resume <span className="font-mono text-[0.6875rem] opacity-70">PDF</span>
+        </ResumeDownloadButton>
+      </PageHeader>
       <CareerHighlights />
       <FilterBar
         selectedSkill={selectedSkill}

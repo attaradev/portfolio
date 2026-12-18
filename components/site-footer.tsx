@@ -4,7 +4,7 @@ import { frame } from '@/components/ui/primitives'
 
 const links = [
   { label: 'mike@attara.dev', href: 'mailto:mike@attara.dev' },
-  { label: 'Resume', href: '/resume' },
+  { label: 'Experience', href: '/experience' },
   { label: 'GitHub', href: 'https://github.com/attaradev' },
   { label: 'Blog', href: '/blog' },
 ]

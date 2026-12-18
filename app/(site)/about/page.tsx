@@ -4,7 +4,7 @@ import About from '@/components/about'
 export const metadata = createMetadata({
   title: 'About Mike Attara — Platform Engineer',
   description:
-    'From teaching science to payment systems to platform engineering. How I work, what I know well, and the certifications behind it.',
+    'From teaching science and mathematics to payment systems to platform engineering. How I work, what I know well, and the certifications behind it.',
   path: '/about',
   type: 'profile',
 })

@@ -177,7 +177,7 @@ export const earnedCertifications = certifications.filter((cert) => cert.status 
 
 export const aboutBio = {
   intro:
-    "I started out teaching science and ICT in Ghana. The job was taking something complicated and making it make sense. I still think that's most of engineering.",
+    "I started out teaching science, mathematics and ICT in Ghana. The job was taking something complicated and making it make sense. I still think that's most of engineering.",
   paragraph1:
     "I moved into software in 2019 and spent the next few years on backend work: Vodafone's AI assistant, then the payments core at Wewire, a cross-border B2B fintech. Wallets, KYC, reconciliation, transaction services carrying $2M+ a month. That's where I learned to care about idempotency, audit trails and what happens when a webhook arrives twice.",
   paragraph2:

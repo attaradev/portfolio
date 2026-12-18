@@ -29,7 +29,7 @@ function splitResults(results: string[]) {
 /** One labelled row of the spec sheet: label in the margin, content beside it. */
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-x-10 gap-y-3 border-t border-border py-8 lg:grid-cols-[10rem_1fr]">
+    <div className="grid gap-x-10 gap-y-3 border-t border-border py-8 *:min-w-0 lg:grid-cols-[10rem_1fr]">
       <h3 className="eyebrow pt-0.5">{label}</h3>
       <div>{children}</div>
     </div>

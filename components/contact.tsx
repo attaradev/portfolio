@@ -19,7 +19,7 @@ export default function Contact() {
         </a>
       </PageHeader>
 
-      <div className="grid items-start gap-14 pb-20 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid items-start gap-14 pb-20 *:min-w-0 lg:grid-cols-[1.5fr_1fr]">
         <div>
           {!selectedIntent ? (
             <div role="group" aria-labelledby="intent-heading">

@@ -10,7 +10,6 @@ import { ArrowNudge, ButtonLink } from '@/components/ui/button'
 import { frame, Section } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow } from '@/components/ui/typography'
-import ResumeDownloadButton from '@/components/resume/download'
 
 function Intro() {
   return (
@@ -37,10 +36,6 @@ function Intro() {
         <ButtonLink href={heroCtas.secondary.href} variant="secondary">
           {heroCtas.secondary.label}
         </ButtonLink>
-        <ResumeDownloadButton variant="ghost" className="ml-2 text-muted-foreground">
-          Resume
-          <span className="font-mono text-[0.6875rem] text-faint">PDF</span>
-        </ResumeDownloadButton>
       </div>
 
       <dl className="mt-14 grid gap-x-10 gap-y-4 border-t border-border pt-6 sm:grid-cols-3">

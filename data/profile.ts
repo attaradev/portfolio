@@ -4,9 +4,9 @@
  */
 export const profile = {
   name: 'Mike Attara',
-  role: 'Platform Engineer',
+  role: 'Software & Platform Engineer',
   /** One line for search results and link previews. */
   summary:
-    'Platform engineer on AWS and Kubernetes: shared sign-in, delivery pipelines and security defaults. Seven years in software, most of it backend and payments. AWS Community Builder (Security).',
+    'Software and platform engineer: I build backend services, developer tools and the AWS and Kubernetes platform they run on, with shared sign-in, delivery pipelines and security defaults. Seven years in software. AWS Community Builder (Security).',
   location: 'Accra, Ghana · GMT · Remote',
 }

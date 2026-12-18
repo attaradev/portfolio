@@ -14,15 +14,15 @@ export const resumeHeader = {
 }
 
 export const professionalSummary =
-  'Platform engineer with seven years in software, most of it backend and payments. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security).'
+  'Software and platform engineer with seven years in software, most of it backend and payments. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security), currently building cybersecurity skills.'
 
-// Ordered by the roles this CV targets: platform and cloud first, backend last.
+// Ordered by the roles this CV targets: software and platform engineering.
 export const coreCompetencies = {
   'Platform & CI/CD': 'Kubernetes, GitOps (Argo CD, Kargo), GitHub Actions, Docker, Terraform, Cosign',
   'Cloud (AWS)': 'IAM, IRSA, EKS, ECS, EC2, Lambda, RDS, S3, SQS, ALB',
   Security: 'OAuth2, OpenID Connect, API gateway auth, least-privilege IAM, key rotation, supply-chain security',
   'Distributed Systems': 'NATS JetStream, event-driven architecture, transactional outbox, PostgreSQL, Redis',
-  Languages: 'Go, TypeScript, Ruby, Python · Node.js, NestJS, Ruby on Rails',
+  Languages: 'Go, TypeScript, Ruby, Python · Node.js, NestJS, React, Next.js, GraphQL, Ruby on Rails',
 }
 
 export const resumeExperiences = [
@@ -78,8 +78,10 @@ export const resumeExperiences = [
     company: 'Vodafone',
     location: 'Accra, Ghana',
     period: 'Aug 2021 – Feb 2023 · Contract',
-    bullets: ['Maintained the microservices behind the TOBi assistant and set up SLO-based alerting'],
-    technologies: 'Node.js, TypeScript, AWS',
+    bullets: [
+      'Re-architected the TOBi assistant engine across SMS, WhatsApp and web; optimised Node.js services and PostgreSQL queries for peak traffic',
+    ],
+    technologies: 'Node.js, TypeScript, PostgreSQL, AWS',
   },
   {
     title: 'Software Developer',

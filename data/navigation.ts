@@ -56,7 +56,7 @@ export const socialLinks: SocialLink[] = [
   { icon: Mail, href: 'mailto:mike@attara.dev', label: 'Email' },
 ]
 
-export const focusAreas = ['Platform Engineering', 'Cloud Security', 'Distributed Systems']
+export const focusAreas = ['Software Engineering', 'Platform Engineering', 'Cloud Security']
 
 export const quickFacts = [
   {
@@ -69,6 +69,6 @@ export const quickFacts = [
   },
   {
     label: 'Focus',
-    value: 'Platform reliability, cloud security, developer experience',
+    value: 'Backend systems, platform reliability, cloud security, developer experience',
   },
 ]

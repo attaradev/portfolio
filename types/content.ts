@@ -54,7 +54,8 @@ export interface Experience {
   period: string
   employmentType?: 'Full-time' | 'Contract' | 'Part-time' | 'Freelance' | 'Internship'
   description: string
-  impact: string
+  /** Verified outcome, shown as a callout; omit rather than estimate. */
+  impact?: string
   highlights: string[]
   skills: string[]
   current?: boolean

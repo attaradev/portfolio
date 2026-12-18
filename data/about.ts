@@ -4,83 +4,89 @@ import type { HighlightStat, ExpertiseArea, WorkingPrinciple, CommunityHighlight
 export const highlightStats: HighlightStat[] = [
   {
     icon: Cpu,
-    label: 'Core tools',
-    value: 'AWS • K8s',
-    description: 'Kubernetes, Terraform, and CI/CD in production — with Rails, NestJS, and Go services on top.',
+    label: 'Day to day',
+    value: 'AWS · K8s',
+    description: 'Kubernetes, Terraform and CI/CD, with Rails, NestJS and Go services running on top.',
   },
   {
     icon: Globe2,
     label: 'Community',
     value: 'AWS CB',
-    description: 'AWS Community Builder (Security). Facilitator with GDG Accra, DjangoGirls, and RailsGirls.',
+    description: 'AWS Community Builder (Security). Workshops with GDG Accra, DjangoGirls and RailsGirls.',
   },
 ]
 
 export const expertiseAreas: ExpertiseArea[] = [
   {
-    icon: Code,
-    title: 'Backend Systems',
-    description:
-      'Distributed systems that stay up. Microservices, event-driven patterns, APIs designed for the long haul.',
-    topics: ['Microservices', 'Event-Driven', 'API Design', 'Data Modeling'],
-  },
-  {
     icon: Zap,
-    title: 'Platform & DevOps',
-    description: 'CI/CD, containers, infrastructure as code. The automation layer that makes teams faster.',
-    topics: ['Kubernetes', 'Docker', 'CI/CD', 'AWS', 'Terraform'],
+    title: 'Platform and DevOps',
+    description:
+      'Infrastructure as code, container platforms, CI/CD and observability. The parts of the stack every team relies on and nobody wants to babysit.',
+    topics: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'GitHub Actions', 'Grafana'],
   },
   {
     icon: Lightbulb,
-    title: 'Cloud Security',
+    title: 'Cloud security',
     description:
-      'Least-privilege IAM, OIDC auth, PII-safe data workflows, and supply-chain auditing. Security as guardrails, not gates.',
-    topics: ['IAM', 'OIDC', 'PII Handling', 'Supply-Chain Security'],
+      'Least-privilege IAM, OIDC federation for CI, PII handling and supply-chain checks. I prefer guardrails in the platform to checklists in a review.',
+    topics: ['IAM', 'OIDC', 'PII handling', 'Supply chain'],
+  },
+  {
+    icon: Code,
+    title: 'Backend and distributed systems',
+    description:
+      'Services, APIs and messaging that hold up when traffic or a dependency misbehaves: idempotency, retries, outbox, dead-letter queues.',
+    topics: ['Event-driven', 'NATS JetStream', 'PostgreSQL', 'API design'],
   },
   {
     icon: Users,
-    title: 'Engineering Leadership',
-    description: 'Growing engineers, aligning teams, shipping while maintaining quality and sanity.',
-    topics: ['Mentorship', 'Architecture Reviews', 'Code Review', 'RFCs'],
+    title: 'Leading and mentoring',
+    description: 'Design reviews, RFCs and code review, and helping newer engineers get confident in production.',
+    topics: ['Mentoring', 'RFCs', 'Code review', 'Architecture reviews'],
   },
 ]
 
 export const workingPrinciples: WorkingPrinciple[] = [
   {
     icon: Target,
-    title: 'Business first',
-    description: 'Engineering serves outcomes. I start with the constraint, not the technology.',
+    title: 'Start from the constraint',
+    description: 'What has to be true for the business? I pick tools after I understand that, not before.',
   },
   {
     icon: Sparkles,
-    title: 'Built for 3 AM',
-    description: 'Every system I ship, I ask: "What happens when this breaks at 3 AM?" Then I build accordingly.',
+    title: 'Plan for 3 AM',
+    description: 'Before I ship something I ask what happens when it breaks at night, and who gets paged.',
   },
   {
     icon: Users,
-    title: 'Leave it better',
-    description: "Code, docs, people. The goal is a team that's stronger after I leave than when I arrived.",
+    title: 'Make the safe path the easy one',
+    description: 'If the secure or reliable option takes extra effort, people will skip it. So I make it the default.',
+  },
+  {
+    icon: Target,
+    title: 'Leave it easier to run',
+    description: 'Docs, runbooks and simpler systems. The next engineer should have a better time than I did.',
   },
 ]
 
 export const communityHighlights: CommunityHighlight[] = [
   {
     // TODO(mike): add your Community Builder cohort year
-    title: 'AWS Community Builder — Security',
-    description:
-      'Selected member of the AWS Community Builders program in the Security category, sharing cloud security practices with the builder community.',
+    title: 'AWS Community Builder, Security',
+    description: 'Member of the AWS Community Builders program in the Security category.',
   },
   {
     title: 'Workshop facilitator',
-    description: 'DjangoGirls, RailsGirls, university programs. Hands-on teaching for engineers breaking in.',
+    description:
+      'DjangoGirls, RailsGirls and university programmes: hands-on sessions for people getting into software.',
   },
   {
     title: 'Speaker',
-    description: 'GDG Accra, FOSUniverse. Talks on architecture, operations, and building engineering culture.',
+    description: 'GDG Accra and FOSUniverse, on architecture, operations and engineering culture.',
   },
   {
     title: 'Writer',
-    description: "Field notes at blog.attara.dev. What I've learned building systems that matter.",
+    description: 'Posts on cloud security, testing and architecture at blog.attara.dev.',
   },
 ]
 
@@ -171,17 +177,17 @@ export const earnedCertifications = certifications.filter((cert) => cert.status 
 
 export const aboutBio = {
   intro:
-    "I started in a classroom, teaching science and mathematics. Explaining complex ideas to people who hadn't seen them before. That's still how I approach engineering: clear thinking, clear communication, systems that make sense to the next person.",
+    "I started out teaching science and ICT in Ghana. The job was taking something complicated and making it make sense. I still think that's most of engineering.",
   paragraph1:
-    "I've spent years building backend systems where failure isn't abstract. Fintech transaction processing, AI assistants serving millions, KYC workflows where getting it wrong means compliance violations. The common thread: systems that need to work, stay up, and remain understandable as they scale.",
+    "I moved into software in 2019 and spent the next few years on backend work: Vodafone's AI assistant, then the payments core at Wewire, a cross-border B2B fintech. Wallets, KYC, reconciliation, transaction services carrying $2M+ a month. That's where I learned to care about idempotency, audit trails and what happens when a webhook arrives twice.",
   paragraph2:
-    'My tools: AWS, Kubernetes, Terraform, and Go on the platform side; Ruby on Rails, NestJS, and PostgreSQL for services; NATS.io for event-driven architectures. Security threads through all of it — least-privilege access, PII-safe data handling, supply-chain hygiene. Tools change; what stays constant is caring about the humans who operate these systems and the users who depend on them.',
+    "Now I work on the layer underneath. At Purple Wave Auction I own platform reliability and developer experience: infrastructure on AWS and Kubernetes, deployment pipelines, observability, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too.",
   paragraph3:
-    'Outside work, I teach. DjangoGirls, RailsGirls, GDG Accra, university workshops. The industry gave me a lot; I try to give some back.',
+    'Outside work I run workshops with DjangoGirls, RailsGirls and GDG Accra. The industry gave me a lot; this is how I give some back.',
   blogLink: {
     text: 'blog.attara.dev',
     url: 'https://blog.attara.dev',
-    context: 'I write about what I learn at',
-    continuation: ': architecture decisions, operational lessons, leadership notes.',
+    context: 'I write at',
+    continuation: ': cloud security, testing, and architecture decisions.',
   },
 }

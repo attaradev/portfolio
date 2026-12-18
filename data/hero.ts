@@ -1,9 +1,9 @@
 import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 
 export const heroContent = {
-  headline: 'Secure, resilient cloud platforms that let teams ship with confidence.',
+  headline: 'I build the platform product teams ship on.',
   subheadline:
-    'I build the infrastructure, delivery pipelines, and event-driven systems behind high-stakes products — on AWS and Kubernetes, with security designed in from the start.',
+    'Infrastructure, delivery pipelines and security guardrails on AWS and Kubernetes. I spent years building payment and backend systems before moving to platform work, so I build with the people who run production in mind.',
 }
 
 export const heroCtas = {
@@ -20,46 +20,46 @@ export const heroCtas = {
 export const proofStats: ProofStat[] = [
   {
     value: '$2M+',
-    label: 'Monthly Volume',
-    context: 'Processed by transaction systems I architected',
+    label: 'Monthly volume',
+    context: 'Through the payment services I built at Wewire, at 99.9% uptime',
   },
   {
-    value: '3',
-    label: 'AWS Certifications',
-    context: 'Solutions Architect, Developer, Cloud Practitioner · 2 Professional in progress',
+    value: '22k+',
+    label: 'RubyGems downloads',
+    context: 'JetStream Bridge, my outbox/inbox library for NATS',
+  },
+  {
+    value: '4',
+    label: 'Cloud certifications',
+    context: 'AWS Solutions Architect, Developer, Cloud Practitioner · Kubernetes KCNA',
   },
   {
     value: 'AWS CB',
     label: 'Community Builder',
-    context: 'Security category, current cohort',
-  },
-  {
-    value: '3',
-    label: 'Package Registries',
-    context: 'Open source shipped to Homebrew, RubyGems, and npm',
+    context: 'Security category',
   },
 ]
 
 export const whatIDo: WhatIDo[] = [
   {
-    title: 'Platform Engineering & DevOps',
+    title: 'Platform and delivery',
     description:
-      'Golden-path tooling, CI/CD pipelines, and infrastructure as code on AWS and Kubernetes. I build the internal platforms that make engineering teams faster and happier.',
+      'Infrastructure as code, CI/CD and observability on AWS and Kubernetes. The goal is a deploy path engineers trust and rarely have to think about.',
   },
   {
-    title: 'Cloud Security',
+    title: 'Cloud security',
     description:
-      'Least-privilege IAM, OIDC-based auth, PII-safe data handling, and supply-chain auditing. Security that ships as reusable guardrails, not gate reviews.',
+      'Least-privilege IAM, OIDC instead of long-lived keys, and production data kept off laptops. I build these into the defaults so nobody has to remember them.',
   },
   {
-    title: 'Event-Driven Architecture',
+    title: 'Event-driven systems',
     description:
-      'Decoupling monoliths using Outbox patterns and reliable messaging. Systems that survive network partitions, handle spikes gracefully, and process every message exactly once.',
+      'Transactional outbox, idempotent consumers and dead-letter queues on NATS JetStream. I maintain two open-source libraries for this.',
   },
   {
-    title: 'Resilient Payment Infrastructure',
+    title: 'Payment backends',
     description:
-      'Ledgers, reconciliation pipelines, and wallet systems. Built with deep observability and idempotent patterns so you never worry about double-spending or lost transactions.',
+      'Wallets, KYC flows and reconciliation. I built these at Wewire, where a lost or duplicated transaction is a finance problem, not a bug report.',
   },
 ]
 
@@ -75,7 +75,7 @@ export const featuredProject: FeaturedProject = {
     'Ships via Homebrew, deb/rpm/apk, and Go install',
   ],
   whyItMatters:
-    'Seeding staging environments with production dumps is how customer data ends up on laptops. Ditto makes the safe path the fast path — scrubbed, disposable, and provisioned in seconds.',
+    'Copying production dumps into staging is how customer data ends up on laptops. Ditto makes the safe option the quick one: scrubbed, disposable and ready in seconds.',
   links: [
     { label: 'GitHub', href: 'https://github.com/attaradev/ditto' },
     { label: 'All Projects', href: '/projects' },
@@ -83,9 +83,9 @@ export const featuredProject: FeaturedProject = {
 }
 
 export const closingCta = {
-  heading: "Let's build something reliable.",
+  heading: 'Hiring for platform or infrastructure work?',
   description:
-    "I'm always glad to talk platform engineering, cloud security, and open source. I read every message and respond within 48 hours.",
+    "I'm open to senior platform, cloud infrastructure and reliability roles, and happy to talk shop about platform engineering, cloud security or open source. I reply within 48 hours.",
   primaryCta: {
     label: 'Get in Touch',
     href: '/contact',

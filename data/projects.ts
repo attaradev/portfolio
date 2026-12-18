@@ -3,7 +3,7 @@ import type { Project, ExternalContribution } from '@/types/content'
 export const projectsIntro = {
   headline: 'Projects',
   description:
-    'Open source I build and maintain — platform tooling, distributed-systems libraries, and security utilities. Everything here is shipped, versioned, and in use.',
+    'Platform tooling, messaging libraries for NATS, and security utilities. The libraries are versioned and published, and JetStream Bridge has passed 22,000 downloads on RubyGems. The smaller tools are working references for patterns I use at work.',
 }
 
 export const projects: Project[] = [
@@ -11,7 +11,7 @@ export const projects: Project[] = [
     name: 'Ditto',
     tagline: 'Ephemeral database copies with real schema, real data shape, and no shared state',
     description:
-      'A Go CLI and shared-host service that gives every developer and CI job a disposable copy of production-shaped data. PII scrubbing is baked into the dump step, access is secured with OIDC or static tokens, and a warm copy pool keeps provisioning down to seconds. The goal: keep real production data out of laptops and CI logs entirely.',
+      'A Go CLI and shared-host service that gives every developer and CI job its own disposable copy of production-shaped data. PII is scrubbed when the dump is taken, access uses OIDC or static tokens, and a warm pool of copies keeps provisioning to seconds. The point is to keep real customer data off laptops and out of CI logs.',
     language: 'Go',
     tags: ['Developer Experience', 'Data Security', 'PII Scrubbing', 'OIDC', 'Docker', 'CI/CD'],
     repoUrl: 'https://github.com/attaradev/ditto',
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     name: 'JetStream Bridge',
     tagline: 'Exactly-once NATS JetStream pipelines for Rails',
     description:
-      'A production-ready bridge implementing the transactional outbox and idempotent inbox patterns for Ruby on Rails — with dead-letter queues, overlap-safe stream provisioning, and mock NATS for infrastructure-free tests. Documented down to a least-privilege permissions guide for locked-down NATS deployments.',
+      'Transactional outbox and idempotent inbox for Ruby on Rails on NATS JetStream, with dead-letter queues, overlap-safe stream provisioning and a mock NATS for tests that need no infrastructure. It includes a least-privilege permissions guide for locked-down NATS deployments. 44 releases and 22,000+ RubyGems downloads.',
     language: 'Ruby',
     tags: ['Event-Driven', 'Outbox Pattern', 'Exactly-Once', 'Rails', 'NATS'],
     repoUrl: 'https://github.com/attaradev/jetstream_bridge',
@@ -85,8 +85,7 @@ export const projects: Project[] = [
   {
     name: 'Dotfiles',
     tagline: 'Reproducible macOS setup with security-conscious defaults',
-    description:
-      'Version-controlled machine setup with hardened defaults, quality CI, and one-command reproducible installs. The same care applied to production infrastructure, applied to the workstation.',
+    description: 'My macOS setup in version control: hardened defaults, CI on every change, and a one-command install.',
     language: 'Shell',
     tags: ['Automation', 'Security Defaults', 'CI'],
     repoUrl: 'https://github.com/attaradev/dotfiles',

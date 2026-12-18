@@ -69,15 +69,15 @@ export const focusAreas = ['Platform Engineering', 'Cloud Security', 'Distribute
 
 export const quickFacts = [
   {
-    label: 'Current',
+    label: 'Now',
     value: 'Platform Engineer · Purple Wave Auction',
   },
   {
-    label: 'Timezone',
-    value: 'GMT · Remote globally',
+    label: 'Based',
+    value: 'Accra · GMT · Remote',
   },
   {
-    label: 'Focus',
-    value: 'Platform reliability, cloud security, developer experience',
+    label: 'Open to',
+    value: 'Senior platform, infrastructure and reliability roles',
   },
 ]

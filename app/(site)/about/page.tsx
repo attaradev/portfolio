@@ -2,9 +2,9 @@ import { createMetadata } from '@/lib/metadata'
 import About from '@/components/about'
 
 export const metadata = createMetadata({
-  title: 'About Mike Attara — Cloud & Platform Engineering, Security, Leadership',
+  title: 'About Mike Attara — Platform Engineer',
   description:
-    'Cloud platforms, security engineering, event-driven architecture, and mentorship. 4× certified, AWS Community Builder (Security). Open source maintainer.',
+    'From teaching science to payment systems to platform engineering. How I work, what I know well, and the certifications behind it.',
   path: '/about',
   type: 'profile',
 })

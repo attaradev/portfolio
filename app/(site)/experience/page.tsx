@@ -2,9 +2,9 @@ import { createMetadata } from '@/lib/metadata'
 import Experience from '@/components/experience'
 
 export const metadata = createMetadata({
-  title: 'Experience — Mike Attara | Platform Engineering, Cloud, Fintech',
+  title: 'Experience — Mike Attara | Platform Engineer',
   description:
-    'Platform engineering, transaction systems, and event-driven platforms. Purple Wave Auction, Wewire Africa, Vodafone.',
+    "Platform engineering at Purple Wave Auction, payment systems at Wewire, Vodafone's AI assistant, and three years teaching before that.",
   path: '/experience',
   type: 'profile',
 })

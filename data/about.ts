@@ -150,8 +150,18 @@ export const certifications: Certification[] = [
   {
     title: 'ALX Cybersecurity',
     issuer: 'ALX Africa',
+    year: '2026',
     kind: 'certificate',
     status: 'completed',
+    verifyUrl: 'https://savanna.alxafrica.com/certificates/3EXMZS2FTh',
+  },
+  {
+    title: 'ALX ProDev Backend',
+    issuer: 'ALX Africa',
+    year: '2025',
+    kind: 'certificate',
+    status: 'completed',
+    verifyUrl: 'https://savanna.alxafrica.com/certificates/C9nESpN8cm',
   },
   {
     title: 'Google IT Support Professional Certificate',

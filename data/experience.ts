@@ -41,7 +41,7 @@ export const experiences: Experience[] = [
       'I build the shared platform the product teams ship on: sign-in for every service, delivery pipelines and access on AWS and Kubernetes.',
     highlights: [
       'Moved services onto one OAuth2/OIDC sign-in, checked at the API gateway and rolled out route by route.',
-      'Built signing-key rotation that runs in every environment without restarts.',
+      'Built signing-key rotation that runs in every environment without manual restarts.',
       'Built shared CI with keyless image signing, and GitOps promotion from QA to production.',
     ],
     skills: ['Kubernetes', 'AWS', 'Argo CD', 'GitHub Actions', 'OAuth2/OIDC', 'Go', 'TypeScript'],

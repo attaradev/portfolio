@@ -104,6 +104,8 @@ export interface ContactHighlight {
 interface PageSection {
   id: string
   label: string
+  /** A page of its own, instead of an in-page anchor. */
+  href?: string
 }
 
 export interface NavItem {
@@ -153,7 +155,6 @@ export interface CaseStudy {
   context: string
   problem: string[]
   constraints: string[]
-  role: string
   approach: {
     phase: string
     title: string

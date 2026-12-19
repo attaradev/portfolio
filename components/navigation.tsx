@@ -72,18 +72,20 @@ function NavRow({ item, index, isActive, variant, onNavigate }: NavRowProps) {
 
 /** In-page sections of the current route, highlighting the one being read. */
 function SectionList({ item, activeSection }: { item: NavItem; activeSection: string | null }) {
+  const pathname = normalise(usePathname())
   return (
     <ul
       className="mt-1 mb-3 ml-[2.4rem] space-y-0.5 border-l border-sidebar-border"
       aria-label={`${item.label} sections`}
     >
       {item.sections?.map((section) => {
-        const current = activeSection === section.id
+        const current = section.href ? pathname === section.href : activeSection === section.id
+        const Anchor = section.href ? Link : 'a'
         return (
           <li key={section.id}>
-            <a
-              href={`#${section.id}`}
-              aria-current={current ? 'location' : undefined}
+            <Anchor
+              href={section.href ?? `#${section.id}`}
+              aria-current={current ? (section.href ? 'page' : 'location') : undefined}
               data-state={current ? 'active' : 'inactive'}
               className={cn(
                 '-ml-px block border-l py-1 pl-3 text-[0.8125rem] leading-snug transition-colors duration-150',
@@ -93,7 +95,7 @@ function SectionList({ item, activeSection }: { item: NavItem; activeSection: st
               )}
             >
               {section.label}
-            </a>
+            </Anchor>
           </li>
         )
       })}
@@ -101,11 +103,21 @@ function SectionList({ item, activeSection }: { item: NavItem; activeSection: st
   )
 }
 
+/** The nav item for this path, including pages nested under it (a case study under Case Studies). */
+function findActiveItem(pathname: string) {
+  return NAV_ITEMS.find((item) => item.href === pathname || (item.href !== '/' && pathname.startsWith(`${item.href}/`)))
+}
+
+/** Ids of the item's in-page sections, the ones the scroll spy tracks. */
+function anchorIds(item: NavItem | undefined) {
+  return item?.sections?.filter((section) => !section.href).map((section) => section.id) ?? []
+}
+
 function NavList({ onNavigate, variant }: { onNavigate: () => void; variant: NavVariant }) {
   const pathname = normalise(usePathname())
-  const activeItem = NAV_ITEMS.find((item) => item.href === pathname)
+  const activeItem = findActiveItem(pathname)
   const showSections = variant === 'sidebar' && Boolean(activeItem?.sections?.length)
-  const activeSection = useScrollSpy(activeItem?.sections?.map((s) => s.id) ?? [], showSections)
+  const activeSection = useScrollSpy(anchorIds(activeItem), showSections)
 
   return (
     <ol className="space-y-0.5">

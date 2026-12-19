@@ -1,7 +1,8 @@
 import Link from 'next/link'
 
 import { heroContent, heroCtas, proofStats, whatIDo, featuredProject, closingCta } from '@/data/hero'
-import { caseStudies } from '@/data/case-studies'
+import { caseStudies, caseStudiesIntro } from '@/data/case-studies'
+import { CaseList } from '@/components/case-studies'
 import { quickFacts } from '@/data/navigation'
 import { posts } from '@/data/writing'
 import { profile } from '@/data/profile'
@@ -93,8 +94,8 @@ function SelectedWork() {
     <Section
       id="selected-work"
       index="02 — Case studies"
-      title="Selected work"
-      description="Problems I solved, and how."
+      title="Some problems solved in depth"
+      description={caseStudiesIntro.description}
       aside={
         <Link
           href="/case-studies"
@@ -105,27 +106,7 @@ function SelectedWork() {
         </Link>
       }
     >
-      <ol className="border-t border-border">
-        {caseStudies.slice(0, 4).map((study, i) => (
-          <li key={study.id} className="border-b border-border">
-            <Link
-              href={`/case-studies#${study.id}`}
-              className="group grid gap-x-8 gap-y-2 py-6 transition-colors duration-150 sm:grid-cols-[3rem_1fr_auto] sm:py-7"
-            >
-              <span className="font-mono text-[0.6875rem] text-faint tabular sm:pt-1.5">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span>
-                <span className="block text-lg font-medium tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent-text">
-                  {study.title}
-                </span>
-                <span className="mt-1.5 block leading-relaxed text-muted-foreground">{study.outcome}</span>
-              </span>
-              <ArrowNudge className="hidden text-faint group-hover:text-foreground sm:mt-1.5 sm:block" />
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <CaseList studies={caseStudies.slice(0, 4)} />
     </Section>
   )
 }

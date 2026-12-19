@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next'
 
 export const dynamic = 'force-static'
 
+import { caseStudies } from '@/data/case-studies'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.attara.dev'
   // Fixed date, updated on meaningful content changes — new Date() would claim
@@ -53,5 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  return staticRoutes
+  const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((study) => ({
+    url: `${baseUrl}/case-studies/${study.id}`,
+    lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
+  return [...staticRoutes, ...caseStudyRoutes]
 }

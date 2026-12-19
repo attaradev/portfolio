@@ -13,7 +13,6 @@ import {
 import type { Certification } from '@/types/content'
 import { ArrowNudge } from '@/components/ui/button'
 import { frame, PageHeader, Section } from '@/components/ui/layout'
-import { RowList } from '@/components/ui/list'
 import { Eyebrow, Tag } from '@/components/ui/typography'
 
 function Story() {
@@ -67,7 +66,25 @@ function Story() {
 function Principles() {
   return (
     <Section id="principles" index="01 — Principles" title="How I work">
-      <RowList items={workingPrinciples} titleWidth="12rem" />
+      <ol className="-mb-8 grid gap-x-12 sm:grid-cols-2">
+        {workingPrinciples.map((principle, i) => (
+          <li key={principle.title} className="group relative border-t border-border pt-6 pb-8">
+            <span
+              aria-hidden="true"
+              className="absolute -top-px left-0 h-px w-10 bg-accent transition-[width] duration-300 ease-out group-hover:w-full motion-reduce:transition-none"
+            />
+            <span aria-hidden="true" className="font-mono text-sm text-accent-text">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 className="mt-3 text-xl font-semibold tracking-[-0.015em] text-balance text-foreground">
+              {principle.title}
+            </h3>
+            <p className="mt-2.5 max-w-[42ch] leading-relaxed text-pretty text-muted-foreground">
+              {principle.description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </Section>
   )
 }
@@ -103,21 +120,32 @@ function Expertise() {
 function Community() {
   return (
     <Section id="community" index="03 — Community" title="Community">
-      <figure className="mb-10">
-        <div className="relative aspect-3/2 overflow-hidden rounded-lg border border-border bg-muted">
-          <Image
-            src="/images/pycon.jpg"
-            alt="Mike Attara working on a laptop at a PyCon Ghana workshop"
-            fill
-            sizes="(min-width: 1024px) 48rem, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <figcaption className="mt-3 text-[0.8125rem] text-muted-foreground">
-          At a PyCon Ghana workshop. Photo: PyCon Ghana.
-        </figcaption>
-      </figure>
-      <RowList items={communityHighlights} />
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <figure>
+          <div className="relative aspect-3/2 overflow-hidden rounded-lg border border-border bg-muted lg:aspect-4/5">
+            <Image
+              src="/images/pycon.jpg"
+              alt="Mike Attara working on a laptop at a PyCon Ghana workshop"
+              fill
+              sizes="(min-width: 1024px) 24rem, 100vw"
+              className="object-cover object-[65%_center]"
+            />
+          </div>
+          <figcaption className="mt-3 text-[0.8125rem] text-muted-foreground">
+            At a PyCon Ghana workshop. Photo: PyCon Ghana.
+          </figcaption>
+        </figure>
+        <ul className="self-start border-t border-border">
+          {communityHighlights.map((item) => (
+            <li key={item.title} className="border-b border-border py-5">
+              <h3 className="font-semibold tracking-[-0.01em] text-foreground">{item.title}</h3>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   )
 }

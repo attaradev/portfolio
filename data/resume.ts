@@ -73,7 +73,6 @@ export const resumeExperiences = [
     technologies: 'Java, Spring Boot, Python',
   },
   {
-    // TODO(mike): confirm how this contract ran alongside Wewire from Dec 2022
     title: 'Software Engineer',
     company: 'Vodafone',
     location: 'Accra, Ghana',

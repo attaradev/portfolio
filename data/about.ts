@@ -1,4 +1,4 @@
-import { Code, Cpu, Lightbulb, Sparkles, Target, Users, Zap } from 'lucide-react'
+import { Code, Cpu, Lightbulb, Users, Zap } from 'lucide-react'
 import type { HighlightStat, ExpertiseArea, WorkingPrinciple, CommunityHighlight, Certification } from '@/types/content'
 
 export const highlightStats: HighlightStat[] = [
@@ -42,24 +42,20 @@ export const expertiseAreas: ExpertiseArea[] = [
 
 export const workingPrinciples: WorkingPrinciple[] = [
   {
-    icon: Target,
     title: 'Start from the constraint',
-    description: 'What does the business need to be true? I choose tools once I understand that, not before.',
+    description: 'What does the business need to be true? I pick tools only once I know.',
   },
   {
-    icon: Sparkles,
     title: 'Plan for 3 AM',
-    description: 'Before I ship something I ask what happens when it breaks at night, and who gets paged.',
+    description: 'Before I ship, I ask what happens when it breaks at night, and who will find out.',
   },
   {
-    icon: Users,
     title: 'Make the safe path the easy one',
-    description: 'If the secure or reliable option takes extra effort, people will skip it. So I make it the default.',
+    description: 'If the secure or reliable option takes extra effort, people skip it. So I make it the default.',
   },
   {
-    icon: Target,
     title: 'Leave it easier to run',
-    description: 'Docs, runbooks and simpler systems. The next engineer should have a better time than I did.',
+    description: 'Clear docs and simpler systems, so the next engineer has a better time than I did.',
   },
 ]
 

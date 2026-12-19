@@ -26,7 +26,6 @@ export interface ExpertiseArea {
 }
 
 export interface WorkingPrinciple {
-  icon: LucideIcon
   title: string
   description: string
 }

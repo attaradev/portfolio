@@ -10,7 +10,7 @@ export const projects: Project[] = [
     name: 'Ditto',
     tagline: 'A disposable copy of your database for every developer and CI job',
     description:
-      'A Go CLI and shared host that gives each developer and CI job its own copy of production-shaped data. Personal data is scrubbed when the dump is taken, access uses OIDC or tokens, and a pool of warm copies is kept ready. The point is to keep real customer data off laptops and out of CI logs.',
+      'A Go CLI and shared host that restores isolated copies from production-shaped data, so real customer data stays off laptops and out of CI logs.',
     language: 'Go',
     tags: ['Developer Experience', 'Data Security', 'PII Scrubbing', 'OIDC', 'Docker', 'CI/CD'],
     repoUrl: 'https://github.com/attaradev/ditto',
@@ -19,15 +19,14 @@ export const projects: Project[] = [
       'Personal data scrubbed at dump time, before any copy is made',
       'The shared host keeps dumps fresh and refills warm copies on its own',
       'OIDC or token auth for team hosts',
-      'Builds for macOS and Linux, a Homebrew tap, and SDKs in three languages',
     ],
     featured: true,
   },
   {
     name: 'JetStream Bridge',
-    tagline: 'Reliable NATS JetStream messaging for Rails',
+    tagline: 'Reliable NATS messaging for Rails',
     description:
-      'A transactional outbox and idempotent inbox for Rails apps on NATS JetStream, with dead-letter queues, stream setup that checks for overlapping subjects, and a mock NATS so tests need no infrastructure. A guide covers running it with least-privilege NATS permissions.',
+      'Built on NATS JetStream, with dead-letter queues, stream setup that checks for overlapping subjects, and a mock NATS so tests need no infrastructure.',
     language: 'Ruby',
     tags: ['Event-Driven', 'Outbox Pattern', 'Idempotency', 'Rails', 'NATS'],
     repoUrl: 'https://github.com/attaradev/jetstream_bridge',
@@ -41,8 +40,7 @@ export const projects: Project[] = [
   {
     name: 'NatsPubsub',
     tagline: 'Declarative pub/sub for NATS JetStream in Ruby and TypeScript',
-    description:
-      'Publish and subscribe across Ruby and TypeScript on NATS JetStream: durable pull consumers with backoff, dead-letter queues, middleware, wildcard topics and automatic stream setup. Packages on RubyGems and npm, with a documentation site.',
+    description: 'Durable pull consumers, middleware, wildcard topics and automatic stream setup.',
     language: 'Ruby · TypeScript',
     tags: ['Messaging', 'Distributed Systems', 'Cross-Language', 'NATS'],
     repoUrl: 'https://github.com/attaradev/nats-pubsub',
@@ -58,7 +56,7 @@ export const projects: Project[] = [
     name: 'AV Scanner',
     tagline: 'Checks GitHub organisations for a supply-chain compromise',
     description:
-      'A security CLI I wrote after the 2026 axios npm supply-chain attack. It checks commits and pull requests across chosen repos, whole organisations or filtered groups, flags known-bad versions and indicators of compromise, and writes a dated Markdown report with first-seen dates, risk levels and fixes.',
+      'A security CLI I wrote after the 2026 axios npm supply-chain attack. It flags known-bad versions and indicators of compromise in commits and pull requests, with first-seen dates and risk levels.',
     language: 'Python',
     tags: ['Security', 'Supply Chain', 'Incident Response', 'GitHub'],
     repoUrl: 'https://github.com/attaradev/av-scanner',
@@ -72,7 +70,7 @@ export const projects: Project[] = [
     name: 'ScribeCloud',
     tagline: 'A serverless translation service on AWS, all in Terraform',
     description:
-      'Terraform modules for S3, Lambda, IAM and API Gateway with a Cognito JWT authorizer, and a CLI that handles Cognito sign-in and caches tokens. A small, complete example of least-privilege IAM and managed sign-in on AWS.',
+      'Modules for S3, Lambda, IAM and API Gateway, and a CLI that handles Cognito sign-in and caches tokens. A small, complete example of least-privilege IAM and managed sign-in on AWS.',
     language: 'Terraform · HCL',
     tags: ['AWS', 'Terraform', 'IAM', 'Cognito', 'Serverless'],
     repoUrl: 'https://github.com/attaradev/scribecloud',
@@ -84,8 +82,7 @@ export const projects: Project[] = [
   {
     name: 'Dotfiles',
     tagline: 'My macOS setup, reproducible and secure by default',
-    description:
-      'My macOS setup in version control: hardened defaults, a one-command install, and CI that tests it on every change.',
+    description: 'Everything lives in version control and installs with one command.',
     language: 'Shell',
     tags: ['Automation', 'Security Defaults', 'CI'],
     repoUrl: 'https://github.com/attaradev/dotfiles',
@@ -97,7 +94,7 @@ export const externalContributions: ExternalContribution[] = [
   {
     project: 'floci-io/floci',
     description:
-      "Added an option to turn off k3s's built-in CNI in the emulated EKS cluster, so a real CNI such as Cilium can run. Merged into floci, an open-source local AWS emulator, in 2026.",
+      "In this open-source local AWS emulator, added an option to turn off k3s's built-in CNI in the emulated EKS cluster, so a real CNI such as Cilium can run. Merged 2026.",
     url: 'https://github.com/floci-io/floci/pull/1793',
   },
   {
@@ -118,12 +115,12 @@ export const externalContributions: ExternalContribution[] = [
   },
   {
     project: 'gatsbyjs/gatsby',
-    description: 'Paired with a Gatsby maintainer on breadcrumb navigation for the documentation site. Merged 2019.',
+    description: 'Paired with a maintainer on breadcrumb navigation for the documentation site. Merged 2019.',
     url: 'https://github.com/gatsbyjs/gatsby/pull/15165',
   },
   {
     project: 'react/create-react-app',
-    description: 'Documented why create-react-app installs everything as a dependency. Merged 2019.',
+    description: 'Documented why it installs everything as a dependency. Merged 2019.',
     url: 'https://github.com/react/create-react-app/pull/6082',
   },
   {

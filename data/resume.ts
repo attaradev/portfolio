@@ -14,7 +14,7 @@ export const resumeHeader = {
 }
 
 export const professionalSummary =
-  'Software and platform engineer shipping software since 2019, from web apps to payment systems. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Previously built payment services carrying $2M+ a month at 99.9% uptime. AWS Community Builder (Security), currently building cybersecurity skills.'
+  'Software and platform engineer shipping software since 2019, from web apps to payment systems. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Before that, payment systems at a cross-border B2B fintech. AWS Community Builder (Security), currently building cybersecurity skills.'
 
 // Ordered by the roles this CV targets: software and platform engineering.
 export const coreCompetencies = {

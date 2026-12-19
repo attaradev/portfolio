@@ -19,24 +19,19 @@ export const heroCtas = {
 
 export const proofStats: ProofStat[] = [
   {
-    value: '$2M+',
-    label: 'Monthly volume',
-    context: 'Through the payment services I built at Wewire, at 99.9% uptime',
-  },
-  {
-    value: '15 → 3',
-    label: 'Hours a week',
-    context: 'Manual reconciliation work at Wewire, after I rebuilt it on an event log',
-  },
-  {
     value: '2019',
     label: 'Shipping software since',
-    context: 'Web apps, APIs and payments, now platforms. Three years teaching before that',
+    context: 'From web apps and payment systems to cloud platforms, after three years teaching',
+  },
+  {
+    value: '$2M+',
+    label: 'Monthly volume',
+    context: 'Processed by the payment services I built at Wewire, with 99.9% uptime',
   },
   {
     value: 'AWS',
     label: 'Certified and Community Builder',
-    context: 'Solutions Architect, Developer and Cloud Practitioner. Security category since 2026',
+    context: 'Solutions Architect, Developer and Cloud Practitioner. Community Builder (Security) since 2026',
   },
 ]
 

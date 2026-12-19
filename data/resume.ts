@@ -121,8 +121,7 @@ export const education = {
 }
 
 export const community = [
-  // TODO(mike): add your Community Builder cohort year
-  'AWS Community Builder (Security)',
+  'AWS Community Builder (Security) since 2025',
   'Speaker at GDG Accra and FOSUniverse',
   'Mentor and workshop facilitator: BloomTech, DjangoGirls, RailsGirls',
 ]

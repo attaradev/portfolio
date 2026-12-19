@@ -71,9 +71,8 @@ export const workingPrinciples: WorkingPrinciple[] = [
 
 export const communityHighlights: CommunityHighlight[] = [
   {
-    // TODO(mike): add your Community Builder cohort year
     title: 'AWS Community Builder, Security',
-    description: 'Member of the AWS Community Builders program in the Security category.',
+    description: 'Member of the AWS Community Builders program in the Security category since 2025.',
   },
   {
     title: 'Workshop facilitator',

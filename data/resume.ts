@@ -88,7 +88,7 @@ export const resumeExperiences = [
     company: 'Freelance',
     location: 'Remote',
     period: 'Sep 2019 – Dec 2022',
-    bullets: ['Shipped 10+ client projects to production on AWS'],
+    bullets: ['Built and deployed client applications on AWS, including Expensify, 3Blocks and KnackApp'],
     technologies: 'React, Node.js, TypeScript, AWS',
   },
 ]

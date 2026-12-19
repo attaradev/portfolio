@@ -78,7 +78,7 @@ export const communityHighlights: CommunityHighlight[] = [
   {
     title: 'Workshop facilitator',
     description:
-      'DjangoGirls, RailsGirls and university programmes: hands-on sessions for people getting into software.',
+      'DjangoGirls, RailsGirls, Yielding Accomplished African Women (a Python and Django track) and university programmes: hands-on sessions for people getting into software.',
   },
   {
     title: 'Speaker',

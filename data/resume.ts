@@ -33,7 +33,7 @@ export const resumeExperiences = [
     period: 'Nov 2025 – Present',
     bullets: [
       'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, giving one place to check issuer and audience; rolled out route by route with no cutover',
-      'Built signing-key rotation that runs on a schedule in every environment without restarts, with alerting if it fails',
+      'Built signing-key rotation that runs on a schedule in every environment without manual restarts, with alerting if it fails',
       'Built shared CI/CD with keyless image signing (Cosign) and GitOps promotion from QA through staging to production',
       'Wrote the decision records and onboarding guides product teams use to adopt the platform',
     ],

@@ -8,7 +8,7 @@ import { slugify } from '@/lib/utils'
 
 const HOME_SECTIONS = [
   { id: 'focus', label: 'What I do' },
-  { id: 'selected-work', label: 'Selected work' },
+  { id: 'selected-work', label: 'Case studies' },
   { id: 'open-source', label: 'Open source' },
   { id: 'writing', label: 'Writing' },
 ]
@@ -37,8 +37,12 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Case Studies',
     href: '/case-studies',
-    description: 'Problems solved in depth',
-    sections: caseStudies.map((study) => ({ id: study.id, label: study.navLabel })),
+    description: 'Some problems solved in depth',
+    sections: caseStudies.map((study) => ({
+      id: study.id,
+      label: study.navLabel,
+      href: `/case-studies/${study.id}`,
+    })),
   },
   {
     label: 'Blog',

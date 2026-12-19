@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'Centralized sign-in',
     title: 'Every service checked tokens its own way',
     outcome:
-      'Moving a platform’s services, one route at a time, onto a single sign-in checked at the gateway, with each product team migrating its own services using a shared pattern and guide.',
+      'Giving every service one shared sign-in, checked once at the gateway, while product teams moved their own services over one route at a time.',
     context:
       'A platform runs its services on Kubernetes behind an API gateway, and product teams own their own services. Each service validated tokens in its own way, an older application still owned customer accounts, and an internal employee app needed sign-in through a corporate identity provider.',
     problem: [

@@ -5,7 +5,7 @@ import About from '@/components/about'
 export const metadata = createMetadata({
   title: `About Mike Attara — ${profile.role}`,
   description:
-    'From teaching science and mathematics to backend and platform engineering. How I work, what I know well, and the certifications behind it.',
+    'From teaching science and mathematics to software and platform engineering. How I work, what I know well, and the certifications behind it.',
   path: '/about',
   type: 'profile',
 })

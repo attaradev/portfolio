@@ -84,7 +84,7 @@ export const experiences: Experience[] = [
     employmentType: 'Full-time',
     description: 'Client engineering after the graduate programme.',
     highlights: ['Co-developed an AI-powered article generation tool with Java, Google Workspace APIs and OpenAI.'],
-    skills: ['Java', 'Python', 'OpenAI', 'Testing'],
+    skills: ['Java', 'Python', 'OpenAI', 'Google Workspace APIs'],
   },
   {
     title: 'Software Engineer',
@@ -166,4 +166,4 @@ export const experiences: Experience[] = [
 ]
 
 export const experienceIntro =
-  'Seven years in software, mostly backend and payments, now software and platform engineering. Three years teaching before that.'
+  'Shipping software since 2019, from web apps to payment systems to platforms. Three years teaching before that.'

@@ -7,6 +7,8 @@ const siteUrl = 'https://www.attara.dev'
 
 const KNOWS_ABOUT = [
   'Software Engineering',
+  'Software Architecture',
+  'Frontend Development',
   'Backend Development',
   'Platform Engineering',
   'Cloud Security',

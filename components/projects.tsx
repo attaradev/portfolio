@@ -91,7 +91,7 @@ export default function Projects() {
         id="upstream"
         index="Upstream"
         title="Upstream contributions"
-        description="Changes merged into projects I don't maintain."
+        description="Work merged into projects I don't maintain, from documentation to CI."
       >
         <ul className="border-t border-border">
           {externalContributions.map((contribution) => (

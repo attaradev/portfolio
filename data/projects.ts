@@ -97,7 +97,43 @@ export const externalContributions: ExternalContribution[] = [
   {
     project: 'floci-io/floci',
     description:
-      "Added an option to turn off k3s's built-in CNI in the emulated EKS cluster, so a real CNI such as Cilium can run. Merged into floci, an open-source local AWS emulator.",
+      "Added an option to turn off k3s's built-in CNI in the emulated EKS cluster, so a real CNI such as Cilium can run. Merged into floci, an open-source local AWS emulator, in 2026.",
     url: 'https://github.com/floci-io/floci/pull/1793',
+  },
+  {
+    project: 'CSFrequency/react-firebase-hooks',
+    description: 'Removed duplicated state handling in the hooks by moving cleanup into a finally block. Merged 2021.',
+    url: 'https://github.com/CSFrequency/react-firebase-hooks/pull/166',
+  },
+  {
+    project: 'Expensify/App',
+    description:
+      'GitHub Actions for the release process: an action that marks pull requests as deployed, a manual-review request when an automerge hits a conflict, and caching for node_modules, gems and pods in CI. Merged 2021.',
+    url: 'https://github.com/Expensify/App/pulls?q=is%3Apr+author%3Aattaradev+is%3Amerged',
+  },
+  {
+    project: 'pytest-dev/pytest-nunit',
+    description: "Added each test's docstring as its label in NUnit reports. Merged 2019.",
+    url: 'https://github.com/pytest-dev/pytest-nunit/pull/27',
+  },
+  {
+    project: 'gatsbyjs/gatsby',
+    description: 'Paired with a Gatsby maintainer on breadcrumb navigation for the documentation site. Merged 2019.',
+    url: 'https://github.com/gatsbyjs/gatsby/pull/15165',
+  },
+  {
+    project: 'react/create-react-app',
+    description: 'Documented why create-react-app installs everything as a dependency. Merged 2019.',
+    url: 'https://github.com/react/create-react-app/pull/6082',
+  },
+  {
+    project: 'facebook/docusaurus',
+    description: 'Documentation updates: projects added to the user showcase and an updated logo. Merged 2018–2019.',
+    url: 'https://github.com/meta/docusaurus/pulls?q=is%3Apr+author%3Aattaradev+is%3Amerged',
+  },
+  {
+    project: 'nodejs',
+    description: 'Joined the package-maintenance and website-redesign teams and contributed documentation. 2018–2019.',
+    url: 'https://github.com/search?q=author%3Aattaradev+org%3Anodejs+is%3Apr+is%3Amerged&type=pullrequests',
   },
 ]

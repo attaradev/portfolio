@@ -99,6 +99,7 @@ export const openSource = {
     'JetStream Bridge (Ruby): reliable NATS messaging for Rails, running in production',
     'Ditto (Go): disposable test databases with personal data scrubbed out',
     'floci: upstream change that lets the emulated EKS cluster run a real CNI (merged)',
+    'Earlier contributions: create-react-app, Docusaurus, Gatsby (paired), Expensify App, Node.js',
   ],
   url: 'github.com/attaradev',
 }

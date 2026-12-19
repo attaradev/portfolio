@@ -69,6 +69,6 @@ export const quickFacts = [
   },
   {
     label: 'Focus',
-    value: 'Software end to end, platform reliability, cloud security, developer experience',
+    value: 'Reliable systems, secure defaults, a smooth path to production',
   },
 ]

@@ -337,13 +337,13 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'key-rotation',
     navLabel: 'Key rotation',
-    title: 'Rotating a signing key changed nothing until the service restarted',
+    title: 'New signing keys sat unused until a restart',
     outcome:
       'Automating the weekly change of the key that signs sign-in tokens, so the running service picks up each new key within minutes and nobody gets signed out.',
     context:
-      'A platform’s identity provider signed its access tokens with a private key that was replaced every week. Other services checked those tokens against a published set of public keys (JWKS). A weekly job already created each new key and stored it in the cloud secret store, but a fresh key only mattered once the identity provider started signing with it.',
+      'A platform’s sign-in service signed its tokens with a private key that was replaced every week, and other services checked those tokens against a published list of public keys. A weekly job already created each new key and stored it securely, but a new key only counted once the sign-in service started using it.',
     problem: [
-      'The identity provider read its signing key once, at startup, and kept it in memory, so a rotated key sat unused until the next restart',
+      'The sign-in service read its signing key once, at startup, and kept it in memory, so a rotated key sat unused until the next restart',
       'Rotation ran on a timer on a separate server, which had no way to restart the service running in Kubernetes',
       'The published key set had to carry both the new key and the one still in use, or tokens signed just before a rotation would be rejected',
       'A weekly job gives few chances to notice that something went wrong, and each finished run was cleaned up within an hour, leaving little to look at afterwards',

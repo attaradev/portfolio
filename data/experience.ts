@@ -42,7 +42,6 @@ export const experiences: Experience[] = [
     highlights: [
       'Moved services onto one OAuth2/OIDC sign-in, checked at the API gateway and rolled out route by route.',
       'Built signing-key rotation that runs in every environment without restarts.',
-      'Replaced network calls inside database transactions with an outbox and retried relays.',
       'Built shared CI with keyless image signing, and GitOps promotion from QA to production.',
     ],
     skills: ['Kubernetes', 'AWS', 'Argo CD', 'GitHub Actions', 'OAuth2/OIDC', 'Go', 'TypeScript'],

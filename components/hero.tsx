@@ -50,17 +50,9 @@ function Intro() {
 function ProofStats() {
   return (
     <section aria-label="Track record" className="mb-20 sm:mb-24">
-      <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
-        {proofStats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className={[
-              'py-6 pr-4 sm:py-8',
-              i % 2 === 1 ? 'border-l border-border pl-5 sm:pl-6' : '',
-              i >= 2 ? 'border-t border-border lg:border-t-0' : '',
-              i === 2 ? 'lg:border-l lg:pl-6' : '',
-            ].join(' ')}
-          >
+      <dl className="grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {proofStats.map((stat) => (
+          <div key={stat.label} className="py-6 sm:px-6 sm:py-8 sm:first:pl-0">
             <dt className="sr-only">{stat.label}</dt>
             <dd>
               <span className="block text-3xl font-semibold tracking-[-0.03em] text-foreground tabular sm:text-4xl">

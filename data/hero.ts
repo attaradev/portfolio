@@ -8,8 +8,8 @@ export const heroContent = {
 
 export const heroCtas = {
   primary: {
-    label: 'View projects',
-    href: '/projects',
+    label: 'Read case studies',
+    href: '/case-studies',
   },
   secondary: {
     label: 'Get in touch',

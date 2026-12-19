@@ -20,10 +20,10 @@ export const caseStudiesIntro = {
 export const caseStudies: CaseStudy[] = [
   {
     id: 'central-sign-in',
-    navLabel: 'Central sign-in',
+    navLabel: 'Centralized sign-in',
     title: 'Every service checked tokens its own way',
     outcome:
-      'Moving a platform’s services, route by route, onto one OAuth2 provider checked at the API gateway, with each product team migrating its own services using a shared pattern and guide.',
+      'Moving a platform’s services, one route at a time, onto a single sign-in checked at the gateway, with each product team migrating its own services using a shared pattern and guide.',
     context:
       'A platform runs its services on Kubernetes behind an API gateway, and product teams own their own services. Each service validated tokens in its own way, an older application still owned customer accounts, and an internal employee app needed sign-in through a corporate identity provider.',
     problem: [
@@ -71,7 +71,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'Consistent permissions',
     title: 'A crash could lose what a permission change set off',
     outcome:
-      'Leading the rework of how user changes reach other systems, from architecture review to implementation, so they follow the database commit through retried relays instead of network calls inside open transactions. It shipped behind a flag.',
+      'Leading the rework of how user changes reach other systems, so each change is saved first and then delivered and retried until it lands, instead of being lost when something fails mid-request.',
     context:
       'A platform keeps user and role data in Postgres and access relationships in a separate authorization service. Changing a user also publishes events to other systems and ends that user’s sessions, so a single change has to land in several places.',
     problem: [
@@ -128,7 +128,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'Payment reconciliation',
     title: 'Payment reconciliation kept failing',
     outcome:
-      'Rebuilding reconciliation on an append-only event log, so failures are retried and alerted on instead of fixed by hand by the finance team.',
+      'Rebuilding reconciliation on a permanent record of every payment change, so failures are retried and flagged automatically instead of fixed by hand by finance.',
     context:
       'A payments business ran reconciliation on cron jobs and spreadsheets, and it failed regularly. The finance team spent hours every week fixing records by hand, and engineering had no visibility into stuck transactions.',
     problem: [
@@ -180,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'JetStream Bridge',
     title: 'Events between Rails apps were lost or applied twice',
     outcome:
-      'Building and maintaining JetStream Bridge, an open-source gem that adds a transactional outbox, idempotent inbox and dead-letter queue to NATS JetStream, and putting it into production between two Rails applications.',
+      'Building and maintaining JetStream Bridge, an open-source Ruby gem that saves each event with the change that caused it, applies it once on the other side and sets failures aside, and running it in production between two Rails applications.',
     context:
       'Two Rails applications had to keep shared records in sync over NATS JetStream. A lost or duplicated message meant a wrong or missing record on the other side.',
     problem: [
@@ -281,7 +281,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'Outbound messaging',
     title: 'Account emails could go missing without a trace',
     outcome:
-      'Moving account emails onto one shared, observable path for email and SMS, and making provider failures visible and safe to retry, alongside teammates who hardened the message consumer.',
+      'Moving account emails onto one shared path where every delivery is recorded, so a failed send is either explained or safely retried, alongside teammates who made the message consumer sturdier.',
     context:
       'A platform sends email and SMS through several third-party providers. A shared Go service gives other services one way to send: they publish a versioned message to NATS JetStream, the service validates it against a stored schema, records the delivery and calls the right provider. Some older flows still went through a legacy queue chain that the platform team could not observe.',
     problem: [
@@ -339,7 +339,7 @@ export const caseStudies: CaseStudy[] = [
     navLabel: 'Key rotation',
     title: 'Rotating a signing key changed nothing until the service restarted',
     outcome:
-      'Automating signing-key rotation from start to finish, so a new key reaches the running identity provider within minutes and tokens issued before the change keep working.',
+      'Automating the weekly change of the key that signs sign-in tokens, so the running service picks up each new key within minutes and nobody gets signed out.',
     context:
       'A platform’s identity provider signed its access tokens with a private key that was replaced every week. Other services checked those tokens against a published set of public keys (JWKS). A weekly job already created each new key and stored it in the cloud secret store, but a fresh key only mattered once the identity provider started signing with it.',
     problem: [

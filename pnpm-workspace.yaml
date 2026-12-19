@@ -6,8 +6,12 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
-# Note: eslint-config-next@16 runs on ESLint 10, but eslint-plugin-import, -jsx-a11y and -react
-# have not widened their declared peer range yet, so `pnpm peers check` reports it. Lint is verified to run.
+# eslint-config-next@16 runs on ESLint 10, but eslint-plugin-import, -jsx-a11y and -react
+# have not widened their declared peer range yet. Lint is verified to run on ESLint 10.
+overrides:
+  'eslint-plugin-import>eslint:peer': '^10'
+  'eslint-plugin-jsx-a11y>eslint:peer': '^10'
+  'eslint-plugin-react>eslint:peer': '^10'
 minimumReleaseAgeExclude:
   - jscpd-darwin-arm64@5.4.4
   - jscpd-darwin-x64@5.4.4
@@ -18,3 +22,6 @@ minimumReleaseAgeExclude:
   - jscpd-windows-arm64-msvc@5.4.4
   - jscpd-windows-x64-msvc@5.4.4
   - jscpd@5.4.4
+  - globster@1.0.2
+  - knip@6.57.0
+  - react-hook-form@7.94.0

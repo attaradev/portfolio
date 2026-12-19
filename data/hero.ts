@@ -31,12 +31,12 @@ export const proofStats: ProofStat[] = [
   {
     value: '2019',
     label: 'Shipping software since',
-    context: 'Web apps, APIs and payments, now software and platform engineering. Three years teaching before that',
+    context: 'Web apps, APIs and payments, now platforms. Three years teaching before that',
   },
   {
     value: 'AWS',
     label: 'Certified and Community Builder',
-    context: 'Solutions Architect, Developer and Cloud Practitioner certified. Community Builder (Security) since 2026',
+    context: 'Solutions Architect, Developer and Cloud Practitioner. Security category since 2026',
   },
 ]
 
@@ -67,9 +67,9 @@ export const featuredProject: FeaturedProject = {
   title: 'Ditto',
   tagline: 'A disposable copy of your database for every developer and CI job',
   description:
-    'A Go CLI and shared host that gives each developer and CI job its own copy of production-shaped data. Personal data is scrubbed when the dump is taken, access uses OIDC or tokens, and there are SDKs for Go, Python and TypeScript.',
+    'A Go CLI and shared host that restores isolated copies from production-shaped data, with SDKs for Go, Python and TypeScript.',
   features: [
-    'Personal data scrubbed at dump time, so real customer data never reaches laptops or CI logs',
+    'Personal data scrubbed at dump time, before any copy is made',
     'A pool of warm copies, refilled automatically',
     'OIDC or token auth for shared team hosts',
     'Installs with Homebrew, deb, rpm, apk or go install',

@@ -1,18 +1,12 @@
-import { Code, Cpu, Globe2, Lightbulb, Sparkles, Target, Users, Zap } from 'lucide-react'
+import { Code, Cpu, Lightbulb, Sparkles, Target, Users, Zap } from 'lucide-react'
 import type { HighlightStat, ExpertiseArea, WorkingPrinciple, CommunityHighlight, Certification } from '@/types/content'
 
 export const highlightStats: HighlightStat[] = [
   {
     icon: Cpu,
     label: 'Day to day',
-    value: 'AWS · K8s',
-    description: 'Kubernetes, Terraform and CI/CD, with Rails, NestJS and Go services running on top.',
-  },
-  {
-    icon: Globe2,
-    label: 'Community',
-    value: 'AWS CB',
-    description: 'AWS Community Builder (Security). Workshops with GDG Accra, DjangoGirls and RailsGirls.',
+    value: 'AWS · Kubernetes',
+    description: 'Terraform and CI/CD, with Rails, NestJS and Go services on top.',
   },
 ]
 
@@ -72,7 +66,7 @@ export const workingPrinciples: WorkingPrinciple[] = [
 export const communityHighlights: CommunityHighlight[] = [
   {
     title: 'AWS Community Builder, Security',
-    description: 'Member of the AWS Community Builders program in the Security category since 2026.',
+    description: 'Joined in 2026.',
   },
   {
     title: 'Workshop facilitator',
@@ -194,11 +188,11 @@ export const aboutBio = {
   paragraph2:
     "These days I write software for the layer underneath. At Purple Wave Auction I build the shared platform: one sign-in for every service, deployment pipelines on AWS and Kubernetes, and least-privilege access. Security runs through all of it. I'm an AWS Community Builder in the Security category, and most of my open-source work touches security too. I'm also building my cybersecurity skills beyond the cloud, through the Google and ALX cybersecurity programmes this year.",
   paragraph3:
-    'Outside work I run workshops with DjangoGirls, RailsGirls and GDG Accra. The industry gave me a lot; this is how I give some back.',
+    'Outside work I run workshops and speak at meetups. The industry gave me a lot; this is how I give some back.',
   blogLink: {
     text: 'attara.medium.com',
     url: 'https://attara.medium.com',
-    context: 'I write at',
-    continuation: ': cloud security, testing, and architecture decisions.',
+    context: 'I also write at',
+    continuation: '.',
   },
 }

@@ -68,9 +68,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      'Services authenticate through one provider, with checks enforced at the gateway instead of reimplemented in each service',
-      'Signing keys rotate on a schedule in every environment, without restarts, and the rotation job is monitored',
-      'A new service joins by adding its gateway config, following the onboarding guide, with CI checking the auth wiring',
+      'Rotating a signing key no longer needs a restart',
+      'Onboarding a new service is a config change, checked in CI',
     ],
   },
   {
@@ -127,17 +126,17 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       'With the new path on, no user change calls the authorization service inside a database transaction; a failed sync no longer fails the request, and an integration test shows the relay catching up',
-      'Events and session endings are retried until delivered instead of lost when a process dies after the commit',
-      'Role and permission definitions are validated in CI and released separately from the service',
+      'A crash after the commit no longer loses events or session endings',
+      'Permission definitions can change without a service release',
     ],
   },
   {
     id: 'payment-reconciliation',
     navLabel: 'Payment reconciliation',
     title: 'Rebuilding a Failing Payment Reconciliation System',
-    outcome: 'Cut manual reconciliation work from 15 to 3 hours a week by rebuilding reconciliation on an event log',
+    outcome: 'Cut manual reconciliation work from 15 to 3 hours a week by rebuilding it on an event log',
     context:
-      'Cross-border B2B payments fintech, $2M+ monthly in transactions. Reconciliation ran on cron jobs and spreadsheets and failed regularly. Finance spent 15+ hours a week on manual fixes, and engineering had no visibility into stuck transactions.',
+      'Cross-border B2B payments fintech, $2M+ monthly in transactions. Reconciliation ran on cron jobs and spreadsheets and failed regularly. Finance spent hours every week on manual fixes, and engineering had no visibility into stuck transactions.',
     problem: [
       'No single source of truth for transaction state',
       'Race conditions between payment processor webhooks and internal state updates',
@@ -178,8 +177,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       'Manual intervention: 15 hours/week → 3 hours/week',
-      'Reconciliation runs as a projection over an append-only event log instead of comparing mutable state',
-      'Failed reconciliations are retried automatically and alerted on, instead of fixed by hand in the database',
+      'Failures raise alerts instead of customer complaints',
     ],
     nextSteps:
       'Next: distributed tracing to correlate events across the payment processor, core banking, and notifications. Snapshot-based reconciliation for month-end to reduce event replay overhead.',
@@ -232,7 +230,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     results: [
       'In production between two Rails applications, where events that fail validation go to the dead-letter queue instead of being dropped',
-      'Runs with least-privilege NATS users: with auto-provisioning off, the application makes no JetStream management calls',
       'A companion library, NatsPubsub, offers the same publish and subscribe model in Ruby and TypeScript',
     ],
   },
@@ -283,7 +280,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      'SDKs for Go, Python and TypeScript, published to PyPI and npm',
       'A path-traversal issue found by code scanning was fixed in v0.3.1',
       'v0.4.0 can leave chosen tables out of dumps, and avoids full-table buffering and privilege errors on managed MySQL',
     ],
@@ -349,7 +345,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'Moved a team from finding incidents through customer complaints to dashboards, SLO-based alerts, and runbooks',
     context:
-      'Early-stage startup with a growing application serving B2B logistics. No centralized logging, no metrics, no alerting. Incidents were discovered via customer complaints, and on-call was wearing the team down.',
+      'Early-stage startup with a growing application serving B2B logistics, and an on-call rotation that was wearing the team down.',
     problem: [
       "No centralized logging; engineers SSH'd into production to tail logs",
       'No performance metrics; slow endpoints surfaced through customer complaints',
@@ -368,7 +364,7 @@ export const caseStudies: CaseStudy[] = [
         phase: 'Phase 1',
         title: 'Centralized Logging',
         description:
-          'Rolled out centralized logging with structured JSON logs across all services, plus saved searches for common failure patterns.',
+          'Structured JSON logs from every service in one place, plus saved searches for common failure patterns.',
       },
       {
         phase: 'Phase 2',
@@ -380,7 +376,7 @@ export const caseStudies: CaseStudy[] = [
         phase: 'Phase 3',
         title: 'SLO-Based Alerting',
         description:
-          'Replaced threshold alerts with SLO-based alerting. Defined error budgets for critical flows (order creation, payment processing) so alerts fired when the burn rate indicated a real problem, not transient noise.',
+          'Error budgets for critical flows (order creation, payment processing), so alerts fired on burn rate, not on transient noise.',
       },
       {
         phase: 'Phase 4',

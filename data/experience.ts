@@ -53,7 +53,7 @@ export const experiences: Experience[] = [
     period: 'Sep 2024 - Nov 2025',
     employmentType: 'Contract',
     description:
-      'Backend services for equipment appraisal, the step where inspectors photograph and describe items before they go to auction.',
+      'Services for equipment appraisal, the step where inspectors photograph and describe items before they go to auction.',
     highlights: [
       'Designed an event-driven pipeline for ingesting appraisal media.',
       'Built the data synchronisation layer behind offline-capable mobile apps.',
@@ -102,7 +102,7 @@ export const experiences: Experience[] = [
     company: 'Vodafone',
     period: 'Aug 2021 - Feb 2023',
     employmentType: 'Contract',
-    description: "Built and maintained the microservices behind TOBi, Vodafone's customer-facing AI assistant.",
+    description: 'Built and maintained the microservices behind TOBi, the customer-facing AI assistant.',
     highlights: [
       'Re-architected the TOBi chatbot engine to serve customers across SMS, WhatsApp and the web.',
       'Optimised core Node.js services and restructured heavy PostgreSQL queries so the system held up at peak traffic.',
@@ -111,7 +111,7 @@ export const experiences: Experience[] = [
   },
   {
     title: 'Software Developer',
-    company: 'Self-employed (Freelance)',
+    company: 'Self-employed',
     period: 'Sep 2019 - Dec 2022',
     employmentType: 'Freelance',
     description: 'Built and shipped software for small companies in fintech, logistics and education.',
@@ -126,8 +126,7 @@ export const experiences: Experience[] = [
     company: 'BloomTech',
     period: 'Mar 2020 - Aug 2020',
     employmentType: 'Contract',
-    description: 'Mentored full-stack students, running the cohort the way an engineering team works.',
-    impact: 'Mentored a cohort of 11 students.',
+    description: 'Mentored a cohort of 11 full-stack students, run the way an engineering team works.',
     highlights: ['Ran code reviews, stand-ups and after-hours learning sessions.'],
     skills: ['Mentoring', 'Code Review', 'Agile'],
   },
@@ -144,7 +143,7 @@ export const experiences: Experience[] = [
     skills: ['React', 'Redux', 'JavaScript'],
   },
   {
-    title: 'Software Developer (Intern)',
+    title: 'Software Developer',
     company: 'Microsoft AppFactory, Mobile Web Ghana',
     period: 'Apr 2018 - Oct 2018',
     employmentType: 'Internship',

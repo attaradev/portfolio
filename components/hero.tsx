@@ -66,7 +66,9 @@ function ProofStats() {
               <span className="block text-3xl font-semibold tracking-[-0.03em] text-foreground tabular sm:text-4xl">
                 {stat.value}
               </span>
-              <span className="mt-3 block text-sm font-medium text-foreground">{stat.label}</span>
+              <span aria-hidden="true" className="mt-3 block text-sm font-medium text-foreground">
+                {stat.label}
+              </span>
               <span className="mt-1 block text-[0.8125rem] leading-snug text-muted-foreground">{stat.context}</span>
             </dd>
           </div>

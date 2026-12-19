@@ -34,9 +34,9 @@ export const proofStats: ProofStat[] = [
     context: 'Web apps, APIs and payments, now software and platform engineering. Three years teaching before that',
   },
   {
-    value: 'AWS CB',
-    label: 'Community Builder',
-    context: 'Security category',
+    value: 'AWS',
+    label: 'Certified and Community Builder',
+    context: 'Solutions Architect, Developer and Cloud Practitioner certified. Community Builder (Security) since 2026',
   },
 ]
 

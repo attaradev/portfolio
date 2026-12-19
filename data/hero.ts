@@ -3,7 +3,7 @@ import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 export const heroContent = {
   headline: 'I build the platform product teams ship on.',
   subheadline:
-    'I write backend services and developer tools, and build the infrastructure, delivery pipelines and security guardrails they run on, on AWS and Kubernetes. Years on payment systems taught me to build for the people who run production.',
+    'I design, build, ship and run software, from React frontends and APIs to the AWS and Kubernetes platform underneath. Years on payment systems taught me to build for the people who run production.',
 }
 
 export const heroCtas = {
@@ -29,9 +29,9 @@ export const proofStats: ProofStat[] = [
     context: 'Manual reconciliation work at Wewire, after I rebuilt it on an event log',
   },
   {
-    value: '7 yrs',
-    label: 'In software',
-    context: 'Backend and payments, now software and platform engineering. Three years teaching before that',
+    value: '2019',
+    label: 'Shipping software since',
+    context: 'Web apps, APIs and payments, now software and platform engineering. Three years teaching before that',
   },
   {
     value: 'AWS CB',
@@ -57,9 +57,9 @@ export const whatIDo: WhatIDo[] = [
       'Transactional outbox, idempotent consumers and dead-letter queues on NATS JetStream. I maintain two open-source libraries for this.',
   },
   {
-    title: 'Backend and web apps',
+    title: 'Software, end to end',
     description:
-      'Services and web apps in Go, Node.js, NestJS, Rails, React and Next.js, including payments: wallets, KYC and reconciliation at Wewire, where a lost or duplicated transaction is a finance problem, not a bug report.',
+      'From requirements to production: design, build front and back (React and Next.js; Node.js, NestJS, Go and Rails) and ship. At Wewire that included payments, where a lost or duplicated transaction is a finance problem, not a bug report.',
   },
 ]
 

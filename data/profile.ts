@@ -7,6 +7,6 @@ export const profile = {
   role: 'Software & Platform Engineer',
   /** One line for search results and link previews. */
   summary:
-    'Software and platform engineer: I build backend services, developer tools and the AWS and Kubernetes platform they run on, with shared sign-in, delivery pipelines and security defaults. Seven years in software. AWS Community Builder (Security).',
+    'Software and platform engineer: I design, build, ship and run software, from web apps and APIs to the AWS and Kubernetes platform they run on. Shipping software since 2019. AWS Community Builder (Security).',
   location: 'Accra, Ghana · GMT · Remote',
 }

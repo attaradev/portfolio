@@ -37,6 +37,7 @@ export const baseMetadata: Metadata = {
     'cloud platform engineer remote',
     'platform engineer',
     'software engineer',
+    'full stack software engineer',
     'software and platform engineer',
     'backend engineer Go',
     'cloud security engineer',

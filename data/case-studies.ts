@@ -12,7 +12,7 @@ import type { CaseStudy } from '@/types/content'
 
 export const caseStudiesIntro = {
   headline: 'Case Studies',
-  description: 'What broke, what limited the fix, and what I chose. Company details are left out.',
+  description: 'What broke, what limited the fix, and what I chose.',
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -23,7 +23,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'Moved services, one route at a time, from checking tokens themselves to one OAuth2 provider with checks at the API gateway, without a big-bang cutover',
     context:
-      'A marketplace platform runs its services on Kubernetes in AWS. Each service checked tokens in its own way, an older application still owned customer accounts, and an internal app for employees needed sign-in through a corporate identity provider.',
+      'A platform runs its services on Kubernetes. Each service checked tokens in its own way, an older application still owned customer accounts, and an internal app for employees needed sign-in through a corporate identity provider.',
     problem: [
       'Token checks were spread across services, with no single place to enforce issuer, audience and permission rules',
       'Old and new sessions had to work side by side while services moved over',
@@ -134,9 +134,9 @@ export const caseStudies: CaseStudy[] = [
     id: 'payment-reconciliation',
     navLabel: 'Payment reconciliation',
     title: 'Rebuilding a Failing Payment Reconciliation System',
-    outcome: 'Cut manual reconciliation work from 15 to 3 hours a week by rebuilding it on an event log',
+    outcome: 'Rebuilt reconciliation on an event log, so failures are retried and alerted on instead of fixed by hand',
     context:
-      'Cross-border B2B payments fintech, $2M+ monthly in transactions. Reconciliation ran on cron jobs and spreadsheets and failed regularly. Finance spent hours every week on manual fixes, and engineering had no visibility into stuck transactions.',
+      'A payments business where reconciliation ran on cron jobs and spreadsheets and failed regularly. Finance spent hours every week on manual fixes, and engineering had no visibility into stuck transactions.',
     problem: [
       'No single source of truth for transaction state',
       'Race conditions between payment processor webhooks and internal state updates',
@@ -176,7 +176,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      'Manual intervention: 15 hours/week → 3 hours/week',
+      'Manual reconciliation work dropped to a fraction of what it was',
       'Failures raise alerts instead of customer complaints',
     ],
     nextSteps:
@@ -290,10 +290,10 @@ export const caseStudies: CaseStudy[] = [
     title: 'Event-Driven Migration for a Monolithic API',
     outcome: 'Decomposed critical payment flows from a monolith into independently deployable, event-driven services',
     context:
-      'Fintech running onboarding, KYC, wallets, and payments in one monolithic codebase. Deploys were slow, and any payment change risked breaking unrelated features.',
+      'A payments business running onboarding, identity checks and payments in one monolithic codebase. Deploys were slow, and any payment change risked breaking unrelated features.',
     problem: [
       'Single deployment artifact for unrelated business domains',
-      'Database contention between KYC batch jobs and real-time payment queries',
+      'Database contention between identity-check batch jobs and real-time payment queries',
       'No ability to scale payment processing independently',
       'Engineers afraid to touch payment code due to blast radius',
     ],
@@ -336,7 +336,7 @@ export const caseStudies: CaseStudy[] = [
       'Payment code removed from the monolith, taking its load off the shared database',
     ],
     nextSteps:
-      'Next: extract KYC verification, which still causes database contention during batches, and add consumer-driven contract testing between the monolith and extracted services.',
+      'Next: extract identity verification, which still causes database contention during batches, and add consumer-driven contract testing between the monolith and extracted services.',
   },
   {
     id: 'observability-from-zero',
@@ -345,7 +345,7 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       'Moved a team from finding incidents through customer complaints to dashboards, SLO-based alerts, and runbooks',
     context:
-      'Early-stage startup with a growing application serving B2B logistics, and an on-call rotation that was wearing the team down.',
+      'Early-stage startup with a growing B2B application, and an on-call rotation that was wearing the team down.',
     problem: [
       "No centralized logging; engineers SSH'd into production to tail logs",
       'No performance metrics; slow endpoints surfaced through customer complaints',

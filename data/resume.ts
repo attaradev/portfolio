@@ -34,7 +34,6 @@ export const resumeExperiences = [
     bullets: [
       'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, giving one place to check issuer and audience; rolled out route by route with no cutover',
       'Built signing-key rotation that runs on a schedule in every environment without restarts, with alerting if it fails',
-      'Replaced network calls inside database transactions with a transactional outbox and retried relays, so a crash after commit no longer loses events',
       'Built shared CI/CD with keyless image signing (Cosign) and GitOps promotion from QA through staging to production',
       'Wrote the decision records and onboarding guides product teams use to adopt the platform',
     ],
@@ -121,7 +120,7 @@ export const education = {
 }
 
 export const community = [
-  'AWS Community Builder (Security) since 2025',
+  'AWS Community Builder (Security) since 2026',
   'Speaker at GDG Accra and FOSUniverse',
   'Mentor and workshop facilitator: BloomTech, DjangoGirls, RailsGirls',
 ]

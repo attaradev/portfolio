@@ -72,7 +72,7 @@ export const workingPrinciples: WorkingPrinciple[] = [
 export const communityHighlights: CommunityHighlight[] = [
   {
     title: 'AWS Community Builder, Security',
-    description: 'Member of the AWS Community Builders program in the Security category since 2025.',
+    description: 'Member of the AWS Community Builders program in the Security category since 2026.',
   },
   {
     title: 'Workshop facilitator',

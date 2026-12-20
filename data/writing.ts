@@ -9,7 +9,7 @@ import type { Post } from '@/types/content'
  */
 export const writingProfileUrl = 'https://attara.medium.com'
 
-export const posts: Post[] = [
+const posts: Post[] = [
   {
     title: 'Your Tests Don’t Fail Randomly — Your Database Strategy Is Broken',
     url: 'https://attara.medium.com/your-tests-dont-fail-randomly-your-database-strategy-is-broken-a6e849a003dd',

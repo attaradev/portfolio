@@ -248,7 +248,7 @@ export default function Experience() {
   return (
     <div className={`${frame} pt-10`}>
       <PageHeader
-        index="04"
+        index="03"
         label="Experience"
         title="A career in systems that have to work."
         lead={

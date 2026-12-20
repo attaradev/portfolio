@@ -1,15 +1,21 @@
-import { profile } from '@/data/profile'
-import { createMetadata } from '@/lib/metadata'
-import About from '@/components/about'
+import type { Metadata } from 'next'
+import Link from 'next/link'
 
-export const metadata = createMetadata({
-  title: `About Mike Attara — ${profile.role}`,
-  description:
-    'From teaching science and mathematics to software and platform engineering. How I work, what I know well, and the certifications behind it.',
-  path: '/about',
-  type: 'profile',
-})
+// About was folded into the home page. This static stub keeps old /about links working on
+// GitHub Pages, which can't do server redirects.
+export const metadata: Metadata = {
+  title: 'About — Mike Attara',
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/' },
+}
 
-export default function AboutPage() {
-  return <About />
+export default function AboutRedirect() {
+  return (
+    <>
+      <meta httpEquiv="refresh" content="0; url=/#story" />
+      <p style={{ padding: '2rem', fontFamily: 'system-ui, sans-serif' }}>
+        About is now on the <Link href="/#story">home page</Link>.
+      </p>
+    </>
+  )
 }

@@ -54,7 +54,7 @@ export default function CaseStudies() {
   return (
     <div className={`${frame} pt-10`}>
       <PageHeader
-        index="05"
+        index="04"
         label="Case studies"
         title="Some problems solved in depth."
         lead={caseStudiesIntro.description}

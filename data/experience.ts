@@ -170,9 +170,9 @@ export const employers: Employer[] = [
     ],
   },
   {
-    company: 'Self-employed',
+    // The heading already says Freelance, so no employment-type label repeating it.
+    company: 'Freelance',
     location: 'Remote',
-    employmentType: 'Freelance',
     roles: [
       {
         title: 'Software Developer',

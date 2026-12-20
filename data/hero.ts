@@ -1,3 +1,6 @@
+import { createElement } from 'react'
+
+import Years from '@/components/years'
 import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 
 export const heroContent = {
@@ -19,8 +22,8 @@ export const heroCtas = {
 
 export const proofStats: ProofStat[] = [
   {
-    value: '2019',
-    label: 'Shipping software since',
+    value: createElement(Years, { unit: false }),
+    label: 'Years shipping software',
     context: 'From web apps and payment systems to cloud platforms, after three years teaching',
   },
   {

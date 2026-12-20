@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { X } from 'lucide-react'
 
 import { careerHighlights, focusAreas, experiences, experienceIntro } from '@/data/experience'
+import Years from '@/components/years'
 import type { Experience as Role } from '@/types/content'
 import { ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, PageHeader } from '@/components/ui/layout'
@@ -250,7 +251,11 @@ export default function Experience() {
         index="04"
         label="Experience"
         title="A career in systems that have to work."
-        lead={experienceIntro}
+        lead={
+          <>
+            <Years /> {experienceIntro}
+          </>
+        }
         actions={<ResumeDownloadButton />}
       />
       <CareerHighlights />

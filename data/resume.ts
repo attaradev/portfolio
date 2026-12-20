@@ -1,5 +1,5 @@
 import { earnedCertifications } from '@/data/about'
-import { profile } from '@/data/profile'
+import { profile, yearsShipping } from '@/data/profile'
 
 export const resumeHeader = {
   name: 'Mike Attara',
@@ -13,8 +13,19 @@ export const resumeHeader = {
   location: 'Accra, Ghana (GMT) · Remote',
 }
 
-export const professionalSummary =
-  'Software and platform engineer shipping software since 2019, from web apps to payment systems. At Purple Wave Auction I build the shared platform product teams ship on: OAuth2/OIDC sign-in at the API gateway, GitOps delivery and signed CI/CD on AWS and Kubernetes. Before that, payment systems at a cross-border B2B fintech. AWS Community Builder (Security), currently building cybersecurity skills.'
+/**
+ * Four bullets: title, years, activities and industries; top skills; top achievement (two
+ * sentences of at most 15 words); what I'm looking for. A function, so the year count is taken
+ * when the PDF is generated in the visitor's browser.
+ */
+export function professionalSummary(): string[] {
+  return [
+    `Software and platform engineer with ${yearsShipping()}+ years designing, building and running web apps, payment systems and cloud platforms across fintech, telecoms and online auctions.`,
+    'Core skills: AWS and Kubernetes platform engineering; backend services in Go, TypeScript and Ruby; cloud security (OAuth2/OIDC, least-privilege IAM).',
+    'Built B2B payment services carrying $2M+ a month at 99.9% uptime. Cut manual reconciliation from 15 to 3 hours a week.',
+    'Seeks to build secure, reliable platforms that let product teams ship with confidence.',
+  ]
+}
 
 // Ordered by the roles this CV targets: software and platform engineering.
 export const coreCompetencies = {

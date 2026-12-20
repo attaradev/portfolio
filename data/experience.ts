@@ -163,5 +163,6 @@ export const experiences: Experience[] = [
   },
 ]
 
+/** Follows the year count ("7+ years …"), which components/experience.tsx renders in front. */
 export const experienceIntro =
-  'Shipping software since 2019, from web apps to payment systems to platforms. Three years teaching before that.'
+  'shipping software, from web apps to payment systems to platforms. Three years teaching before that.'

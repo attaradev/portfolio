@@ -1,5 +1,7 @@
 import { earnedCertifications } from '@/data/about'
 import { profile, yearsShipping } from '@/data/profile'
+import { employers } from '@/data/experience'
+import type { Role } from '@/types/content'
 
 export const resumeHeader = {
   name: 'Mike Attara',
@@ -36,71 +38,15 @@ export const coreCompetencies = {
   Languages: 'Go, TypeScript, Ruby, Python · Node.js, NestJS, React, Next.js, GraphQL, Ruby on Rails',
 }
 
-export const resumeExperiences = [
-  {
-    title: 'Platform Engineer',
-    company: 'Purple Wave Auction (contract via DevOps Africa)',
-    location: 'Remote',
-    period: 'Nov 2025 – Present',
-    bullets: [
-      'Moved services onto one OAuth2/OIDC provider enforced at the API gateway, giving one place to check issuer and audience; rolled out route by route with no cutover',
-      'Built signing-key rotation that runs on a schedule in every environment without manual restarts, with alerting if it fails',
-      'Built shared CI/CD with keyless image signing (Cosign) and GitOps promotion from QA through staging to production',
-      'Wrote the decision records and onboarding guides product teams use to adopt the platform',
-    ],
-    technologies: 'Go, Kubernetes, AWS, Argo CD, Kargo, GitHub Actions',
-  },
-  {
-    title: 'Backend Engineer',
-    company: 'Purple Wave Auction (contract via DevOps Africa)',
-    location: 'Remote',
-    period: 'Sep 2024 – Nov 2025',
-    bullets: [
-      'Built NATS JetStream sync between two Rails apps, now running on JetStream Bridge, my open-source gem',
-      'Designed an event-driven media ingestion pipeline and the sync layer for offline mobile apps',
-      'Added service health monitoring with custom probes and alerting',
-    ],
-    technologies: 'Ruby on Rails, NestJS, PostgreSQL, AWS, NATS',
-  },
-  {
-    title: 'Full Stack Software Engineer',
-    company: 'Wewire Africa',
-    location: 'Remote',
-    period: 'Dec 2022 – Aug 2024',
-    bullets: [
-      'Built B2B payment services carrying $2M+ a month at 99.9% uptime',
-      'Led a squad of four delivering KYC, virtual cards and wallets',
-      'Rebuilt reconciliation on an event log, cutting manual work from 15 to 3 hours a week',
-    ],
-    technologies: 'NestJS, TypeScript, PostgreSQL, AWS',
-  },
-  {
-    title: 'Software Engineer',
-    company: 'turntabl',
-    location: 'Accra, Ghana',
-    period: 'Sep 2022 – May 2023 · Contract',
-    bullets: ['Built an OpenAI-powered content service for a financial-services client programme'],
-    technologies: 'Java, Spring Boot, Python',
-  },
-  {
-    title: 'Software Engineer',
-    company: 'Vodafone',
-    location: 'Accra, Ghana',
-    period: 'Aug 2021 – Feb 2023 · Contract',
-    bullets: [
-      'Re-architected the TOBi assistant engine across SMS, WhatsApp and web; optimised Node.js services and PostgreSQL queries for peak traffic',
-    ],
-    technologies: 'Node.js, TypeScript, PostgreSQL, AWS',
-  },
-  {
-    title: 'Software Developer',
-    company: 'Freelance',
-    location: 'Remote',
-    period: 'Sep 2019 – Dec 2022',
-    bullets: ['Built and deployed client applications on AWS, including Expensify, 3Blocks and KnackApp'],
-    technologies: 'React, Node.js, TypeScript, AWS',
-  },
-]
+type ResumeRole = Role & { resume: NonNullable<Role['resume']> }
+
+/** Employers on the PDF: only the roles that carry resume copy, and only employers with one. */
+export const resumeEmployers = employers
+  .map((employer) => ({
+    ...employer,
+    roles: employer.roles.filter((role): role is ResumeRole => role.resume !== undefined),
+  }))
+  .filter((employer) => employer.roles.length > 0)
 
 export const openSource = {
   title: 'JetStream Bridge · Ditto',

@@ -40,17 +40,32 @@ export interface Certification {
   verifyUrl?: string
 }
 
-export interface Experience {
+/** A calendar month, 'YYYY-MM'. */
+export type Month = `${number}-${number}`
+
+/** One position held at an employer. */
+export interface Role {
   title: string
-  company: string
-  period: string
-  employmentType?: 'Full-time' | 'Contract' | 'Part-time' | 'Freelance' | 'Internship'
+  start: Month
+  /** Omitted while the role is current. */
+  end?: Month
   description: string
   /** Verified outcome, shown as a callout; omit rather than estimate. */
   impact?: string
   highlights: string[]
   skills: string[]
-  current?: boolean
+  /** Present only for roles that go on the PDF resume. */
+  resume?: { bullets: string[]; technologies: string }
+}
+
+/** An employer (or engagement) with the roles held there, newest first. */
+export interface Employer {
+  company: string
+  /** Agency the engagement ran through, e.g. a contracting firm. */
+  via?: string
+  location?: string
+  employmentType?: 'Full-time' | 'Contract' | 'Part-time' | 'Freelance' | 'Internship'
+  roles: Role[]
 }
 
 export interface Project {

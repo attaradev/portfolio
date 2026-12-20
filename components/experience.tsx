@@ -39,7 +39,7 @@ function SkillChip({ skill, active, onToggle, title }: SkillChipProps) {
       data-state={active ? 'on' : 'off'}
       title={title}
       className={cn(
-        'rounded-xs border px-1.5 py-0.5 font-mono text-[0.6875rem] leading-4 transition-colors',
+        'rounded-xs border px-1.5 py-0.5 font-mono text-eyebrow/4 transition-colors',
         active
           ? 'border-foreground bg-foreground text-background'
           : 'border-border text-muted-foreground hover:border-border-strong hover:text-foreground'
@@ -62,7 +62,7 @@ function CareerHighlights() {
           <div key={item.title} className="bg-background p-6">
             <Icon size={18} strokeWidth={1.75} className="text-accent-text" aria-hidden="true" />
             <h2 className="mt-4 font-semibold text-foreground">{item.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+            <p className="mt-2 text-sm/relaxed text-muted-foreground">{item.description}</p>
           </div>
         )
       })}
@@ -74,14 +74,14 @@ function FilterSummary({ selectedSkill, matching }: { selectedSkill: string | nu
   if (!selectedSkill) {
     return (
       <>
-        <span className="font-medium text-foreground tabular">{experiences.length}</span> roles ·{' '}
+        <span className="font-medium text-foreground tabular-nums">{experiences.length}</span> roles ·{' '}
         {focusAreas.slice(0, 3).join(' · ')}
       </>
     )
   }
   return (
     <>
-      <span className="font-medium text-foreground tabular">{matching}</span> of {experiences.length} roles using{' '}
+      <span className="font-medium text-foreground tabular-nums">{matching}</span> of {experiences.length} roles using{' '}
       <span className="font-medium text-foreground">{selectedSkill}</span>
     </>
   )
@@ -130,7 +130,7 @@ function FilterBar({ selectedSkill, matching, showFilters, onToggleFilters, onTo
       </div>
 
       {showFilters && (
-        <div id="skill-filter-panel" className="page-enter mt-3 border-t border-border pt-3">
+        <div id="skill-filter-panel" className="mt-3 page-enter border-t border-border pt-3">
           <ul className="flex flex-wrap gap-1.5" aria-label="Skills">
             {allSkills.map((skill) => (
               <li key={skill}>
@@ -148,11 +148,11 @@ function RolePeriod({ role }: { role: Role }) {
   const isCurrent = role.current ?? role.period.toLowerCase().includes('present')
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:flex-col lg:gap-1.5">
-      <span className="font-mono text-[0.8125rem] text-foreground tabular">{role.period}</span>
+      <span className="font-mono text-[0.8125rem] text-foreground tabular-nums">{role.period}</span>
       {role.employmentType && <span className="eyebrow">{role.employmentType}</span>}
       {isCurrent && (
         <span className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] text-accent-text">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
           Current
         </span>
       )}
@@ -175,9 +175,9 @@ function RoleEntry({
       <article>
         <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{role.title}</h2>
         <p className="mt-1 text-muted-foreground">{role.company}</p>
-        <p className="prose-body mt-4">{role.description}</p>
+        <p className="mt-4 prose-body">{role.description}</p>
         {role.impact && (
-          <p className="mt-5 max-w-[68ch] border-l-2 border-accent pl-4 font-medium leading-relaxed text-foreground">
+          <p className="mt-5 max-w-[68ch] border-l-2 border-accent pl-4 leading-relaxed font-medium text-foreground">
             {role.impact}
           </p>
         )}
@@ -208,7 +208,7 @@ function Engagement() {
   return (
     <section
       aria-labelledby="next-chapter"
-      className="reveal mb-20 grid gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]"
+      className="mb-20 grid reveal gap-8 rounded-md border border-border bg-card p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]"
     >
       <div>
         <Eyebrow className="mb-3">Working together</Eyebrow>

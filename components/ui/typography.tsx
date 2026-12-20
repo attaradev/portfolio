@@ -13,7 +13,7 @@ export function Tag({ className, ...props }: ComponentProps<'span'>) {
     <span
       data-slot="tag"
       className={cn(
-        'inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-[0.6875rem] leading-4 text-muted-foreground',
+        'inline-flex items-center rounded-xs border border-border px-1.5 py-0.5 font-mono text-eyebrow/4 text-muted-foreground',
         className
       )}
       {...props}

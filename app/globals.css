@@ -146,102 +146,78 @@
   }
 }
 
-@layer components {
-  /* Mono, uppercase label used for section indices and metadata keys. */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--text-eyebrow);
-    line-height: var(--text-eyebrow--line-height);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
+/* Custom utilities: registered with @utility (Tailwind v4), so variants such as hover: and
+   md: work on them and tooling knows they exist. */
 
-  /* Inline text link with an animated underline. */
-  .link {
-    color: var(--accent-text);
-    text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklch, var(--accent-text) 35%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 160ms var(--ease-out-quart);
-  }
+/* Mono, uppercase label used for metadata keys and page labels. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
 
-  .link:hover {
+/* Inline text link with an animated underline. */
+@utility link {
+  color: var(--accent-text);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklch, var(--accent-text) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms var(--ease-out-quart);
+
+  &:hover {
     text-decoration-color: currentColor;
   }
+}
 
-  /* Readable long-form copy. */
-  .prose-body {
-    max-width: 68ch;
-    line-height: 1.7;
-    color: var(--muted-foreground);
-  }
+/* Readable long-form copy. */
+@utility prose-body {
+  max-width: 68ch;
+  line-height: 1.7;
+  color: var(--muted-foreground);
 
-  .prose-body strong {
+  & strong {
     color: var(--foreground);
     font-weight: 500;
   }
 }
 
-@layer utilities {
-  .page-enter {
-    animation: page-enter 420ms var(--ease-out-quart) both;
-  }
+@utility page-enter {
+  animation: page-enter 420ms var(--ease-out-quart) both;
 
-  @keyframes page-enter {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  @media print {
+    animation: none !important;
   }
+}
 
-  /* Sections rise in as they scroll into view. Pure CSS (scroll-driven animation), so
-     nothing waits on JavaScript: content already on screen at load is past the range and
-     paints fully visible, and browsers without support simply show everything. */
+/* Sections rise in as they scroll into view. Pure CSS (scroll-driven animation), so
+   nothing waits on JavaScript: content already on screen at load is past the range and
+   paints fully visible, and browsers without support simply show everything. */
+@utility reveal {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .reveal {
-        animation: reveal linear both;
-        animation-timeline: view();
-        animation-range: entry 0 entry 9rem;
-      }
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 9rem;
     }
   }
 
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  @media print {
+    animation: none !important;
   }
+}
 
-  /* Theme switches change every colour at once: no per-element colour transitions
-     lagging behind (the crossfade comes from the view transition instead). */
-  [data-theme-switching],
-  [data-theme-switching] *,
-  [data-theme-switching] *::before,
-  [data-theme-switching] *::after {
-    transition: none !important;
-  }
+/* A soft terracotta light in the top-left corner of the intro: the one atmospheric touch.
+   closest-side fades to nothing at every edge of the layer, so no edge shows; the layer
+   starts no further left than the narrowest frame padding, so it never adds a scrollbar. */
+@utility glow {
+  position: relative;
+  isolation: isolate;
 
-  /* A soft terracotta light in the top-left corner of the intro: the one atmospheric touch. */
-  .glow {
-    position: relative;
-    isolation: isolate;
-  }
-
-  /* closest-side fades to nothing at every edge of the layer, so no edge shows; the layer
-     starts no further left than the narrowest frame padding, so it never adds a scrollbar. */
-  .glow::before {
+  &::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -252,13 +228,42 @@
     background: radial-gradient(closest-side, color-mix(in oklch, var(--accent) 13%, transparent), transparent);
     pointer-events: none;
   }
+}
 
-  .tabular {
-    font-variant-numeric: tabular-nums;
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  /* Theme switches change every colour at once: no per-element colour transitions
+     lagging behind (the crossfade comes from the view transition instead). */
+  [data-theme-switching],
+  [data-theme-switching] *,
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition: none !important;
   }
 
-  /* Print: always the light scheme on white, A4, no entrance animation. Pages opt in to
-     tighter layout with Tailwind's print: variant. */
+  /* Print: always the light scheme on white, A4. Pages opt in to tighter layout with
+     Tailwind's print: variant. */
   @media print {
     @page {
       size: A4;
@@ -278,11 +283,6 @@
     html,
     body {
       background: #fff !important;
-    }
-
-    .page-enter,
-    .reveal {
-      animation: none !important;
     }
   }
 

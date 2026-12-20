@@ -34,7 +34,7 @@ export function Intro() {
           {heroContent.headline}
         </h1>
 
-        <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl sm:leading-relaxed">
+        <p className="mt-8 max-w-[58ch] text-lg/relaxed text-pretty text-muted-foreground sm:text-xl/relaxed">
           {heroContent.subheadline}
         </p>
 
@@ -67,8 +67,8 @@ export function Intro() {
       <dl className="grid gap-x-10 gap-y-4 border-t border-border pt-6 sm:grid-cols-3 xl:col-span-2">
         {quickFacts.map((fact) => (
           <div key={fact.label}>
-            <dt className="eyebrow mb-1.5">{fact.label}</dt>
-            <dd className="text-sm leading-relaxed text-foreground">{fact.value}</dd>
+            <dt className="mb-1.5 eyebrow">{fact.label}</dt>
+            <dd className="text-sm/relaxed text-foreground">{fact.value}</dd>
           </div>
         ))}
       </dl>
@@ -84,7 +84,7 @@ export function ProofStats() {
           <div key={stat.label} className="py-6 sm:px-6 sm:py-8 sm:first:pl-0">
             <dt className="sr-only">{stat.label}</dt>
             <dd>
-              <span className="block text-3xl font-semibold tracking-[-0.03em] text-accent-text tabular sm:text-4xl">
+              <span className="block text-3xl font-semibold tracking-[-0.03em] text-accent-text tabular-nums sm:text-4xl">
                 {stat.value}
               </span>
               <span aria-hidden="true" className="mt-3 block text-sm font-medium text-foreground">

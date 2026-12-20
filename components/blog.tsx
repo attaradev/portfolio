@@ -23,7 +23,7 @@ export default function Blog() {
           id={`posts-${year}`}
           title={year}
           aside={
-            <span className="font-mono text-[0.75rem] text-faint tabular">
+            <span className="font-mono text-[0.75rem] text-faint tabular-nums">
               {yearPosts.length} {yearPosts.length === 1 ? 'post' : 'posts'}
             </span>
           }

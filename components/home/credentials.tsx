@@ -44,7 +44,7 @@ const issuedBy = (cert: Certification) => (cert.year ? `${cert.issuer} · ${cert
 function CertificationName({ cert }: { cert: Certification }) {
   if (!cert.verifyUrl) return <span className="font-medium text-foreground">{cert.title}</span>
   return (
-    <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="link font-medium">
+    <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="font-medium link">
       {cert.title}
       <span className="sr-only"> (verify credential, opens in a new tab)</span>
     </a>

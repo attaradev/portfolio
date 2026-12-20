@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <div className={`${frame} pt-10`}>
       <PageHeader label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
-        <a href="mailto:mike@attara.dev" className="link font-mono text-[0.9375rem]">
+        <a href="mailto:mike@attara.dev" className="font-mono text-[0.9375rem] link">
           mike@attara.dev
         </a>
       </PageHeader>
@@ -22,8 +22,8 @@ export default function Contact() {
       <div className="grid items-start gap-14 pb-20 *:min-w-0 lg:grid-cols-[1.5fr_1fr]">
         <div>
           {!selectedIntent ? (
-            <div role="group" aria-labelledby="intent-heading">
-              <h2 id="intent-heading" className="eyebrow mb-4">
+            <section aria-labelledby="intent-heading">
+              <h2 id="intent-heading" className="mb-4 eyebrow">
                 What brings you here?
               </h2>
               <ul className="border-t border-border">
@@ -51,7 +51,7 @@ export default function Contact() {
                   )
                 })}
               </ul>
-            </div>
+            </section>
           ) : (
             <div className="page-enter">
               <ContactForm selectedIntent={selectedIntent} onBack={() => setSelectedIntent(null)} />
@@ -66,7 +66,7 @@ export default function Contact() {
               {contactExpectations.map((item) => (
                 <div key={item.title}>
                   <dt className="text-sm font-medium text-foreground">{item.title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</dd>
+                  <dd className="mt-1 text-sm/relaxed text-muted-foreground">{item.description}</dd>
                 </div>
               ))}
             </dl>

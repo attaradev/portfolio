@@ -23,12 +23,12 @@ function ProjectEntry({ project }: { project: Project }) {
         )}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm lg:grid-cols-1">
           <div>
-            <dt className="eyebrow mb-1">Language</dt>
+            <dt className="mb-1 eyebrow">Language</dt>
             <dd className="text-foreground">{project.language}</dd>
           </div>
           {project.packages && (
             <div>
-              <dt className="eyebrow mb-1">Distribution</dt>
+              <dt className="mb-1 eyebrow">Distribution</dt>
               <dd className="leading-relaxed text-foreground">{project.packages.join(' · ')}</dd>
             </div>
           )}
@@ -39,8 +39,8 @@ function ProjectEntry({ project }: { project: Project }) {
         <h2 id={`${id}-title`} className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
           {project.name}
         </h2>
-        <p className="mt-2 text-lg leading-snug text-foreground/80">{project.tagline}</p>
-        <p className="prose-body mt-5">{project.description}</p>
+        <p className="mt-2 text-lg/snug text-foreground/80">{project.tagline}</p>
+        <p className="mt-5 prose-body">{project.description}</p>
 
         <div className="mt-6">
           <Eyebrow className="mb-3">Highlights</Eyebrow>

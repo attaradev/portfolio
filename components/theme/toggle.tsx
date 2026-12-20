@@ -36,7 +36,7 @@ export const ThemeToggle = memo(function ThemeToggle({ className = '', size = 'm
       aria-pressed={hydrated ? isDark : undefined}
       className={cn(
         'inline-flex items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground',
-        size === 'sm' ? 'h-9 w-9' : 'h-10 w-10',
+        size === 'sm' ? 'size-9' : 'size-10',
         className
       )}
       aria-label="Dark theme"

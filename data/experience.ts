@@ -170,12 +170,13 @@ export const employers: Employer[] = [
     ],
   },
   {
-    // The heading already says Freelance, so no employment-type label repeating it.
-    company: 'Freelance',
+    // Freelance goes in the title (what recruiters and ATS read) and "Self-employed" in the
+    // company field, matching the LinkedIn convention; no employment-type label repeating it.
+    company: 'Self-employed',
     location: 'Remote',
     roles: [
       {
-        title: 'Software Developer',
+        title: 'Freelance Software Developer',
         start: '2019-09',
         end: '2022-12',
         description: 'Built and shipped software for small companies in fintech, logistics and education.',

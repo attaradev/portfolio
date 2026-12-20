@@ -118,6 +118,20 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Large monitors: scale the whole layout (type, spacing, frame and sidebar are all rem)
+     rather than stretching lines. Percentages keep the visitor's own font-size setting. */
+  @media screen and (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  @media screen and (min-width: 2560px) {
+    html {
+      font-size: 125%;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: 'ss01', 'cv11';

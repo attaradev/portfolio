@@ -9,7 +9,7 @@ import { Eyebrow } from '@/components/ui/typography'
 
 export function Intro() {
   return (
-    <header className="grid gap-10 pt-10 pb-16 sm:pb-20 lg:grid-cols-[1fr_13rem] lg:gap-14">
+    <header className="glow grid gap-10 pt-10 pb-8 sm:pb-10 lg:grid-cols-[1fr_13rem] lg:gap-14">
       <div>
         <Eyebrow className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-foreground">{profile.name}</span>
@@ -61,13 +61,13 @@ export function Intro() {
 
 export function ProofStats() {
   return (
-    <section aria-label="Track record" className="mb-20 sm:mb-24">
+    <section aria-label="Track record" className="mb-12 sm:mb-16">
       <dl className="grid divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {proofStats.map((stat) => (
           <div key={stat.label} className="py-6 sm:px-6 sm:py-8 sm:first:pl-0">
             <dt className="sr-only">{stat.label}</dt>
             <dd>
-              <span className="block text-3xl font-semibold tracking-[-0.03em] text-foreground tabular sm:text-4xl">
+              <span className="block text-3xl font-semibold tracking-[-0.03em] text-accent-text tabular sm:text-4xl">
                 {stat.value}
               </span>
               <span aria-hidden="true" className="mt-3 block text-sm font-medium text-foreground">

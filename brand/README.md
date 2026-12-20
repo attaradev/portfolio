@@ -35,26 +35,27 @@ Inter / Helvetica for Geist, JetBrains Mono / Menlo for Geist Mono.
 
 ## Colour
 
-The identity is monochrome. Teal is the site's interface accent (links, focus, highlights) and
+The identity is monochrome. Terracotta is the site's interface accent (buttons, figures, links, focus) and
 is deliberately kept out of the marks.
 
-| Token       | Hex       | Use                                                     |
-| ----------- | --------- | ------------------------------------------------------- |
-| Ink         | `#11171b` | Logo and text on light                                  |
-| Paper       | `#f9fafb` | Light background                                        |
-| Night       | `#0b0c0e` | Dark background, dark avatar                            |
-| Mist        | `#e9ebee` | Logo and text on dark                                   |
-| Slate       | `#555c61` | Secondary text on light (role line)                     |
-| Ash         | `#a3a9ae` | Secondary text on dark                                  |
-| Teal        | `#00868c` | Accent on light: links, charts, one highlight per slide |
-| Teal bright | `#46c6cd` | Accent on dark                                          |
+| Token             | Hex       | Use                                                        |
+| ----------------- | --------- | ---------------------------------------------------------- |
+| Ink               | `#11171b` | Logo and text on light                                     |
+| Paper             | `#f9fafb` | Light background                                           |
+| Night             | `#0b0c0e` | Dark background, dark avatar                               |
+| Mist              | `#e9ebee` | Logo and text on dark                                      |
+| Slate             | `#555c61` | Secondary text on light (role line)                        |
+| Ash               | `#a3a9ae` | Secondary text on dark                                     |
+| Terracotta        | `#b74b21` | Accent on light: buttons, figures, one highlight per slide |
+| Terracotta text   | `#9e4421` | Accent text and links on light; the resume accent          |
+| Terracotta bright | `#ec915c` | Accent on dark                                             |
 
 ## Rules
 
 - Clear space around any mark: at least the height of the capital `M`.
 - Minimum size: wordmark 80 px (20 mm) wide; avatar and favicon from 16 px.
 - Don't recolour, outline, add effects, stretch, or retype the name in another font.
-- Don't put teal into the marks; keep it for the interface.
+- Don't put terracotta into the marks; keep it for the interface.
 
 ## Rebuilding
 

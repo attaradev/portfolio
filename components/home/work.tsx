@@ -12,7 +12,6 @@ export function SelectedWork() {
   return (
     <Section
       id="selected-work"
-      index="04 — Case studies"
       title="Some problems solved in depth"
       description={caseStudiesIntro.description}
       aside={
@@ -32,12 +31,7 @@ export function SelectedWork() {
 
 export function OpenSource() {
   return (
-    <Section
-      id="open-source"
-      index="05 — Open source"
-      title={featuredProject.title}
-      description={featuredProject.tagline}
-    >
+    <Section id="open-source" title={featuredProject.title} description={featuredProject.tagline}>
       <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div className="space-y-5">
           <p className="prose-body">{featuredProject.description}</p>

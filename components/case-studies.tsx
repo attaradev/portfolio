@@ -9,15 +9,12 @@ import { frame, PageHeader } from '@/components/ui/layout'
 export function CaseList({ studies = caseStudies }: { studies?: CaseStudy[] }) {
   return (
     <ol className="border-t border-border">
-      {studies.map((study, i) => (
+      {studies.map((study) => (
         <li key={study.id} id={study.id} className="border-b border-border">
           <Link
             href={`/case-studies/${study.id}`}
-            className="group grid gap-x-8 gap-y-2 py-6 transition-colors duration-150 sm:grid-cols-[3rem_1fr_auto] sm:py-7"
+            className="group grid gap-x-8 gap-y-2 py-6 transition-colors duration-150 sm:grid-cols-[1fr_auto] sm:py-7"
           >
-            <span className="font-mono text-[0.6875rem] text-faint tabular sm:pt-1.5">
-              {String(i + 1).padStart(2, '0')}
-            </span>
             <span>
               <span className="eyebrow mb-1.5 block">{study.navLabel}</span>
               <span className="block text-lg font-medium tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent-text">
@@ -53,12 +50,7 @@ export function CaseCta() {
 export default function CaseStudies() {
   return (
     <div className={`${frame} pt-10`}>
-      <PageHeader
-        index="04"
-        label="Case studies"
-        title="Some problems solved in depth."
-        lead={caseStudiesIntro.description}
-      />
+      <PageHeader label="Case studies" title="Some problems solved in depth." lead={caseStudiesIntro.description} />
       <CaseList />
       <CaseCta />
     </div>

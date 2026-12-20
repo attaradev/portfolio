@@ -13,7 +13,7 @@ export default function Contact() {
 
   return (
     <div className={`${frame} pt-10`}>
-      <PageHeader index="06" label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
+      <PageHeader label="Contact" title={contactIntro.headline} lead={contactIntro.description}>
         <a href="mailto:mike@attara.dev" className="link font-mono text-[0.9375rem]">
           mike@attara.dev
         </a>
@@ -27,18 +27,15 @@ export default function Contact() {
                 What brings you here?
               </h2>
               <ul className="border-t border-border">
-                {contactIntents.map((intent, i) => {
+                {contactIntents.map((intent) => {
                   const Icon = intent.icon
                   return (
                     <li key={intent.id} className="border-b border-border">
                       <button
                         type="button"
                         onClick={() => setSelectedIntent(intent.id)}
-                        className="group grid w-full grid-cols-[1.75rem_1fr_auto] items-start gap-x-4 py-5 text-left"
+                        className="group grid w-full grid-cols-[1fr_auto] items-start gap-x-4 py-5 text-left"
                       >
-                        <span className="font-mono text-[0.6875rem] text-faint tabular pt-1">
-                          {String(i + 1).padStart(2, '0')}
-                        </span>
                         <span>
                           <span className="flex items-center gap-2.5 font-medium text-foreground transition-colors group-hover:text-accent-text">
                             <Icon size={16} strokeWidth={1.75} aria-hidden="true" className="text-muted-foreground" />

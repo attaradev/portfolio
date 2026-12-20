@@ -13,7 +13,7 @@ const buttonBase =
 // pointing is precise. From sm up a shared minimum width keeps rows even (on phones the ButtonGroup
 // columns set the width); ghost buttons stay text-width.
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'h-11 px-3 sm:h-10 sm:px-4 sm:min-w-44 bg-foreground text-background hover:bg-foreground/85',
+  primary: 'h-11 px-3 sm:h-10 sm:px-4 sm:min-w-44 bg-accent text-accent-foreground hover:bg-accent/88',
   secondary:
     'h-11 px-3 sm:h-10 sm:px-4 sm:min-w-44 border border-border-strong text-foreground hover:border-foreground/50 hover:bg-muted/60',
   ghost: 'h-auto px-0 text-foreground hover:text-accent-text',

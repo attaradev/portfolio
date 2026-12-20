@@ -13,7 +13,7 @@ import {
 } from '@/data/resume'
 
 // Matches the site in its light theme: Geist and Geist Mono, a narrow
-// label column, teal dashes. Fonts are static cuts in public/fonts (see brand/fonts.py).
+// label column, terracotta dashes. Fonts are static cuts in public/fonts (see brand/fonts.py).
 // In the browser they load from the site; when rendered in Node they load from disk.
 const FONT_BASE = globalThis.location ? '/fonts' : `${process.cwd()}/public/fonts`
 
@@ -34,7 +34,7 @@ const INK = '#11171b'
 const BODY = '#2b3237'
 const MUTED = '#555c61'
 const FAINT = '#80878c'
-const ACCENT = '#006973'
+const ACCENT = '#9e4421'
 const RULE = '#e3e6e8'
 
 const styles = StyleSheet.create({

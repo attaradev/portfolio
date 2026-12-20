@@ -187,12 +187,7 @@ export default function Study({ study }: { study: CaseStudy }) {
         <ArrowLeft size={14} aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5" />
         All case studies
       </Link>
-      <PageHeader
-        index={`Case ${String(index + 1).padStart(2, '0')}`}
-        label={study.navLabel}
-        title={study.title}
-        lead={study.outcome}
-      />
+      <PageHeader label={study.navLabel} title={study.title} lead={study.outcome} />
       <StudyBody study={study} />
       <Pager index={index} />
       <CaseCta />

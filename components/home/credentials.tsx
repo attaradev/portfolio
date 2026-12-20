@@ -8,7 +8,7 @@ import { Eyebrow } from '@/components/ui/typography'
 
 export function Community() {
   return (
-    <Section id="community" index="06 — Community" title="Community">
+    <Section id="community" title="Community">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <figure>
           <div className="relative aspect-3/2 overflow-hidden rounded-lg border border-border bg-muted lg:aspect-4/5">
@@ -76,7 +76,6 @@ export function Certifications() {
   return (
     <Section
       id="certifications"
-      index="07 — Credentials"
       title="Learning and certifications"
       description="Always learning: cloud and Kubernetes, and right now cybersecurity."
       aside={

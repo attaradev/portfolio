@@ -6,7 +6,7 @@ import { DashList } from '@/components/ui/list'
 import { Eyebrow, Tag } from '@/components/ui/typography'
 import { slugify } from '@/lib/utils'
 
-function ProjectEntry({ project, index }: { project: Project; index: number }) {
+function ProjectEntry({ project }: { project: Project }) {
   const id = slugify(project.name)
   return (
     <article
@@ -16,12 +16,11 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
     >
       {/* Metadata rail */}
       <div className="flex flex-col gap-5 lg:sticky lg:top-10 lg:self-start">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[0.6875rem] text-accent-text tabular">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          {project.featured && <Tag className="border-accent/40 text-accent-text">Flagship</Tag>}
-        </div>
+        {project.featured && (
+          <div>
+            <Tag className="border-accent/40 text-accent-text">Flagship</Tag>
+          </div>
+        )}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm lg:grid-cols-1">
           <div>
             <dt className="eyebrow mb-1">Language</dt>
@@ -74,22 +73,16 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
 export default function Projects() {
   return (
     <div className={`${frame} pt-10`}>
-      <PageHeader
-        index="02"
-        label="Projects"
-        title="Open source I build and maintain."
-        lead={projectsIntro.description}
-      />
+      <PageHeader label="Projects" title="Open source I build and maintain." lead={projectsIntro.description} />
 
       <div className="pb-8">
-        {projects.map((project, index) => (
-          <ProjectEntry key={project.name} project={project} index={index} />
+        {projects.map((project) => (
+          <ProjectEntry key={project.name} project={project} />
         ))}
       </div>
 
       <Section
         id="upstream"
-        index="Upstream"
         title="Upstream contributions"
         description="Work merged into projects I don't maintain, from documentation to CI."
       >

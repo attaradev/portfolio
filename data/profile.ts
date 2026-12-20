@@ -17,6 +17,6 @@ export const profile = {
   name: 'Mike Attara',
   role: 'Software & Platform Engineer',
   /** One line for search results and link previews. Static tags, so the year count is the build-time value. */
-  summary: `Software and platform engineer: I design, build, ship and run software, from web apps and APIs to the AWS and Kubernetes platform they run on. ${yearsShipping()}+ years shipping software. AWS Community Builder (Security).`,
+  summary: `Software and platform engineer with ${yearsShipping()}+ years in fintech, telecoms and online auctions, now building the AWS and Kubernetes platform at Purple Wave Auction. AWS Community Builder (Security).`,
   location: 'Accra, Ghana · GMT · Remote',
 }

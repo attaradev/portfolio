@@ -20,10 +20,10 @@ export const resumeHeader = {
  */
 export function professionalSummary(): string[] {
   return [
-    `Software and platform engineer with ${yearsShipping()}+ years designing, building and running web apps, payment systems and cloud platforms across fintech, telecoms and online auctions.`,
+    `Software and platform engineer with ${yearsShipping()}+ years designing, building and running software across fintech, telecoms and online auctions. Now building the shared platform at Purple Wave Auction.`,
     'Core skills: AWS and Kubernetes platform engineering; backend services in Go, TypeScript and Ruby; cloud security (OAuth2/OIDC, least-privilege IAM).',
     'Built B2B payment services carrying $2M+ a month at 99.9% uptime. Cut manual reconciliation from 15 to 3 hours a week.',
-    'Seeks to build secure, reliable platforms that let product teams ship with confidence.',
+    'Seeks to join a team as a software or platform engineer, building secure, reliable systems product teams ship on.',
   ]
 }
 

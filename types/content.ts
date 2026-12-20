@@ -11,13 +11,6 @@ type IconComponent =
       'aria-hidden'?: boolean | 'true' | 'false'
     }>
 
-export interface HighlightStat {
-  icon: LucideIcon
-  label: string
-  value: string
-  description: string
-}
-
 export interface ExpertiseArea {
   icon: LucideIcon
   title: string
@@ -119,11 +112,6 @@ export interface ProofStat {
   value: ReactNode
   label: string
   context: string
-}
-
-export interface WhatIDo {
-  title: string
-  description: string
 }
 
 export interface FeaturedProject {

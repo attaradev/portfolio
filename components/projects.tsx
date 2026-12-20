@@ -75,7 +75,7 @@ export default function Projects() {
   return (
     <div className={`${frame} pt-10`}>
       <PageHeader
-        index="03"
+        index="02"
         label="Projects"
         title="Open source I build and maintain."
         lead={projectsIntro.description}

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 
 import Years from '@/components/years'
-import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
+import type { ProofStat, FeaturedProject } from '@/types/content'
 
 export const heroContent = {
   headline: 'I build the platform product teams ship on.',
@@ -35,29 +35,6 @@ export const proofStats: ProofStat[] = [
     value: 'AWS',
     label: 'Certified and Community Builder',
     context: 'Solutions Architect, Developer and Cloud Practitioner. Community Builder (Security) since 2026',
-  },
-]
-
-export const whatIDo: WhatIDo[] = [
-  {
-    title: 'Platform and delivery',
-    description:
-      'Infrastructure as code, CI/CD and GitOps on AWS and Kubernetes. The goal is a deploy path engineers trust and rarely have to think about.',
-  },
-  {
-    title: 'Cloud security',
-    description:
-      'Least-privilege IAM, OIDC instead of long-lived keys, and production data kept off laptops. I build these into the defaults so nobody has to remember them.',
-  },
-  {
-    title: 'Event-driven systems',
-    description:
-      'Transactional outbox, idempotent consumers and dead-letter queues on NATS JetStream. I maintain two open-source libraries for this.',
-  },
-  {
-    title: 'Software, end to end',
-    description:
-      'From requirements to production: design, build front and back (React and Next.js; Node.js, NestJS, Go and Rails) and ship. At Wewire that included payments, where a lost or duplicated transaction is a finance problem, not a bug report.',
   },
 ]
 

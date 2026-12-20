@@ -7,23 +7,17 @@ import { postsByYear } from '@/data/writing'
 import { slugify } from '@/lib/utils'
 
 const HOME_SECTIONS = [
-  { id: 'focus', label: 'What I do' },
+  { id: 'story', label: 'Story' },
+  { id: 'expertise', label: 'What I do' },
+  { id: 'principles', label: 'How I work' },
   { id: 'selected-work', label: 'Case studies' },
   { id: 'open-source', label: 'Open source' },
-  { id: 'writing', label: 'Writing' },
-]
-
-const ABOUT_SECTIONS = [
-  { id: 'story', label: 'Story' },
-  { id: 'principles', label: 'Principles' },
-  { id: 'expertise', label: 'Expertise' },
   { id: 'community', label: 'Community' },
   { id: 'certifications', label: 'Certifications' },
 ]
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/', description: 'Overview and current focus', sections: HOME_SECTIONS },
-  { label: 'About', href: '/about', description: 'Story, principles, strengths', sections: ABOUT_SECTIONS },
+  { label: 'Home', href: '/', description: 'Story, focus and how I work', sections: HOME_SECTIONS },
   {
     label: 'Projects',
     href: '/projects',

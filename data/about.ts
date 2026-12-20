@@ -1,36 +1,27 @@
-import { Code, Cpu, Lightbulb, Users, Zap } from 'lucide-react'
-import type { HighlightStat, ExpertiseArea, WorkingPrinciple, CommunityHighlight, Certification } from '@/types/content'
-
-export const highlightStats: HighlightStat[] = [
-  {
-    icon: Cpu,
-    label: 'Day to day',
-    value: 'AWS · Kubernetes',
-    description: 'Terraform and CI/CD, with Rails, NestJS and Go services on top.',
-  },
-]
+import { Code, Lightbulb, Users, Zap } from 'lucide-react'
+import type { ExpertiseArea, WorkingPrinciple, CommunityHighlight, Certification } from '@/types/content'
 
 export const expertiseAreas: ExpertiseArea[] = [
   {
     icon: Zap,
-    title: 'Platform and DevOps',
+    title: 'Platform and delivery',
     description:
-      'Infrastructure as code, Kubernetes, CI/CD and GitOps: the shared parts every team relies on and nobody wants to look after by hand.',
+      'Infrastructure as code, CI/CD and GitOps on AWS and Kubernetes. The goal is a deploy path engineers trust and rarely have to think about.',
     topics: ['AWS', 'Kubernetes', 'Terraform', 'Docker', 'GitHub Actions', 'Argo CD'],
   },
   {
     icon: Lightbulb,
     title: 'Cloud security',
     description:
-      'Least-privilege IAM, OIDC instead of long-lived keys, careful handling of personal data, and supply-chain checks. I would rather build safety into the platform than add a checklist to every review.',
+      'Least-privilege IAM, OIDC instead of long-lived keys, and production data kept off laptops. I build these into the defaults so nobody has to remember them.',
     topics: ['IAM', 'OIDC', 'PII handling', 'Supply chain'],
   },
   {
     icon: Code,
-    title: 'Software engineering',
+    title: 'Software, end to end',
     description:
-      'From requirements to production: design and architecture, frontends and APIs, and services that keep working when traffic spikes or a dependency fails.',
-    topics: ['Go', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS'],
+      'From requirements to production: design, build front and back, and ship. At Wewire that included payments, where a lost or duplicated transaction is a finance problem, not a bug report. Event-driven work runs on NATS JetStream, with two open-source libraries I maintain.',
+    topics: ['Go', 'TypeScript', 'React', 'Next.js', 'NestJS', 'Rails', 'NATS JetStream'],
   },
   {
     icon: Users,

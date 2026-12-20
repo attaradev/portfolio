@@ -64,7 +64,6 @@ const styles = StyleSheet.create({
     color: MUTED,
   },
   content: { flex: 1 },
-  summary: { color: BODY, fontSize: 9.25 },
   row: { flexDirection: 'row', marginBottom: 2.5 },
   rowLabel: { width: 104, fontWeight: 500, color: INK },
   rowValue: { flex: 1 },
@@ -176,7 +175,7 @@ export default function ResumePDF() {
       <Page size="A4" style={styles.page}>
         <Header />
         <Section title="Summary">
-          <Text style={styles.summary}>{professionalSummary}</Text>
+          <DashList items={professionalSummary()} />
         </Section>
         <Section title="Competencies">
           {Object.entries(coreCompetencies).map(([category, skills]) => (

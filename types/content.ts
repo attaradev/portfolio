@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
 /** Lucide icon or a brand mark with the same props (see components/ui/icons). */
@@ -116,7 +116,7 @@ export interface NavItem {
 }
 
 export interface ProofStat {
-  value: string
+  value: ReactNode
   label: string
   context: string
 }

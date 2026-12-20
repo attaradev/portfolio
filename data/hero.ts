@@ -1,9 +1,12 @@
+import { createElement } from 'react'
+
+import Years from '@/components/years'
 import type { ProofStat, WhatIDo, FeaturedProject } from '@/types/content'
 
 export const heroContent = {
   headline: 'I build the platform product teams ship on.',
   subheadline:
-    'I design, build, ship and run software, from React frontends and APIs to the AWS and Kubernetes platform underneath. Years on payment systems taught me to build for the people who run production.',
+    'I design, build and run software across fintech, telecoms and online auctions: React frontends, APIs and payment services, and now the AWS and Kubernetes platform at Purple Wave Auction.',
 }
 
 export const heroCtas = {
@@ -19,8 +22,8 @@ export const heroCtas = {
 
 export const proofStats: ProofStat[] = [
   {
-    value: '2019',
-    label: 'Shipping software since',
+    value: createElement(Years, { unit: false }),
+    label: 'Years shipping software',
     context: 'From web apps and payment systems to cloud platforms, after three years teaching',
   },
   {

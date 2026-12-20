@@ -87,7 +87,7 @@ export function ButtonGroup({ className, ...props }: ComponentProps<'div'>) {
     <div
       data-slot="button-group"
       className={cn(
-        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 *:only:col-span-full sm:flex sm:flex-wrap sm:items-center sm:gap-3',
+        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 [&>:first-child:nth-last-child(odd)]:col-span-full sm:flex sm:flex-wrap sm:items-center sm:gap-3',
         className
       )}
       {...props}

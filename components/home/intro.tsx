@@ -19,8 +19,8 @@ export function Intro() {
               alt={`Portrait of ${profile.name}`}
               fill
               sizes="4rem"
-              className="origin-[48%_20%] scale-180 object-cover object-top"
-              priority
+              className="origin-[21%_37%] scale-155 object-cover object-top"
+              loading="eager"
             />
           </div>
           <Eyebrow className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
@@ -59,7 +59,7 @@ export function Intro() {
             fill
             sizes="13rem"
             className="object-cover"
-            priority
+            loading="eager"
           />
         </div>
       </figure>

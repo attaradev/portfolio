@@ -19,7 +19,7 @@ export function Intro() {
               alt={`Portrait of ${profile.name}`}
               fill
               sizes="4rem"
-              className="origin-[42%_10%] scale-200 object-cover object-top"
+              className="origin-[48%_20%] scale-180 object-cover object-top"
               priority
             />
           </div>

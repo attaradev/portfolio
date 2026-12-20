@@ -147,29 +147,23 @@ function employerMeta(employer: ResumeEmployer, period: string) {
   return employer.employmentType === 'Contract' && !employer.via ? `${period} · Contract` : period
 }
 
-/** One employer: a single role reads title-first as before; several roles share one company heading
- * (with the location on it, so grouping costs no extra lines). */
+/** Every employer reads the same way: company and location with the time there, then each role.
+ * Role dates appear only when there are several roles; with one they would repeat the heading's. */
 function EmployerItem({ employer }: { employer: ResumeEmployer }) {
-  const [first] = employer.roles
-  const single = employer.roles.length === 1
+  const several = employer.roles.length > 1
   const where = [companyName(employer), employer.location].filter(Boolean).join(' · ')
   return (
     <View style={styles.item} wrap={false}>
       <View style={styles.itemHeader}>
-        <Text style={styles.itemTitle}>{single ? first.title : where}</Text>
-        <Text style={styles.itemMeta}>
-          {employerMeta(employer, single ? formatPeriod(first) : employerSpan(employer))}
-        </Text>
+        <Text style={styles.itemTitle}>{where}</Text>
+        <Text style={styles.itemMeta}>{employerMeta(employer, employerSpan(employer))}</Text>
       </View>
-      {single && <Text style={styles.company}>{where}</Text>}
       {employer.roles.map((role) => (
         <View key={role.start}>
-          {!single && (
-            <View style={[styles.itemHeader, styles.roleHeader]}>
-              <Text style={styles.roleTitle}>{role.title}</Text>
-              <Text style={styles.itemMeta}>{formatPeriod(role)}</Text>
-            </View>
-          )}
+          <View style={[styles.itemHeader, styles.roleHeader]}>
+            <Text style={styles.roleTitle}>{role.title}</Text>
+            {several && <Text style={styles.itemMeta}>{formatPeriod(role)}</Text>}
+          </View>
           <DashList items={role.resume.bullets} />
           <Text style={styles.stack}>{role.resume.technologies}</Text>
         </View>

@@ -40,7 +40,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geist.variable} ${geistMono.variable} font-sans antialiased text-foreground bg-background`}
+        className={`${geist.variable} ${geistMono.variable} bg-background font-sans text-foreground antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider>{children}</ThemeProvider>

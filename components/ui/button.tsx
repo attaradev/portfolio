@@ -69,7 +69,7 @@ export function ArrowNudge({ className, ...props }: ComponentProps<typeof ArrowU
       size={16}
       aria-hidden="true"
       className={cn(
-        'shrink-0 transition-transform duration-150 ease-out-quart group-hover:-translate-y-px group-hover:translate-x-px group-hover/button:-translate-y-px group-hover/button:translate-x-px',
+        'shrink-0 transition-transform duration-150 ease-out-quart group-hover:translate-x-px group-hover:-translate-y-px group-hover/button:translate-x-px group-hover/button:-translate-y-px',
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ export function ButtonGroup({ className, ...props }: ComponentProps<'div'>) {
     <div
       data-slot="button-group"
       className={cn(
-        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 [&>:first-child:nth-last-child(odd)]:col-span-full sm:flex sm:flex-wrap sm:items-center sm:gap-3',
+        'mt-8 grid gap-2 min-[22.5rem]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 [&>:first-child:nth-last-child(odd)]:col-span-full',
         className
       )}
       {...props}

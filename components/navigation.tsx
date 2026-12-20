@@ -132,7 +132,7 @@ function SocialRow({ size = 18 }: { size?: number }) {
             <a
               href={link.href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+              className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
               aria-label={external ? `${link.label} (opens in a new tab)` : link.label}
             >
               <Icon size={size} strokeWidth={1.75} aria-hidden="true" />
@@ -155,7 +155,7 @@ function Identity({ onNavigate }: { onNavigate: () => void }) {
         Mike Attara
       </Link>
       <p className="mt-1 text-sm text-muted-foreground">{profile.role}</p>
-      <p className="mt-4 font-mono text-[0.6875rem] leading-5 text-faint">{focusAreas.join(' · ')}</p>
+      <p className="mt-4 font-mono text-eyebrow/5 text-faint">{focusAreas.join(' · ')}</p>
     </div>
   )
 }
@@ -226,12 +226,12 @@ function MobileMenu({ onNavigate: close }: { onNavigate: () => void }) {
       data-state="open"
       className="fixed inset-0 top-14 z-40 overflow-y-auto bg-background md:hidden"
     >
-      <div className="page-enter flex min-h-full flex-col px-6 pt-8 pb-10">
+      <div className="flex min-h-full page-enter flex-col px-6 pt-8 pb-10">
         <nav aria-label="Mobile navigation" className="-ml-3">
           <NavList onNavigate={close} variant="mobile" />
         </nav>
         <div className="mt-auto space-y-4 border-t border-border pt-6">
-          <p className="font-mono text-[0.6875rem] leading-5 text-faint">{focusAreas.join(' · ')}</p>
+          <p className="font-mono text-eyebrow/5 text-faint">{focusAreas.join(' · ')}</p>
           <div className="-ml-2.5">
             <SocialRow size={20} />
           </div>

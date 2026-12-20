@@ -16,11 +16,11 @@ export default function PostList({ posts }: { posts: Post[] }) {
             rel="noopener noreferrer"
             className="group grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[7rem_1fr_auto]"
           >
-            <time dateTime={post.date} className="font-mono text-[0.75rem] text-faint tabular sm:pt-1">
+            <time dateTime={post.date} className="font-mono text-[0.75rem] text-faint tabular-nums sm:pt-1">
               {postDate.format(new Date(post.date))}
             </time>
             <span>
-              <span className="block font-medium text-foreground text-pretty transition-colors group-hover:text-accent-text">
+              <span className="block font-medium text-pretty text-foreground transition-colors group-hover:text-accent-text">
                 {post.title}
               </span>
               <span className="mt-2.5 flex flex-wrap gap-1.5">

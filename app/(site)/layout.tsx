@@ -54,7 +54,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             id="mobile-menu-toggle"
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted"
+            className="inline-flex size-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted"
             aria-expanded={mobileMenuOpen}
             data-state={mobileMenuOpen ? 'open' : 'closed'}
             aria-controls="mobile-navigation"

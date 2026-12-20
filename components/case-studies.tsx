@@ -16,7 +16,7 @@ export function CaseList({ studies = caseStudies }: { studies?: CaseStudy[] }) {
             className="group grid gap-x-8 gap-y-2 py-6 transition-colors duration-150 sm:grid-cols-[1fr_auto] sm:py-7"
           >
             <span>
-              <span className="eyebrow mb-1.5 block">{study.navLabel}</span>
+              <span className="mb-1.5 block eyebrow">{study.navLabel}</span>
               <span className="block text-lg font-medium tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent-text">
                 {study.title}
               </span>
@@ -37,7 +37,7 @@ export function CaseCta() {
       <h2 id="case-cta" className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl">
         Working on a similar problem?
       </h2>
-      <p className="mt-3 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-3 max-w-[56ch] text-lg/relaxed text-muted-foreground">
         I take on architecture reviews, advisory work and hands-on builds.
       </p>
       <ButtonGroup>

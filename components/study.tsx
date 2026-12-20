@@ -31,7 +31,7 @@ function splitResults(results: string[]) {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-x-10 gap-y-3 border-t border-border py-8 *:min-w-0 lg:grid-cols-[10rem_1fr]">
-      <h3 className="eyebrow pt-0.5">{label}</h3>
+      <h3 className="pt-0.5 eyebrow">{label}</h3>
       <div>{children}</div>
     </div>
   )
@@ -44,13 +44,13 @@ function MetricsTable({ metrics, caption }: { metrics: Metric[]; caption: string
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-border bg-card">
-            <th scope="col" className="eyebrow px-4 py-2.5 font-normal">
+            <th scope="col" className="px-4 py-2.5 eyebrow font-normal">
               Metric
             </th>
-            <th scope="col" className="eyebrow px-4 py-2.5 text-right font-normal">
+            <th scope="col" className="px-4 py-2.5 text-right eyebrow font-normal">
               Before
             </th>
-            <th scope="col" className="eyebrow px-4 py-2.5 text-right font-normal">
+            <th scope="col" className="px-4 py-2.5 text-right eyebrow font-normal">
               After
             </th>
           </tr>
@@ -61,10 +61,10 @@ function MetricsTable({ metrics, caption }: { metrics: Metric[]; caption: string
               <th scope="row" className="px-4 py-3 font-normal text-foreground">
                 {metric.label}
               </th>
-              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] whitespace-nowrap text-muted-foreground tabular">
+              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] whitespace-nowrap text-muted-foreground tabular-nums">
                 {metric.before}
               </td>
-              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] font-medium whitespace-nowrap text-accent-text tabular">
+              <td className="px-4 py-3 text-right font-mono text-[0.8125rem] font-medium whitespace-nowrap text-accent-text tabular-nums">
                 {metric.after}
               </td>
             </tr>
@@ -110,19 +110,19 @@ function StudyBody({ study }: { study: CaseStudy }) {
       </Row>
 
       <Row label="How it was solved">
-        <ol className="relative space-y-8 before:absolute before:top-2 before:bottom-2 before:left-2.75 before:w-px before:bg-border">
+        <ol className="relative space-y-8 before:absolute before:inset-y-2 before:left-2.75 before:w-px before:bg-border">
           {study.approach.map((phase, i) => (
             <li key={phase.title} className="relative grid grid-cols-[1.5rem_1fr] gap-x-4">
               <span
                 aria-hidden="true"
-                className="relative z-10 mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-border-strong bg-background font-mono text-[0.625rem] text-foreground tabular"
+                className="relative z-10 mt-0.5 flex size-6 items-center justify-center rounded-full border border-border-strong bg-background font-mono text-[0.625rem] text-foreground tabular-nums"
               >
                 {i + 1}
               </span>
               <div>
-                <p className="eyebrow mb-1">{phase.phase}</p>
+                <p className="mb-1 eyebrow">{phase.phase}</p>
                 <h4 className="font-semibold text-foreground">{phase.title}</h4>
-                <p className="prose-body mt-2 text-[0.9375rem]">{phase.description}</p>
+                <p className="mt-2 prose-body text-[0.9375rem]">{phase.description}</p>
               </div>
             </li>
           ))}
@@ -163,7 +163,7 @@ function Pager({ index }: { index: number }) {
             href={`/case-studies/${study.id}`}
             className="group block bg-background p-5 transition-colors hover:bg-card sm:last:text-right"
           >
-            <span className="eyebrow block">{label}</span>
+            <span className="block eyebrow">{label}</span>
             <span className="mt-1.5 block font-medium text-foreground group-hover:text-accent-text">
               {study.navLabel}
             </span>

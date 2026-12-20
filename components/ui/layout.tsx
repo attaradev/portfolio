@@ -24,7 +24,7 @@ export function PageHeader({ label, title, lead, actions, children, className, .
         <span>{label}</span>
       </Eyebrow>
       <h1 className="max-w-[22ch] text-title font-semibold tracking-tight text-balance text-foreground">{title}</h1>
-      {lead && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground text-pretty">{lead}</p>}
+      {lead && <p className="mt-6 max-w-[60ch] text-lg/relaxed text-pretty text-muted-foreground">{lead}</p>}
       {actions && <ButtonGroup data-slot="page-header-actions">{actions}</ButtonGroup>}
       {children && (
         <div data-slot="page-header-content" className="mt-8 flex flex-wrap items-center gap-3">
@@ -49,7 +49,7 @@ export function Section({ id, title, description, aside, children, className, ..
       data-slot="section"
       id={id}
       aria-labelledby={headingId}
-      className={cn('reveal relative border-t border-border pt-10 pb-16 sm:pb-20', className)}
+      className={cn('relative reveal border-t border-border pt-10 pb-16 sm:pb-20', className)}
       {...props}
     >
       <span aria-hidden="true" className="absolute -top-px left-0 h-0.5 w-10 bg-accent" />
@@ -59,7 +59,7 @@ export function Section({ id, title, description, aside, children, className, ..
             {title}
           </h2>
           {description && (
-            <p className="mt-3 max-w-[60ch] leading-relaxed text-muted-foreground text-pretty">{description}</p>
+            <p className="mt-3 max-w-[60ch] leading-relaxed text-pretty text-muted-foreground">{description}</p>
           )}
         </div>
         {aside}

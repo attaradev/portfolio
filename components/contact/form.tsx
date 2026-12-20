@@ -11,7 +11,7 @@ import { contactIntents, intentFields, consultingOptions, speakingFormats, type 
 
 const baseSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
-  email: z.string().email('Please enter a valid email address'),
+  email: z.email('Please enter a valid email address'),
 })
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
@@ -215,7 +215,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
               <div className="space-y-2.5">
                 {consultingOptions.timeline.map((option) => (
                   <label key={option.value} className={optionClass}>
-                    <input type="radio" name="timeline" value={option.value} className="h-4 w-4 accent-accent" />
+                    <input type="radio" name="timeline" value={option.value} className="size-4 accent-accent" />
                     {option.label}
                   </label>
                 ))}
@@ -227,7 +227,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
               <div className="space-y-2.5">
                 {consultingOptions.engagement.map((option) => (
                   <label key={option.value} className={optionClass}>
-                    <input type="checkbox" name="engagement" value={option.value} className="h-4 w-4 accent-accent" />
+                    <input type="checkbox" name="engagement" value={option.value} className="size-4 accent-accent" />
                     {option.label}
                   </label>
                 ))}
@@ -243,7 +243,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
             <div className="grid grid-cols-2 gap-2">
               {speakingFormats.map((format) => (
                 <label key={format.value} className={optionClass}>
-                  <input type="radio" name="format" value={format.value} className="h-4 w-4 accent-accent" />
+                  <input type="radio" name="format" value={format.value} className="size-4 accent-accent" />
                   {format.label}
                 </label>
               ))}
@@ -277,15 +277,16 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
 
         {/* Success Message */}
         {formStatus === 'success' && (
-          <div role="status" className="flex items-start gap-3 rounded-md border border-accent/40 bg-accent-subtle p-4">
+          <output className="flex items-start gap-3 rounded-md border border-accent/40 bg-accent-subtle p-4">
             <CheckCircle size={18} className="mt-0.5 shrink-0 text-accent-text" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-medium text-foreground">Thank you for reaching out!</p>
-              <p className="text-sm text-muted-foreground mt-1">
+            {/* <output> holds phrasing content only, so spans rather than paragraphs. */}
+            <span>
+              <span className="block text-sm font-medium text-foreground">Thank you for reaching out!</span>
+              <span className="mt-1 block text-sm text-muted-foreground">
                 I&apos;ll review your message and respond within 48 hours.
-              </p>
-            </div>
-          </div>
+              </span>
+            </span>
+          </output>
         )}
 
         {/* Error Message */}
@@ -297,7 +298,7 @@ export default function ContactForm({ selectedIntent, onBack }: ContactFormProps
             <AlertCircle size={18} className="mt-0.5 shrink-0 text-destructive" aria-hidden="true" />
             <div>
               <p className="text-sm font-medium text-destructive">Something went wrong</p>
-              <p className="text-sm text-muted-foreground mt-1">{errorMessage}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{errorMessage}</p>
             </div>
           </div>
         )}

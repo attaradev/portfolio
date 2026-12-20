@@ -5,7 +5,7 @@ export function Story() {
   return (
     <Section id="story" title="Teacher turned software engineer">
       <div className="space-y-6">
-        <p className="max-w-[60ch] text-xl leading-relaxed text-foreground text-pretty">{aboutBio.intro}</p>
+        <p className="max-w-[60ch] text-xl/relaxed text-pretty text-foreground">{aboutBio.intro}</p>
         <p className="prose-body">{aboutBio.paragraph1}</p>
         <p className="prose-body">{aboutBio.paragraph2}</p>
         <p className="prose-body">

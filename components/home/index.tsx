@@ -13,7 +13,7 @@ function Closing() {
       <h2 id="closing-heading" className="max-w-[20ch] text-title font-semibold tracking-tight text-balance">
         {closingCta.heading}
       </h2>
-      <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">{closingCta.description}</p>
+      <p className="mt-5 max-w-[56ch] text-lg/relaxed text-muted-foreground">{closingCta.description}</p>
       <ButtonGroup>
         <ButtonLink href={closingCta.primaryCta.href}>{closingCta.primaryCta.label}</ButtonLink>
         <ButtonLink href={closingCta.secondaryCta.href} variant="secondary">

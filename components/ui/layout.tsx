@@ -4,8 +4,9 @@ import { ButtonGroup } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/typography'
 import { cn } from '@/lib/utils'
 
-/** Horizontal page frame shared by every route. Left-aligned, editorial measure. */
-export const frame = 'w-full max-w-5xl px-6 sm:px-10 lg:px-14 xl:px-20'
+/** Horizontal page frame shared by every route: left-aligned beside the sidebar, centred in the
+ * remaining space on very wide screens so the page doesn't hug the sidebar. Editorial measure. */
+export const frame = 'w-full max-w-5xl px-6 sm:px-10 lg:px-14 xl:px-20 2xl:mx-auto 2xl:max-w-6xl'
 
 interface PageHeaderProps extends Omit<ComponentProps<'header'>, 'title'> {
   label: string

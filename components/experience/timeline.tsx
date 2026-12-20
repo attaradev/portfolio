@@ -53,15 +53,6 @@ function EntryMeta({ period, employmentType, current }: { period: string; employ
   )
 }
 
-function CompanyLine({ employer, className }: { employer: Employer; className?: string }) {
-  return (
-    <p className={cn('text-muted-foreground', className)}>
-      {employer.company}
-      {employer.via && <span className="text-faint"> · via {employer.via}</span>}
-    </p>
-  )
-}
-
 /** What a role involved: summary, verified impact, highlights and the skills used. */
 function RoleBody({ role, company, selectedSkill, onToggleSkill }: FilterProps & { role: Role; company: string }) {
   return (
@@ -94,52 +85,51 @@ function RoleBody({ role, company, selectedSkill, onToggleSkill }: FilterProps &
   )
 }
 
-/** Several roles at one employer: the company once, then each role down a rule, newest first. */
+const roleTitle = 'text-lg font-semibold tracking-[-0.01em] text-foreground'
+
+/** Several roles at one employer: each down a rule, newest first, with its own dates. */
 function RoleSteps({ employer, ...filter }: FilterProps & { employer: Employer }) {
   return (
-    <>
-      <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{employer.company}</h2>
-      {employer.via && <p className="mt-1 text-faint">via {employer.via}</p>}
-      <ol className="mt-6 space-y-10 border-l border-border pl-6">
-        {employer.roles.map((role) => (
-          <li key={`${role.title}-${role.start}`} className="relative">
-            <span
-              aria-hidden="true"
-              className={cn(
-                'absolute top-2 -left-[calc(1.75rem+0.5px)] size-2 rounded-full ring-4 ring-background',
-                isCurrent(role) ? 'bg-accent' : 'bg-border-strong'
-              )}
-            />
-            <h3 className="text-lg font-semibold tracking-[-0.01em] text-foreground">{role.title}</h3>
-            <p className="mt-1 font-mono text-[0.8125rem] text-muted-foreground tabular-nums">{formatPeriod(role)}</p>
-            <RoleBody role={role} company={employer.company} {...filter} />
-          </li>
-        ))}
-      </ol>
-    </>
+    <ol className="mt-6 space-y-10 border-l border-border pl-6">
+      {employer.roles.map((role) => (
+        <li key={`${role.title}-${role.start}`} className="relative">
+          <span
+            aria-hidden="true"
+            className={cn(
+              'absolute top-2 -left-[calc(1.75rem+0.5px)] size-2 rounded-full ring-4 ring-background',
+              isCurrent(role) ? 'bg-accent' : 'bg-border-strong'
+            )}
+          />
+          <h3 className={roleTitle}>{role.title}</h3>
+          <p className="mt-1 font-mono text-[0.8125rem] text-muted-foreground tabular-nums">{formatPeriod(role)}</p>
+          <RoleBody role={role} company={employer.company} {...filter} />
+        </li>
+      ))}
+    </ol>
   )
 }
 
-/** One employer on the timeline. A single role reads as before; several show the progression. */
+/** One employer on the timeline, always company first, then its roles. Role dates and the rule
+ *  appear only with several roles; with one, the dates on the left already say it. */
 export function EmployerEntry({ employer, ...filter }: FilterProps & { employer: Employer }) {
   const [first] = employer.roles
-  const single = employer.roles.length === 1
   return (
     <li className="grid gap-x-12 gap-y-4 border-b border-border py-10 lg:grid-cols-[11rem_1fr]">
       <EntryMeta
-        period={single ? formatPeriod(first) : employerSpan(employer)}
+        period={employerSpan(employer)}
         employmentType={employer.employmentType}
         current={employer.roles.some(isCurrent)}
       />
       <article>
-        {single ? (
+        <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{employer.company}</h2>
+        {employer.via && <p className="mt-1 text-faint">via {employer.via}</p>}
+        {employer.roles.length > 1 ? (
+          <RoleSteps employer={employer} {...filter} />
+        ) : (
           <>
-            <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{first.title}</h2>
-            <CompanyLine employer={employer} className="mt-1" />
+            <h3 className={`mt-4 ${roleTitle}`}>{first.title}</h3>
             <RoleBody role={first} company={employer.company} {...filter} />
           </>
-        ) : (
-          <RoleSteps employer={employer} {...filter} />
         )}
       </article>
     </li>

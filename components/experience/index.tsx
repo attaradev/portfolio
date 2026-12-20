@@ -3,15 +3,15 @@
 import { useMemo, useState } from 'react'
 import { X } from 'lucide-react'
 
-import { careerHighlights, focusAreas, experiences, experienceIntro } from '@/data/experience'
+import { allRoles, careerHighlights, employers, experienceIntro, focusAreas } from '@/data/experience'
 import Years from '@/components/years'
-import type { Experience as Role } from '@/types/content'
+import type { Employer } from '@/types/content'
+import { EmployerEntry, SkillChip } from '@/components/experience/timeline'
 import { ButtonGroup, ButtonLink } from '@/components/ui/button'
 import { frame, PageHeader } from '@/components/ui/layout'
 import { DashList } from '@/components/ui/list'
 import { Eyebrow } from '@/components/ui/typography'
 import ResumeDownloadButton from '@/components/resume/download'
-import { cn } from '@/lib/utils'
 
 const engagementList = [
   'Short architecture engagements for integrations and event-driven systems',
@@ -19,35 +19,14 @@ const engagementList = [
   'Design reviews and mentoring for growing teams',
 ]
 
-const allSkills = Array.from(new Set(experiences.flatMap((exp) => exp.skills))).sort((a, b) => a.localeCompare(b))
+const allSkills = Array.from(new Set(allRoles.flatMap((role) => role.skills))).sort((a, b) => a.localeCompare(b))
 
-interface SkillChipProps {
-  skill: string
-  active: boolean
-  onToggle: (skill: string) => void
-  title?: string
-}
-
-/** Toggle button for filtering roles by skill. */
-function SkillChip({ skill, active, onToggle, title }: SkillChipProps) {
-  return (
-    <button
-      type="button"
-      onClick={() => onToggle(skill)}
-      aria-pressed={active}
-      data-slot="skill-chip"
-      data-state={active ? 'on' : 'off'}
-      title={title}
-      className={cn(
-        'rounded-xs border px-1.5 py-0.5 font-mono text-eyebrow/4 transition-colors',
-        active
-          ? 'border-foreground bg-foreground text-background'
-          : 'border-border text-muted-foreground hover:border-border-strong hover:text-foreground'
-      )}
-    >
-      {skill}
-    </button>
-  )
+/** Each employer with only the roles using the skill; employers left with none drop out. */
+function filterEmployers(skill: string | null): Employer[] {
+  if (!skill) return employers
+  return employers
+    .map((employer) => ({ ...employer, roles: employer.roles.filter((role) => role.skills.includes(skill)) }))
+    .filter((employer) => employer.roles.length > 0)
 }
 
 function CareerHighlights() {
@@ -74,14 +53,15 @@ function FilterSummary({ selectedSkill, matching }: { selectedSkill: string | nu
   if (!selectedSkill) {
     return (
       <>
-        <span className="font-medium text-foreground tabular-nums">{experiences.length}</span> roles ·{' '}
+        <span className="font-medium text-foreground tabular-nums">{allRoles.length}</span> roles at{' '}
+        <span className="font-medium text-foreground tabular-nums">{employers.length}</span> companies ·{' '}
         {focusAreas.slice(0, 3).join(' · ')}
       </>
     )
   }
   return (
     <>
-      <span className="font-medium text-foreground tabular-nums">{matching}</span> of {experiences.length} roles using{' '}
+      <span className="font-medium text-foreground tabular-nums">{matching}</span> of {allRoles.length} roles using{' '}
       <span className="font-medium text-foreground">{selectedSkill}</span>
     </>
   )
@@ -144,66 +124,6 @@ function FilterBar({ selectedSkill, matching, showFilters, onToggleFilters, onTo
   )
 }
 
-function RolePeriod({ role }: { role: Role }) {
-  const isCurrent = role.current ?? role.period.toLowerCase().includes('present')
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:flex-col lg:gap-1.5">
-      <span className="font-mono text-[0.8125rem] text-foreground tabular-nums">{role.period}</span>
-      {role.employmentType && <span className="eyebrow">{role.employmentType}</span>}
-      {isCurrent && (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] text-accent-text">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-          Current
-        </span>
-      )}
-    </div>
-  )
-}
-
-function RoleEntry({
-  role,
-  selectedSkill,
-  onToggleSkill,
-}: {
-  role: Role
-  selectedSkill: string | null
-  onToggleSkill: (skill: string) => void
-}) {
-  return (
-    <li className="grid gap-x-12 gap-y-4 border-b border-border py-10 lg:grid-cols-[11rem_1fr]">
-      <RolePeriod role={role} />
-      <article>
-        <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">{role.title}</h2>
-        <p className="mt-1 text-muted-foreground">{role.company}</p>
-        <p className="mt-4 prose-body">{role.description}</p>
-        {role.impact && (
-          <p className="mt-5 max-w-[68ch] border-l-2 border-accent pl-4 leading-relaxed font-medium text-foreground">
-            {role.impact}
-          </p>
-        )}
-        {role.highlights.length > 0 && (
-          <DashList items={role.highlights} className="mt-5 max-w-[68ch] text-[0.9375rem]" />
-        )}
-        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={`Skills used at ${role.company}`}>
-          {role.skills.map((skill) => {
-            const active = selectedSkill === skill
-            return (
-              <li key={skill}>
-                <SkillChip
-                  skill={skill}
-                  active={active}
-                  onToggle={onToggleSkill}
-                  title={active ? 'Clear filter' : `Show roles using ${skill}`}
-                />
-              </li>
-            )
-          })}
-        </ul>
-      </article>
-    </li>
-  )
-}
-
 function Engagement() {
   return (
     <section
@@ -234,10 +154,8 @@ export default function Experience() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const [showFilters, setShowFilters] = useState(false)
 
-  const filteredExperiences = useMemo(
-    () => (selectedSkill ? experiences.filter((exp) => exp.skills.includes(selectedSkill)) : experiences),
-    [selectedSkill]
-  )
+  const shown = useMemo(() => filterEmployers(selectedSkill), [selectedSkill])
+  const matching = shown.reduce((count, employer) => count + employer.roles.length, 0)
 
   const toggleSkill = (skill: string) => setSelectedSkill((current) => (current === skill ? null : skill))
   const clearFilter = () => {
@@ -260,14 +178,14 @@ export default function Experience() {
       <CareerHighlights />
       <FilterBar
         selectedSkill={selectedSkill}
-        matching={filteredExperiences.length}
+        matching={matching}
         showFilters={showFilters}
         onToggleFilters={() => setShowFilters((open) => !open)}
         onToggleSkill={toggleSkill}
         onClear={clearFilter}
       />
       <ol className="mb-20">
-        {filteredExperiences.length === 0 ? (
+        {shown.length === 0 ? (
           <li className="py-16 text-center text-muted-foreground">
             No roles found with the selected skill.{' '}
             <button type="button" onClick={clearFilter} className="link">
@@ -275,10 +193,10 @@ export default function Experience() {
             </button>
           </li>
         ) : (
-          filteredExperiences.map((role) => (
-            <RoleEntry
-              key={`${role.company}-${role.period}`}
-              role={role}
+          shown.map((employer) => (
+            <EmployerEntry
+              key={employer.company}
+              employer={employer}
               selectedSkill={selectedSkill}
               onToggleSkill={toggleSkill}
             />

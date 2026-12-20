@@ -4,13 +4,14 @@ import {
   resumeHeader,
   professionalSummary,
   coreCompetencies,
-  resumeExperiences,
+  resumeEmployers,
   openSource,
   technicalWriting,
   certifications,
   education,
   community,
 } from '@/data/resume'
+import { employerSpan, formatPeriod } from '@/data/experience'
 
 // Matches the site in its light theme: Geist and Geist Mono, a narrow
 // label column, terracotta dashes. Fonts are static cuts in public/fonts (see brand/fonts.py).
@@ -72,6 +73,8 @@ const styles = StyleSheet.create({
   itemTitle: { fontSize: 9.5, fontWeight: 600, color: INK },
   itemMeta: { fontFamily: 'Geist Mono', fontSize: 7.25, color: MUTED },
   company: { marginTop: 0.5, marginBottom: 3 },
+  roleHeader: { marginTop: 3, marginBottom: 1.5 },
+  roleTitle: { fontWeight: 500, color: INK },
   bulletItem: { flexDirection: 'row', marginBottom: 1.5 },
   dash: { width: 11, color: ACCENT, fontWeight: 600 },
   bulletText: { flex: 1, color: BODY },
@@ -130,21 +133,56 @@ function Header() {
   )
 }
 
+type ResumeEmployer = (typeof resumeEmployers)[number]
+
+/** 'Purple Wave Auction (contract via DevOps Africa)'; plain company otherwise. */
+function companyName(employer: ResumeEmployer) {
+  if (!employer.via) return employer.company
+  const kind = employer.employmentType === 'Contract' ? 'contract ' : ''
+  return `${employer.company} (${kind}via ${employer.via})`
+}
+
+/** Contract engagements without an agency say so beside the dates, as before. */
+function employerMeta(employer: ResumeEmployer, period: string) {
+  return employer.employmentType === 'Contract' && !employer.via ? `${period} · Contract` : period
+}
+
+/** One employer: a single role reads title-first as before; several roles share one company heading
+ * (with the location on it, so grouping costs no extra lines). */
+function EmployerItem({ employer }: { employer: ResumeEmployer }) {
+  const [first] = employer.roles
+  const single = employer.roles.length === 1
+  const where = [companyName(employer), employer.location].filter(Boolean).join(' · ')
+  return (
+    <View style={styles.item} wrap={false}>
+      <View style={styles.itemHeader}>
+        <Text style={styles.itemTitle}>{single ? first.title : where}</Text>
+        <Text style={styles.itemMeta}>
+          {employerMeta(employer, single ? formatPeriod(first) : employerSpan(employer))}
+        </Text>
+      </View>
+      {single && <Text style={styles.company}>{where}</Text>}
+      {employer.roles.map((role) => (
+        <View key={role.start}>
+          {!single && (
+            <View style={[styles.itemHeader, styles.roleHeader]}>
+              <Text style={styles.roleTitle}>{role.title}</Text>
+              <Text style={styles.itemMeta}>{formatPeriod(role)}</Text>
+            </View>
+          )}
+          <DashList items={role.resume.bullets} />
+          <Text style={styles.stack}>{role.resume.technologies}</Text>
+        </View>
+      ))}
+    </View>
+  )
+}
+
 function Experience() {
   return (
     <Section title="Experience">
-      {resumeExperiences.map((exp) => (
-        <View key={`${exp.company}-${exp.period}`} style={styles.item} wrap={false}>
-          <View style={styles.itemHeader}>
-            <Text style={styles.itemTitle}>{exp.title}</Text>
-            <Text style={styles.itemMeta}>{exp.period}</Text>
-          </View>
-          <Text style={styles.company}>
-            {exp.company} · {exp.location}
-          </Text>
-          <DashList items={exp.bullets} />
-          {exp.technologies && <Text style={styles.stack}>{exp.technologies}</Text>}
-        </View>
+      {resumeEmployers.map((employer) => (
+        <EmployerItem key={employer.company} employer={employer} />
       ))}
     </Section>
   )

@@ -3,7 +3,7 @@ import { Section } from '@/components/ui/layout'
 
 export function Story() {
   return (
-    <Section id="story" index="01 — Story" title="Teacher turned software engineer">
+    <Section id="story" title="Teacher turned software engineer">
       <div className="space-y-6">
         <p className="max-w-[60ch] text-xl leading-relaxed text-foreground text-pretty">{aboutBio.intro}</p>
         <p className="prose-body">{aboutBio.paragraph1}</p>

@@ -29,13 +29,12 @@ type NavVariant = 'sidebar' | 'mobile'
 
 interface NavRowProps {
   item: NavItem
-  index: number
   isActive: boolean
   variant: NavVariant
   onNavigate: () => void
 }
 
-function NavRow({ item, index, isActive, variant, onNavigate }: NavRowProps) {
+function NavRow({ item, isActive, variant, onNavigate }: NavRowProps) {
   return (
     <Link
       href={item.href}
@@ -56,15 +55,6 @@ function NavRow({ item, index, isActive, variant, onNavigate }: NavRowProps) {
           isActive ? 'bg-accent' : 'bg-transparent group-hover:bg-border-strong'
         )}
       />
-      <span
-        aria-hidden="true"
-        className={cn(
-          'font-mono text-[0.6875rem] tabular transition-colors',
-          isActive ? 'text-accent-text' : 'text-faint'
-        )}
-      >
-        {String(index + 1).padStart(2, '0')}
-      </span>
       <span className={cn(isActive && 'font-medium')}>{item.label}</span>
     </Link>
   )
@@ -121,9 +111,9 @@ function NavList({ onNavigate, variant }: { onNavigate: () => void; variant: Nav
 
   return (
     <ol className="space-y-0.5">
-      {NAV_ITEMS.map((item, index) => (
+      {NAV_ITEMS.map((item) => (
         <li key={item.href}>
-          <NavRow item={item} index={index} isActive={item === activeItem} variant={variant} onNavigate={onNavigate} />
+          <NavRow item={item} isActive={item === activeItem} variant={variant} onNavigate={onNavigate} />
           {showSections && item === activeItem && <SectionList item={item} activeSection={activeSection} />}
         </li>
       ))}

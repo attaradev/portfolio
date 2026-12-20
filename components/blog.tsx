@@ -7,7 +7,6 @@ export default function Blog() {
   return (
     <div className={`${frame} pt-10`}>
       <PageHeader
-        index="05"
         label="Blog"
         title="Notes from building platforms."
         lead="Cloud security, delivery pipelines, testing and architecture."

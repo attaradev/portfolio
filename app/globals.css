@@ -5,7 +5,8 @@
 /*
  * Design tokens
  * ─────────────
- * Palette: cool-neutral greys with a single restrained teal/cyan accent.
+ * Palette: warm paper-toned neutrals with one terracotta accent, used with conviction:
+ * primary buttons, figures, links, focus and the short rule that opens each section.
  * `--accent` is the fill colour (buttons, markers); `--accent-text` is the
  * contrast-safe variant used for text and icons (AA on --background).
  *
@@ -16,32 +17,32 @@
 :root {
   color-scheme: light dark;
 
-  --background: light-dark(oklch(0.985 0.002 230), oklch(0.155 0.004 240));
-  --foreground: light-dark(oklch(0.2 0.012 240), oklch(0.94 0.004 240));
-  --card: light-dark(oklch(0.97 0.003 230), oklch(0.185 0.005 240));
-  --card-foreground: light-dark(oklch(0.2 0.012 240), oklch(0.94 0.004 240));
-  --popover: light-dark(oklch(0.99 0.002 230), oklch(0.19 0.005 240));
-  --popover-foreground: light-dark(oklch(0.2 0.012 240), oklch(0.94 0.004 240));
-  --primary: light-dark(oklch(0.56 0.1 200), oklch(0.76 0.11 200));
-  --primary-foreground: light-dark(oklch(0.99 0.002 230), oklch(0.16 0.01 240));
-  --accent: light-dark(oklch(0.56 0.1 200), oklch(0.76 0.11 200));
-  --accent-foreground: light-dark(oklch(0.99 0.002 230), oklch(0.16 0.01 240));
-  --accent-text: light-dark(oklch(0.47 0.09 205), oklch(0.8 0.1 198));
-  --accent-subtle: light-dark(oklch(0.95 0.02 200), oklch(0.24 0.03 210));
-  --secondary: light-dark(oklch(0.94 0.004 230), oklch(0.22 0.005 240));
-  --secondary-foreground: light-dark(oklch(0.3 0.012 240), oklch(0.9 0.004 240));
-  --muted: light-dark(oklch(0.94 0.004 230), oklch(0.22 0.005 240));
-  --muted-foreground: light-dark(oklch(0.47 0.012 240), oklch(0.72 0.008 240));
-  --faint-foreground: light-dark(oklch(0.58 0.01 240), oklch(0.6 0.008 240));
+  --background: light-dark(oklch(0.985 0.004 75), oklch(0.155 0.006 60));
+  --foreground: light-dark(oklch(0.21 0.012 55), oklch(0.94 0.006 75));
+  --card: light-dark(oklch(0.97 0.005 75), oklch(0.185 0.007 60));
+  --card-foreground: light-dark(oklch(0.2 0.012 60), oklch(0.94 0.006 60));
+  --popover: light-dark(oklch(0.99 0.004 75), oklch(0.19 0.007 60));
+  --popover-foreground: light-dark(oklch(0.2 0.012 60), oklch(0.94 0.006 60));
+  --primary: light-dark(oklch(0.55 0.15 40), oklch(0.74 0.13 50));
+  --primary-foreground: light-dark(oklch(0.99 0.003 75), oklch(0.17 0.01 50));
+  --accent: light-dark(oklch(0.55 0.15 40), oklch(0.74 0.13 50));
+  --accent-foreground: light-dark(oklch(0.99 0.003 75), oklch(0.17 0.01 50));
+  --accent-text: light-dark(oklch(0.5 0.13 40), oklch(0.76 0.12 50));
+  --accent-subtle: light-dark(oklch(0.95 0.025 55), oklch(0.25 0.035 45));
+  --secondary: light-dark(oklch(0.94 0.006 75), oklch(0.22 0.007 60));
+  --secondary-foreground: light-dark(oklch(0.3 0.012 60), oklch(0.9 0.006 60));
+  --muted: light-dark(oklch(0.94 0.006 75), oklch(0.22 0.007 60));
+  --muted-foreground: light-dark(oklch(0.47 0.012 65), oklch(0.72 0.01 70));
+  --faint-foreground: light-dark(oklch(0.55 0.012 65), oklch(0.62 0.01 70));
   --destructive: light-dark(oklch(0.55 0.2 27), oklch(0.65 0.19 25));
-  --destructive-foreground: light-dark(oklch(0.99 0 0), oklch(0.16 0.01 240));
-  --border: light-dark(oklch(0.9 0.005 235), oklch(0.26 0.006 240));
-  --border-strong: light-dark(oklch(0.82 0.008 235), oklch(0.34 0.008 240));
-  --input: light-dark(oklch(0.86 0.006 235), oklch(0.3 0.007 240));
-  --ring: light-dark(oklch(0.56 0.1 200), oklch(0.76 0.11 200));
-  --sidebar: light-dark(oklch(0.975 0.003 230), oklch(0.14 0.004 240));
-  --sidebar-foreground: light-dark(oklch(0.2 0.012 240), oklch(0.94 0.004 240));
-  --sidebar-border: light-dark(oklch(0.9 0.005 235), oklch(0.24 0.006 240));
+  --destructive-foreground: light-dark(oklch(0.99 0 0), oklch(0.16 0.012 60));
+  --border: light-dark(oklch(0.9 0.007 75), oklch(0.26 0.008 60));
+  --border-strong: light-dark(oklch(0.82 0.01 75), oklch(0.34 0.01 60));
+  --input: light-dark(oklch(0.86 0.008 75), oklch(0.3 0.009 60));
+  --ring: light-dark(oklch(0.55 0.15 40), oklch(0.74 0.13 50));
+  --sidebar: light-dark(oklch(0.975 0.005 75), oklch(0.14 0.006 60));
+  --sidebar-foreground: light-dark(oklch(0.2 0.012 60), oklch(0.94 0.006 60));
+  --sidebar-border: light-dark(oklch(0.9 0.007 75), oklch(0.24 0.008 60));
 }
 
 .light,
@@ -230,6 +231,26 @@
   [data-theme-switching] *::before,
   [data-theme-switching] *::after {
     transition: none !important;
+  }
+
+  /* A soft terracotta light in the top-left corner of the intro: the one atmospheric touch. */
+  .glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* closest-side fades to nothing at every edge of the layer, so no edge shows; the layer
+     starts no further left than the narrowest frame padding, so it never adds a scrollbar. */
+  .glow::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -2.5rem;
+    left: -1.5rem;
+    width: min(44rem, 100%);
+    height: 32rem;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--accent) 13%, transparent), transparent);
+    pointer-events: none;
   }
 
   .tabular {
